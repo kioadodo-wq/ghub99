@@ -2119,4 +2119,557 @@ renderProducts();
 </body>
 </html>
 
-            
+            <!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>الضمان | صفحة القسم وعربة التسوق</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&family=Lalezar&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #f4f7f5;
+  --surface: #ffffff;
+  --ink: #132a24;
+  --muted: #5c756e;
+  --line: #dfeae5;
+  --emerald: #0f766e;
+  --emerald-dark: #0b5c55;
+  --sage: #e6f4f1;
+  --gold: #d97706;
+  --shadow-sm: 0 4px 16px rgba(19, 42, 36, 0.05);
+  --shadow-md: 0 12px 28px rgba(19, 42, 36, 0.09);
+  --shadow-lg: 0 24px 48px rgba(15, 118, 110, 0.16);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0b1614;
+    --surface: #12221f;
+    --ink: #eaf4f1;
+    --muted: #8ea8a0;
+    --line: #1f3631;
+    --sage: #172e29;
+  }
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: 'Tajawal', sans-serif; background: var(--bg); color: var(--ink); line-height: 1.7; }
+a { text-decoration: none; color: inherit; }
+button, input { font-family: inherit; }
+.wrap { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+
+.orb-3d {
+  width: 60px; height: 60px; border-radius: 50%;
+  display: grid; place-items: center; color: #fff; font-weight: 900;
+  background: radial-gradient(circle at 30% 25%, rgba(255,255,255,0.45), transparent 45%),
+              linear-gradient(145deg, var(--a, #2dd4bf), var(--b, #0f766e));
+  box-shadow: inset 0 3px 6px rgba(255,255,255,0.45),
+              inset 0 -5px 10px rgba(0,0,0,0.35),
+              0 10px 20px rgba(0,0,0,0.18);
+  flex-shrink: 0;
+}
+.orb-3d.sm { width: 40px; height: 40px; font-size: 0.9rem; }
+
+.navbar {
+  position: sticky; top: 0; z-index: 40;
+  background: var(--surface); border-bottom: 1px solid var(--line); padding: 14px 0;
+}
+.navbar .wrap { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.brand-link { display: flex; align-items: center; gap: 10px; font-family: 'Lalezar', sans-serif; font-size: 1.8rem; color: var(--emerald); }
+
+.nav-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+
+.currency-switch {
+  display: inline-flex; background: var(--bg); border: 1.5px solid var(--line);
+  border-radius: 14px; padding: 3px; gap: 4px;
+}
+.curr-btn {
+  border: none; background: transparent; color: var(--muted);
+  font-weight: 800; padding: 6px 12px; border-radius: 10px; cursor: pointer; font-size: 0.9rem;
+}
+.curr-btn[aria-pressed="true"] { background: var(--emerald); color: #fff; }
+
+.cart-btn {
+  background: var(--emerald); color: #fff; border: none; border-radius: 14px;
+  padding: 9px 16px; font-weight: 800; cursor: pointer; display: inline-flex; align-items: center; gap: 8px;
+}
+.cart-btn:hover { background: var(--emerald-dark); }
+.cart-badge {
+  background: #f59e0b; color: #1c1917; font-size: 0.85rem;
+  padding: 1px 8px; border-radius: 999px; font-weight: 900;
+}
+
+.back-btn {
+  background: var(--sage); color: var(--emerald); font-weight: 800;
+  padding: 9px 15px; border-radius: 14px; border: 1px solid var(--line);
+}
+
+.top-banner {
+  background: linear-gradient(155deg, #093834 0%, #0f766e 65%, #115e59 100%);
+  color: #fff; padding: 42px 0; text-align: center;
+}
+.top-banner h1 { font-size: 2.2rem; font-weight: 900; margin-bottom: 6px; }
+.top-banner p { color: #d1fae5; }
+
+section { padding: 40px 0; }
+.sub-tabs { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; margin-bottom: 22px; }
+.sub-tab {
+  padding: 9px 18px; border-radius: 14px; border: 1.5px solid var(--line);
+  background: var(--surface); color: var(--ink); font-weight: 800; cursor: pointer;
+}
+.sub-tab[aria-pressed="true"] { background: var(--emerald); color: #fff; border-color: var(--emerald); }
+
+.search-box {
+  background: var(--surface); border: 1px solid var(--line); border-radius: 20px;
+  padding: 16px; margin-bottom: 26px; box-shadow: var(--shadow-sm);
+}
+.search-input {
+  width: 100%; padding: 12px 18px; border-radius: 14px;
+  border: 2px solid var(--line); background: var(--bg); color: var(--ink); font-size: 1rem;
+}
+
+.brands-list { display: flex; flex-direction: column; gap: 20px; margin-bottom: 34px; }
+.brand-box {
+  background: var(--surface); border: 1px solid var(--line); border-radius: 24px;
+  padding: 20px; box-shadow: var(--shadow-sm);
+}
+.brand-top {
+  display: flex; flex-direction: column; align-items: center; text-align: center; gap: 8px;
+  padding-bottom: 12px; margin-bottom: 12px; border-bottom: 1px dashed var(--line);
+}
+.brand-name { font-size: 1.25rem; font-weight: 900; }
+.models-wrap { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+.model-btn {
+  background: var(--bg); border: 1px solid var(--line); color: var(--ink);
+  padding: 6px 12px; border-radius: 11px; font-weight: 700; font-size: 0.88rem; cursor: pointer;
+}
+.model-btn:hover { border-color: var(--emerald); color: var(--emerald); background: var(--sage); }
+
+.products-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(255px, 1fr)); gap: 18px;
+}
+.prod-card {
+  background: var(--surface); border: 1px solid var(--line); border-radius: 22px;
+  padding: 20px; box-shadow: var(--shadow-sm); display: flex; flex-direction: column; gap: 10px;
+}
+.prod-title { font-size: 1.15rem; font-weight: 900; color: var(--ink); }
+.prod-sub { font-size: 0.88rem; color: var(--muted); }
+.prod-price-row {
+  margin-top: auto; padding-top: 12px; border-top: 1px dashed var(--line);
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+}
+.price-tag { font-size: 0.78rem; color: var(--muted); font-weight: 700; display: block; }
+.price-val { font-size: 1.2rem; font-weight: 900; color: var(--emerald); }
+
+.add-to-cart-btn {
+  background: var(--sage); color: var(--emerald); border: 1.5px solid var(--emerald);
+  padding: 8px 14px; border-radius: 12px; font-weight: 800; cursor: pointer; transition: 0.2s;
+}
+.add-to-cart-btn:hover { background: var(--emerald); color: #fff; }
+
+/* قسم العربة وقائمة تأكيد الشراء */
+.cart-section {
+  background: var(--surface); border: 1px solid var(--line); border-radius: 24px;
+  padding: 24px; margin-top: 40px; box-shadow: var(--shadow-md);
+}
+.cart-header-row {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+  margin-bottom: 18px; padding-bottom: 12px; border-bottom: 1px solid var(--line);
+}
+.cart-list { display: flex; flex-direction: column; gap: 12px; margin-bottom: 20px; }
+.cart-row {
+  background: var(--bg); border: 1px solid var(--line); border-radius: 16px;
+  padding: 14px 16px; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+}
+.qty-controls { display: inline-flex; align-items: center; gap: 8px; }
+.qty-btn {
+  width: 30px; height: 30px; border-radius: 9px; border: 1px solid var(--line);
+  background: var(--surface); color: var(--ink); font-weight: 900; cursor: pointer;
+}
+.del-btn {
+  background: #fee2e2; color: #b91c1c; border: none; border-radius: 10px;
+  padding: 6px 11px; font-weight: 800; cursor: pointer;
+}
+
+.confirm-btn {
+  background: var(--emerald); color: #fff; border: none; border-radius: 14px;
+  padding: 12px 24px; font-size: 1rem; font-weight: 900; cursor: pointer;
+}
+.confirm-btn:hover { background: var(--emerald-dark); }
+.confirm-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+/* القائمة الموحدة بعد تأكيد الشراء */
+.invoice-box {
+  margin-top: 22px; background: var(--sage); border: 2px solid var(--emerald);
+  border-radius: 20px; padding: 20px; display: none;
+}
+.invoice-box.show { display: block; }
+.invoice-table-wrap { overflow-x: auto; margin-top: 12px; }
+table.invoice-table {
+  width: 100%; border-collapse: collapse; background: var(--surface); border-radius: 14px; overflow: hidden;
+}
+table.invoice-table th, table.invoice-table td {
+  padding: 12px 14px; text-align: right; border-bottom: 1px solid var(--line); font-size: 0.95rem;
+}
+table.invoice-table th { background: var(--emerald); color: #fff; font-weight: 800; }
+.invoice-total-bar {
+  margin-top: 14px; font-size: 1.15rem; font-weight: 900; color: var(--emerald);
+  display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px;
+}
+</style>
+</head>
+<body>
+
+<header class="navbar">
+  <div class="wrap">
+    <a href="index.html" class="brand-link">
+      <span class="orb-3d sm" style="--a:#2dd4bf;--b:#0f766e;">ض</span>
+      <span>الضمان</span>
+    </a>
+
+    <div class="nav-actions">
+      <div class="currency-switch" role="group" aria-label="اختيار العملة">
+        <button class="curr-btn" type="button" data-curr="IQD" aria-pressed="true">دينار عراقي (د.ع)</button>
+        <button class="curr-btn" type="button" data-curr="USD" aria-pressed="false">دولار ($)</button>
+      </div>
+      <a href="#cartSection" class="cart-btn">
+        <span>عربة التسوق</span>
+        <span class="cart-badge" id="navCartCount">0</span>
+      </a>
+      <a href="index.html" class="back-btn">← العودة للأقسام</a>
+    </div>
+  </div>
+</header>
+
+<div class="top-banner">
+  <div class="wrap">
+    <h1 id="pageCatTitle">القسم</h1>
+    <p>اختر الموديل وأضف المنتجات إلى عربة التسوق ثم أكد الشراء بقائمة واحدة</p>
+  </div>
+</div>
+
+<section>
+  <div class="wrap">
+    <div class="sub-tabs" id="subTabs"></div>
+
+    <div class="search-box">
+      <input class="search-input" id="searchInput" type="search" placeholder="ابحث باسم الموديل أو الشركة مثل: iPhone 11 أو Samsung A11...">
+    </div>
+
+    <div class="brands-list" id="brandsList"></div>
+
+    <h2 style="font-size:1.5rem;font-weight:900;margin-bottom:16px;">المنتجات</h2>
+    <div class="products-grid" id="productsGrid"></div>
+
+    <!-- قسم عربة التسوق وتأكيد الشراء -->
+    <div class="cart-section" id="cartSection">
+      <div class="cart-header-row">
+        <h2 style="font-size:1.5rem;font-weight:900;">عربة التسوق</h2>
+        <span id="cartSummaryTop" style="font-weight:800;color:var(--muted);">0 منتج</span>
+      </div>
+
+      <div class="cart-list" id="cartList"></div>
+
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;">
+        <div id="cartGrandTotal" style="font-size:1.2rem;font-weight:900;color:var(--emerald);">الإجمالي: 0 د.ع</div>
+        <button class="confirm-btn" id="confirmOrderBtn" type="button" disabled>تأكيد الشراء وعرض القائمة</button>
+      </div>
+
+      <!-- القائمة الموحدة بعد تأكيد الشراء -->
+      <div class="invoice-box" id="invoiceBox">
+        <h3 style="font-size:1.25rem;font-weight:900;color:var(--emerald);">قائمة تأكيد الشراء الموحدة</h3>
+        <p style="font-size:0.9rem;color:var(--muted);">تفاصيل المنتجات المختارة: النوع، العدد، سعر القطعة الواحدة، والسعر الكلي</p>
+        <div class="invoice-table-wrap">
+          <table class="invoice-table">
+            <thead>
+              <tr>
+                <th>المنتج</th>
+                <th>النوع</th>
+                <th>العدد</th>
+                <th>سعر القطعة الواحدة</th>
+                <th>السعر الكلي</th>
+              </tr>
+            </thead>
+            <tbody id="invoiceBody"></tbody>
+          </table>
+        </div>
+        <div class="invoice-total-bar">
+          <span id="invoiceItemsCount">إجمالي القطع: 0</span>
+          <span id="invoiceFinalTotal">المجموع الكلي النهائي: 0 د.ع</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+const EXCHANGE_RATE_IQD = 1500;
+let currentCurrency = "IQD";
+
+const subCategories = ["الشاشات", "الفلات شحن", "البطاريات", "إكسسوارات", "أدوات الصيانة"];
+
+const brands = [
+  { name: "Apple", code: "AP", a: "#64748b", b: "#1e293b", models: ["iPhone X", "iPhone XR", "iPhone XS", "iPhone 11", "iPhone 12", "iPhone 13", "iPhone 14", "iPhone 15", "iPhone 16"] },
+  { name: "Samsung", code: "SM", a: "#3b82f6", b: "#1d4ed8", models: ["Galaxy A11", "Galaxy A12", "Galaxy A13", "Galaxy A14", "Galaxy A15", "Galaxy A24", "Galaxy A34", "Galaxy A54", "Galaxy S23 Ultra", "Galaxy S24 Ultra"] },
+  { name: "Xiaomi", code: "MI", a: "#fb923c", b: "#ea580c", models: ["Redmi 9A", "Redmi 12", "Redmi 13C", "Redmi Note 11", "Redmi Note 12", "Redmi Note 13", "Poco X6 Pro"] },
+  { name: "Huawei", code: "HW", a: "#f87171", b: "#dc2626", models: ["Nova 10", "Nova 11", "Nova 12i", "Nova Y70", "Nova Y90", "Nova Y91", "Mate 60 Pro"] },
+  { name: "Honor", code: "HN", a: "#2dd4bf", b: "#0284c7", models: ["Honor X7a", "Honor X7b", "Honor X8a", "Honor X8b", "Honor X9a", "Honor X9b", "Honor 90", "Honor 200"] },
+  { name: "OPPO", code: "OP", a: "#34d399", b: "#059669", models: ["OPPO A16", "OPPO A17", "OPPO A18", "OPPO A38", "OPPO A57", "OPPO A58", "OPPO A78", "OPPO Reno 11", "OPPO Reno 12"] },
+  { name: "Vivo", code: "VV", a: "#60a5fa", b: "#2563eb", models: ["Vivo Y02t", "Vivo Y16", "Vivo Y17s", "Vivo Y27", "Vivo Y36", "Vivo V29", "Vivo V30"] },
+  { name: "Realme", code: "RL", a: "#facc15", b: "#ca8a04", models: ["Realme C33", "Realme C35", "Realme C53", "Realme C55", "Realme C67", "Realme 11", "Realme 12"] },
+  { name: "Infinix", code: "IF", a: "#a3e635", b: "#4d7c0f", models: ["Infinix Hot 20", "Infinix Hot 30", "Infinix Hot 40", "Infinix Hot 40i", "Infinix Note 30", "Infinix Note 40"] },
+  { name: "Tecno", code: "TC", a: "#38bdf8", b: "#1d4ed8", models: ["Tecno Spark 10", "Tecno Spark 20", "Tecno Spark 20C", "Tecno Camon 20", "Tecno Camon 30", "Tecno Pova 6"] },
+  { name: "OnePlus", code: "1+", a: "#fb7185", b: "#e11d48", models: ["OnePlus Nord CE 3 Lite", "OnePlus Nord CE 4", "OnePlus Nord 3", "OnePlus 11", "OnePlus 12"] }
+];
+
+const basePricesUSD = {
+  "الشاشات": 50,
+  "الفلات شحن": 10,
+  "البطاريات": 20,
+  "إكسسوارات": 12,
+  "أدوات الصيانة": 25
+};
+
+const params = new URLSearchParams(window.location.search);
+let activeCat = subCategories.includes(params.get("cat")) ? params.get("cat") : "الشاشات";
+let selectedBrand = "all";
+let searchTerm = "";
+let currentProductsList = [];
+let cart = [];
+
+const pageCatTitle = document.getElementById("pageCatTitle");
+const subTabs = document.getElementById("subTabs");
+const brandsList = document.getElementById("brandsList");
+const productsGrid = document.getElementById("productsGrid");
+const searchInput = document.getElementById("searchInput");
+const cartList = document.getElementById("cartList");
+const cartGrandTotal = document.getElementById("cartGrandTotal");
+const cartSummaryTop = document.getElementById("cartSummaryTop");
+const navCartCount = document.getElementById("navCartCount");
+const confirmOrderBtn = document.getElementById("confirmOrderBtn");
+const invoiceBox = document.getElementById("invoiceBox");
+const invoiceBody = document.getElementById("invoiceBody");
+const invoiceItemsCount = document.getElementById("invoiceItemsCount");
+const invoiceFinalTotal = document.getElementById("invoiceFinalTotal");
+
+function calcUnitValue(usdAmount) {
+  if (currentCurrency === "IQD") {
+    return Math.round((usdAmount * EXCHANGE_RATE_IQD) / 250) * 250;
+  }
+  return usdAmount;
+}
+
+function formatMoney(amount) {
+  if (currentCurrency === "IQD") {
+    return `${amount.toLocaleString("en-US")} د.ع`;
+  }
+  return `${amount} $`;
+}
+
+function formatProductTitle(cat, model) {
+  if (cat === "الشاشات") return `شاشة ${model}`;
+  if (cat === "الفلات شحن") return `فلات شحن ${model}`;
+  if (cat === "البطاريات") return `بطارية ${model}`;
+  if (cat === "إكسسوارات") return `إكسسوار ${model}`;
+  return `أداة صيانة — ${model}`;
+}
+
+function renderTabs() {
+  pageCatTitle.textContent = activeCat;
+  subTabs.innerHTML = subCategories.map(c => `
+    <button class="sub-tab" type="button" aria-pressed="${activeCat === c}" onclick="switchCat('${c}')">${c}</button>
+  `).join("");
+}
+
+function switchCat(cat) {
+  activeCat = cat;
+  renderTabs();
+  renderProducts();
+}
+
+function renderBrands() {
+  const visibleBrands = selectedBrand === "all" ? brands : brands.filter(b => b.name === selectedBrand);
+  brandsList.innerHTML = visibleBrands.map(b => `
+    <div class="brand-box">
+      <div class="brand-top">
+        <div class="orb-3d" style="--a:${b.a};--b:${b.b};">${b.code}</div>
+        <div class="brand-name">${b.name}</div>
+      </div>
+      <div class="models-wrap">
+        ${b.models.map(m => `
+          <button class="model-btn" type="button" onclick="pickModel('${b.name}', '${m.replace(/'/g, "\\'")}')">${m}</button>
+        `).join("")}
+      </div>
+    </div>
+  `).join("");
+}
+
+function pickModel(brandName, modelName) {
+  selectedBrand = brandName;
+  searchTerm = modelName;
+  searchInput.value = modelName;
+  renderBrands();
+  renderProducts();
+}
+
+function renderProducts() {
+  const q = searchTerm.toLowerCase();
+  const list = [];
+
+  brands.forEach(b => {
+    if (selectedBrand !== "all" && b.name !== selectedBrand) return;
+    b.models.forEach((m, idx) => {
+      const title = formatProductTitle(activeCat, m);
+      if (!q || title.toLowerCase().includes(q) || b.name.toLowerCase().includes(q) || m.toLowerCase().includes(q)) {
+        const baseUSD = (basePricesUSD[activeCat] || 15) + (idx % 5) * 2;
+        list.push({
+          id: `${activeCat}-${b.name}-${m}`,
+          brand: b.name,
+          model: m,
+          cat: activeCat,
+          title,
+          priceUSD: baseUSD
+        });
+      }
+    });
+  });
+
+  currentProductsList = list.slice(0, 24);
+
+  productsGrid.innerHTML = currentProductsList.map((item, i) => `
+    <article class="prod-card">
+      <div class="prod-title">${item.title}</div>
+      <div class="prod-sub">النوع: ${item.cat} • الشركة: ${item.brand}</div>
+      <div class="prod-price-row">
+        <div>
+          <span class="price-tag">سعر القطعة</span>
+          <span class="price-val">${formatMoney(calcUnitValue(item.priceUSD))}</span>
+        </div>
+        <button class="add-to-cart-btn" type="button" onclick="addProductByIndex(${i})">إضافة إلى العربة</button>
+      </div>
+    </article>
+  `).join("") || `<p style="grid-column:1/-1;text-align:center;color:var(--muted);">لا توجد نتائج مطابقة.</p>`;
+}
+
+function addProductByIndex(index) {
+  const prod = currentProductsList[index];
+  if (!prod) return;
+  const existing = cart.find(c => c.id === prod.id);
+  if (existing) {
+    existing.qty += 1;
+  } else {
+    cart.push({ ...prod, qty: 1 });
+  }
+  invoiceBox.classList.remove("show");
+  renderCart();
+}
+
+function changeQty(id, delta) {
+  const target = cart.find(c => c.id === id);
+  if (!target) return;
+  target.qty += delta;
+  if (target.qty <= 0) {
+    cart = cart.filter(c => c.id !== id);
+  }
+  invoiceBox.classList.remove("show");
+  renderCart();
+}
+
+function removeItem(id) {
+  cart = cart.filter(c => c.id !== id);
+  invoiceBox.classList.remove("show");
+  renderCart();
+}
+
+function renderCart() {
+  const totalQty = cart.reduce((sum, item) => sum + item.qty, 0);
+  const grandTotal = cart.reduce((sum, item) => sum + (calcUnitValue(item.priceUSD) * item.qty), 0);
+
+  navCartCount.textContent = totalQty;
+  cartSummaryTop.textContent = `${totalQty} قطعة`;
+  cartGrandTotal.textContent = `الإجمالي: ${formatMoney(grandTotal)}`;
+  confirmOrderBtn.disabled = cart.length === 0;
+
+  if (!cart.length) {
+    cartList.innerHTML = `<p style="color:var(--muted);text-align:center;padding:12px;">العربة فارغة حالياً. اضغط على "إضافة إلى العربة" لأي منتج.</p>`;
+    return;
+  }
+
+  cartList.innerHTML = cart.map(item => {
+    const unitPrice = calcUnitValue(item.priceUSD);
+    const rowTotal = unitPrice * item.qty;
+    return `
+      <div class="cart-row">
+        <div>
+          <strong>${item.title}</strong>
+          <div style="font-size:0.88rem;color:var(--muted);">النوع: ${item.cat} • سعر القطعة: ${formatMoney(unitPrice)} • المجموع: ${formatMoney(rowTotal)}</div>
+        </div>
+        <div class="qty-controls">
+          <button class="qty-btn" type="button" onclick="changeQty('${item.id.replace(/'/g, "\\'")}', -1)">-</button>
+          <span style="font-weight:900;min-width:22px;text-align:center;">${item.qty}</span>
+          <button class="qty-btn" type="button" onclick="changeQty('${item.id.replace(/'/g, "\\'")}', 1)">+</button>
+          <button class="del-btn" type="button" onclick="removeItem('${item.id.replace(/'/g, "\\'")}')">حذف</button>
+        </div>
+      </div>
+    `;
+  }).join("");
+}
+
+confirmOrderBtn.addEventListener("click", () => {
+  if (!cart.length) return;
+
+  let totalPieces = 0;
+  let finalAmount = 0;
+
+  invoiceBody.innerHTML = cart.map(item => {
+    const unitPrice = calcUnitValue(item.priceUSD);
+    const lineTotal = unitPrice * item.qty;
+    totalPieces += item.qty;
+    finalAmount += lineTotal;
+
+    return `
+      <tr>
+        <td><strong>${item.title}</strong></td>
+        <td>${item.cat}</td>
+        <td>${item.qty}</td>
+        <td>${formatMoney(unitPrice)}</td>
+        <td><strong>${formatMoney(lineTotal)}</strong></td>
+      </tr>
+    `;
+  }).join("");
+
+  invoiceItemsCount.textContent = `إجمالي القطع: ${totalPieces}`;
+  invoiceFinalTotal.textContent = `المجموع الكلي النهائي: ${formatMoney(finalAmount)}`;
+  invoiceBox.classList.add("show");
+  invoiceBox.scrollIntoView({ behavior: "smooth", block: "nearest" });
+});
+
+document.querySelectorAll(".curr-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    currentCurrency = btn.dataset.curr;
+    document.querySelectorAll(".curr-btn").forEach(b => {
+      b.setAttribute("aria-pressed", b.dataset.curr === currentCurrency ? "true" : "false");
+    });
+    renderProducts();
+    renderCart();
+    if (invoiceBox.classList.contains("show")) {
+      confirmOrderBtn.click();
+    }
+  });
+});
+
+searchInput.addEventListener("input", e => {
+  searchTerm = e.target.value.trim();
+  renderProducts();
+});
+
+renderTabs();
+renderBrands();
+renderProducts();
+renderCart();
+</script>
+</body>
+</html>
