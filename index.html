@@ -1,12 +1,15 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
+<meta charset="UTF-8"><!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>الضمان | لصيانة وبيع قطع غيار الهواتف</title>
-<link rel="preconnect" href="https://googleapis.com">
-<link rel="preconnect" href="https://gstatic.com" crossorigin>
-<link href="https://googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&family=Lalezar&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&family=Lalezar&display=swap" rel="stylesheet">
 <style>
 :root {
   --bg: #f4f7f5;
@@ -47,7 +50,7 @@ body {
   line-height: 1.7;
   font-size: 16px;
   overflow-x: hidden;
-  background-image: 
+  background-image:
     radial-gradient(circle at 10% 10%, rgba(20, 184, 166, 0.08) 0%, transparent 40%),
     radial-gradient(circle at 90% 40%, rgba(217, 119, 6, 0.06) 0%, transparent 40%);
 }
@@ -56,7 +59,6 @@ a { text-decoration: none; color: inherit; }
 button, input { font-family: inherit; }
 .wrap { max-width: 1180px; margin: 0 auto; padding: 0 20px; }
 
-/* الشريط العلوي */
 .navbar {
   position: sticky; top: 0; z-index: 40;
   background: var(--surface-glass);
@@ -64,7 +66,7 @@ button, input { font-family: inherit; }
   border-bottom: 1px solid var(--line);
   padding: 14px 0;
 }
-.navbar .wrap { display: flex; align-items: center; justify-content: space-between; }
+.navbar .wrap { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
 .nav-logo {
   font-family: 'Lalezar', sans-serif; font-size: 1.9rem;
   color: var(--emerald); display: flex; align-items: center; gap: 8px;
@@ -85,7 +87,6 @@ button, input { font-family: inherit; }
   padding: 1px 8px; border-radius: 99px; font-weight: 900;
 }
 
-/* الواجهة الرئيسية */
 .hero {
   position: relative; padding: 75px 0 100px; text-align: center;
   background: linear-gradient(155deg, #093834 0%, #0f766e 60%, #115e59 100%);
@@ -132,13 +133,11 @@ button, input { font-family: inherit; }
 }
 .btn-glass:hover { background: rgba(255,255,255,0.22); }
 
-/* العناوين */
 section { padding: 60px 0; }
 .sec-head { text-align: center; margin-bottom: 36px; }
 .sec-head h2 { font-size: 2.1rem; font-weight: 900; color: var(--ink); margin-bottom: 6px; }
 .sec-head p { color: var(--muted); font-size: 1.05rem; }
 
-/* الأقسام العصرية */
 .cats-grid {
   display: grid; grid-template-columns: repeat(auto-fit, minmax(215px, 1fr));
   gap: 18px; margin-bottom: 36px;
@@ -173,7 +172,6 @@ section { padding: 60px 0; }
 .cat-card h3 { position: relative; z-index: 1; font-size: 1.3rem; font-weight: 900; margin-bottom: 4px; color: var(--ink); }
 .cat-card span { position: relative; z-index: 1; color: var(--muted); font-size: 0.9rem; }
 
-/* شريط البحث والفلترة */
 .filter-bar {
   background: var(--surface); padding: 20px; border-radius: 24px;
   border: 1px solid var(--line); box-shadow: var(--shadow-sm);
@@ -203,7 +201,6 @@ section { padding: 60px 0; }
   box-shadow: 0 6px 16px rgba(15, 118, 110, 0.25);
 }
 
-/* شبكة المنتجات */
 .products-grid {
   display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
   gap: 20px;
@@ -236,7 +233,581 @@ section { padding: 60px 0; }
 .add-btn:hover { background: var(--emerald); color: #fff; transform: scale(1.04); }
 .add-btn svg { width: 18px; height: 18px; stroke: currentColor; fill: none; stroke-width: 2.5; }
 
-/* قسم الصيانة */
 .services-sec {
   background: var(--surface); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
 }
+.services-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 20px;
+}
+.srv-card {
+  background: var(--bg); border: 1px solid var(--line); border-radius: 22px;
+  padding: 24px;
+}
+.srv-card h3 { font-size: 1.2rem; font-weight: 800; margin-bottom: 8px; color: var(--emerald); }
+.srv-card p { color: var(--muted); font-size: 0.96rem; }
+
+.cart-drawer {
+  position: fixed; top: 0; left: 0; width: 100%; max-width: 400px; height: 100vh;
+  background: var(--surface); border-right: 1px solid var(--line);
+  box-shadow: var(--shadow-lg); z-index: 60; padding: 24px;
+  display: none; flex-direction: column; gap: 16px;
+}
+.cart-drawer.open { display: flex; }
+.cart-head { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--line); padding-bottom: 12px; }
+.cart-items { flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 12px; }
+.cart-item { background: var(--bg); padding: 12px 14px; border-radius: 14px; display: flex; justify-content: space-between; align-items: center; }
+
+footer { text-align: center; padding: 36px 20px; color: var(--muted); font-size: 0.95rem; }
+</style>
+</head>
+<body>
+
+<header class="navbar">
+  <div class="wrap">
+    <a href="#" class="nav-logo">الضمان</a>
+    <nav class="nav-links">
+      <a href="#parts">قطع الغيار</a>
+      <a href="#services">خدمات الصيانة</a>
+    </nav>
+    <button class="cart-trigger" id="openCartBtn" type="button">
+      <span>السلة</span>
+      <span class="cart-badge" id="cartCount">0</span>
+    </button>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="organic-shape s1"></div>
+  <div class="organic-shape s2"></div>
+  <div class="wrap">
+    <span class="pill-badge">قطع أصلية • صيانة سريعة</span>
+    <h1>الضمان</h1>
+    <div class="slogan">لصيانة وبيع قطع غيار الهواتف</div>
+    <p>تصفح قطع الغيار حسب النوع أو الشركة، وأضف ما تحتاجه إلى سلة الطلبات بسهولة.</p>
+    <div class="hero-btns">
+      <a href="#parts" class="btn-main">تصفح القطع</a>
+      <a href="#services" class="btn-glass">خدمات الصيانة</a>
+    </div>
+  </div>
+</section>
+
+<section id="parts">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>قطع الغيار</h2>
+      <p>اختر القسم أو ابحث باسم الجهاز أو القطعة</p>
+    </div>
+
+    <div class="cats-grid" id="catsGrid">
+      <button class="cat-card" type="button" style="--c:#0f766e" data-cat="all" aria-pressed="true">
+        <div class="cat-icon-box">
+          <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+        </div>
+        <h3>جميع القطع</h3>
+        <span>عرض كامل المتوفر</span>
+      </button>
+      <button class="cat-card" type="button" style="--c:#0284c7" data-cat="شاشات" aria-pressed="false">
+        <div class="cat-icon-box">
+          <svg viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="2"/><line x1="11" y1="18" x2="13" y2="18"/></svg>
+        </div>
+        <h3>شاشات</h3>
+        <span>OLED و LCD أصلية</span>
+      </button>
+      <button class="cat-card" type="button" style="--c:#d97706" data-cat="بطاريات" aria-pressed="false">
+        <div class="cat-icon-box">
+          <svg viewBox="0 0 24 24"><rect x="2" y="7" width="18" height="10" rx="2"/><line x1="22" y1="11" x2="22" y2="13"/></svg>
+        </div>
+        <h3>بطاريات</h3>
+        <span>سعة عالية وأمان</span>
+      </button>
+      <button class="cat-card" type="button" style="--c:#4f46e5" data-cat="ملحقات وصيانة" aria-pressed="false">
+        <div class="cat-icon-box">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        </div>
+        <h3>ملحقات وصيانة</h3>
+        <span>مداخل شحن، كاميرات، أدوات</span>
+      </button>
+    </div>
+
+    <div class="filter-bar">
+      <div class="search-wrap">
+        <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <input class="search-input" id="searchInput" type="search" placeholder="ابحث عن شاشة آيفون، بطارية سامسونج، مدخل شحن...">
+      </div>
+      <div class="brands-row" id="brandsRow">
+        <button class="brand-chip" type="button" data-brand="all" aria-pressed="true">الكل</button>
+        <button class="brand-chip" type="button" data-brand="Apple" aria-pressed="false">Apple</button>
+        <button class="brand-chip" type="button" data-brand="Samsung" aria-pressed="false">Samsung</button>
+        <button class="brand-chip" type="button" data-brand="Xiaomi" aria-pressed="false">Xiaomi</button>
+      </div>
+    </div>
+
+    <div class="products-grid" id="productsGrid"></div>
+  </div>
+</section>
+
+<section class="services-sec" id="services">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>خدمات الصيانة</h2>
+      <p>فحص دقيق وإصلاح أعطال الهواتف بعناية</p>
+    </div>
+    <div class="services-grid">
+      <div class="srv-card">
+        <h3>تبديل الشاشات</h3>
+        <p>تركيب شاشات بدقة عالية مع فحص اللمس والألوان قبل التسليم.</p>
+      </div>
+      <div class="srv-card">
+        <h3>تبديل البطاريات</h3>
+        <p>معالجة ضعف الشحن والانتفاخ ببطاريات موثوقة.</p>
+      </div>
+      <div class="srv-card">
+        <h3>صيانة البورد والشحن</h3>
+        <p>إصلاح مداخل الشحن، الأزرار، وأعطال الدوائر الإلكترونية.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<aside class="cart-drawer" id="cartDrawer" aria-label="سلة المشتريات">
+  <div class="cart-head">
+    <h3>سلة الطلبات</h3>
+    <button id="closeCartBtn" type="button" style="background:none;border:none;font-size:1.3rem;cursor:pointer;color:var(--ink);">✕</button>
+  </div>
+  <div class="cart-items" id="cartItems"></div>
+  <div id="cartTotal" style="font-weight:900;font-size:1.1rem;color:var(--emerald);">المجموع: 0</div>
+</aside>
+
+<footer>
+  <div class="wrap">الضمان لصيانة وبيع قطع غيار الهواتف</div>
+</footer>
+
+<script>
+const products = [
+  { id: 1, title: "شاشة iPhone 13 الأصلية", cat: "شاشات", brand: "Apple", price: 120 },
+  { id: 2, title: "بطارية Galaxy S22 Ultra", cat: "بطاريات", brand: "Samsung", price: 35 },
+  { id: 3, title: "مدخل شحن Redmi Note 12", cat: "ملحقات وصيانة", brand: "Xiaomi", price: 0 },
+  { id: 4, title: "شاشة Galaxy A54", cat: "شاشات", brand: "Samsung", price: 65 }
+];
+
+let selectedCat = "all";
+let selectedBrand = "all";
+let searchQuery = "";
+let cart = [];
+
+const productsGrid = document.getElementById("productsGrid");
+const cartCount = document.getElementById("cartCount");
+const cartItems = document.getElementById("cartItems");
+const cartTotal = document.getElementById("cartTotal");
+const cartDrawer = document.getElementById("cartDrawer");
+
+function renderProducts() {
+  const filtered = products.filter(p => {
+    const matchCat = selectedCat === "all" || p.cat === selectedCat;
+    const matchBrand = selectedBrand === "all" || p.brand === selectedBrand;
+    const matchSearch = !searchQuery || p.title.toLowerCase().includes(searchQuery.toLowerCase());
+    return matchCat && matchBrand && matchSearch;
+  });
+
+  if (!filtered.length) {
+    productsGrid.innerHTML = `<p style="grid-column:1/-1;text-align:center;color:var(--muted);">لا توجد قطع مطابقة للبحث الحالي.</p>`;
+    return;
+  }
+
+  productsGrid.innerHTML = filtered.map(p => `
+    <article class="prod-card">
+      <div class="prod-meta">
+        <span class="prod-cat">${p.cat}</span>
+        <span class="prod-brand">${p.brand}</span>
+      </div>
+      <h3 class="prod-title">${p.title}</h3>
+      <div class="prod-footer">
+        <span class="prod-price ${p.price ? "" : "ask"}">${p.price ? p.price + " $" : "السعر عند الطلب"}</span>
+        <button class="add-btn" type="button" onclick="addToCart(${p.id})">إضافة</button>
+      </div>
+    </article>
+  `).join("");
+}
+
+function addToCart(id) {
+  const item = products.find(p => p.id === id);
+  if (!item) return;
+  const existing = cart.find(c => c.id === id);
+  if (existing) existing.qty += 1;
+  else cart.push({ ...item, qty: 1 });
+  renderCart();
+}
+
+function renderCart() {
+  const totalQty = cart.reduce((sum, i) => sum + i.qty, 0);
+  const totalPrice = cart.reduce((sum, i) => sum + (i.price * i.qty), 0);
+  cartCount.textContent = totalQty;
+  cartTotal.textContent = `المجموع: ${totalPrice} $`;
+
+  if (!cart.length) {
+    cartItems.innerHTML = `<p style="color:var(--muted);text-align:center;">السلة فارغة حالياً.</p>`;
+    return;
+  }
+
+  cartItems.innerHTML = cart.map(i => `
+    <div class="cart-item">
+      <div>
+        <strong>${i.title}</strong><br>
+        <small style="color:var(--muted);">الكمية: ${i.qty}</small>
+      </div>
+      <span>${i.price ? (i.price * i.qty) + " $" : "حسب الطلب"}</span>
+    </div>
+  `).join("");
+}
+
+document.querySelectorAll(".cat-card").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll(".cat-card").forEach(b => b.setAttribute("aria-pressed", "false"));
+    btn.setAttribute("aria-pressed", "true");
+    selectedCat = btn.dataset.cat;
+    renderProducts();
+  });
+});
+
+document.querySelectorAll(".brand-chip").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll(".brand-chip").forEach(b => b.setAttribute("aria-pressed", "false"));
+    btn.setAttribute("aria-pressed", "true");
+    selectedBrand = btn.dataset.brand;
+    renderProducts();
+  });
+});
+
+document.getElementById("searchInput").addEventListener("input", e => {
+  searchQuery = e.target.value.trim();
+  renderProducts();
+});
+
+document.getElementById("openCartBtn").addEventListener("click", () => cartDrawer.classList.add("open"));
+document.getElementById("closeCartBtn").addEventListener("click", () => cartDrawer.classList.remove("open"));
+
+renderProducts();
+renderCart();
+</script>
+</body>
+</html>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>الضمان | لصيانة وبيع قطع غيار الهواتف</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&family=Lalezar&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #f4f7f5;
+  --surface: #ffffff;
+  --surface-glass: rgba(255, 255, 255, 0.88);
+  --ink: #132a24;
+  --muted: #5c756e;
+  --line: #dfeae5;
+  --emerald: #0f766e;
+  --emerald-light: #14b8a6;
+  --sage: #e6f4f1;
+  --gold: #d97706;
+  --shadow-sm: 0 4px 16px rgba(19, 42, 36, 0.04);
+  --shadow-md: 0 12px 32px rgba(19, 42, 36, 0.08);
+  --shadow-lg: 0 24px 48px rgba(15, 118, 110, 0.14);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0b1614;
+    --surface: #12221f;
+    --surface-glass: rgba(18, 34, 31, 0.88);
+    --ink: #eaf4f1;
+    --muted: #8ea8a0;
+    --line: #1f3631;
+    --sage: #172e29;
+    --shadow-sm: 0 4px 16px rgba(0, 0, 0, 0.25);
+    --shadow-md: 0 12px 32px rgba(0, 0, 0, 0.4);
+  }
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Tajawal', sans-serif;
+  background-color: var(--bg);
+  color: var(--ink);
+  line-height: 1.7;
+  font-size: 16px;
+  overflow-x: hidden;
+  background-image:
+    radial-gradient(circle at 10% 10%, rgba(20, 184, 166, 0.08) 0%, transparent 40%),
+    radial-gradient(circle at 90% 40%, rgba(217, 119, 6, 0.06) 0%, transparent 40%);
+}
+
+a { text-decoration: none; color: inherit; }
+button, input { font-family: inherit; }
+.wrap { max-width: 1180px; margin: 0 auto; padding: 0 20px; }
+
+.navbar {
+  position: sticky; top: 0; z-index: 40;
+  background: var(--surface-glass);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--line);
+  padding: 14px 0;
+}
+.navbar .wrap { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.nav-logo {
+  font-family: 'Lalezar', sans-serif; font-size: 1.9rem;
+  color: var(--emerald); display: flex; align-items: center; gap: 8px;
+}
+.nav-links { display: flex; gap: 24px; font-weight: 700; color: var(--muted); }
+.nav-links a:hover { color: var(--emerald); }
+
+.cart-trigger {
+  position: relative; background: var(--emerald); color: #fff;
+  border: none; border-radius: 16px; padding: 10px 18px;
+  font-weight: 800; cursor: pointer; display: flex; align-items: center; gap: 8px;
+  box-shadow: 0 8px 20px rgba(15, 118, 110, 0.25);
+  transition: transform 0.2s, background 0.2s;
+}
+.cart-trigger:hover { transform: translateY(-2px); background: #0d635c; }
+.cart-badge {
+  background: #f59e0b; color: #1c1917; font-size: 0.85rem;
+  padding: 1px 8px; border-radius: 99px; font-weight: 900;
+}
+
+.hero {
+  position: relative; padding: 75px 0 100px; text-align: center;
+  background: linear-gradient(155deg, #093834 0%, #0f766e 60%, #115e59 100%);
+  color: #fff; overflow: hidden;
+  border-bottom-left-radius: 44px; border-bottom-right-radius: 44px;
+  box-shadow: var(--shadow-lg);
+}
+.organic-shape {
+  position: absolute; border-radius: 50%; filter: blur(60px); opacity: 0.35;
+  animation: drift 12s ease-in-out infinite alternate;
+}
+.s1 { width: 380px; height: 380px; background: #2dd4bf; top: -120px; right: -80px; }
+.s2 { width: 320px; height: 320px; background: #fbbf24; bottom: -100px; left: -60px; animation-delay: -5s; }
+@keyframes drift { to { transform: translate(30px, 20px) scale(1.08); } }
+
+.hero .wrap { position: relative; z-index: 2; }
+.pill-badge {
+  display: inline-block; background: rgba(255,255,255,0.14);
+  border: 1px solid rgba(255,255,255,0.25); backdrop-filter: blur(8px);
+  padding: 6px 18px; border-radius: 99px; font-size: 0.9rem; font-weight: 700;
+  margin-bottom: 16px; color: #ccfbf1;
+}
+.hero h1 {
+  font-family: 'Lalezar', sans-serif; font-size: clamp(4.2rem, 12vw, 7.2rem);
+  line-height: 1; margin-bottom: 8px;
+  background: linear-gradient(to bottom, #ffffff, #99f6e4);
+  -webkit-background-clip: text; color: transparent;
+}
+.hero .slogan {
+  font-size: clamp(1.3rem, 4vw, 2rem); font-weight: 800; color: #fde68a; margin-bottom: 14px;
+}
+.hero p { max-width: 560px; margin: 0 auto 30px; color: #d1fae5; font-size: 1.08rem; }
+.hero-btns { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+.btn-main {
+  background: #f59e0b; color: #1c1917; font-weight: 800; padding: 14px 28px;
+  border-radius: 16px; border: none; cursor: pointer; font-size: 1.05rem;
+  box-shadow: 0 10px 25px rgba(245, 158, 11, 0.35); transition: 0.25s;
+}
+.btn-main:hover { transform: translateY(-3px); background: #fbbf24; }
+.btn-glass {
+  background: rgba(255,255,255,0.12); color: #fff; font-weight: 700;
+  padding: 14px 28px; border-radius: 16px; border: 1px solid rgba(255,255,255,0.3);
+  backdrop-filter: blur(8px); cursor: pointer; font-size: 1.05rem; transition: 0.25s;
+}
+.btn-glass:hover { background: rgba(255,255,255,0.22); }
+
+section { padding: 60px 0; }
+.sec-head { text-align: center; margin-bottom: 36px; }
+.sec-head h2 { font-size: 2.1rem; font-weight: 900; color: var(--ink); margin-bottom: 6px; }
+.sec-head p { color: var(--muted); font-size: 1.05rem; }
+
+.cats-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(215px, 1fr));
+  gap: 18px; margin-bottom: 36px;
+}
+.cat-card {
+  position: relative; background: var(--surface); border: 2px solid var(--line);
+  border-radius: 26px; padding: 26px 20px; text-align: right; cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+  box-shadow: var(--shadow-sm); overflow: hidden; display: flex; flex-direction: column;
+}
+.cat-card::after {
+  content: ""; position: absolute; inset: 0; opacity: 0;
+  background: linear-gradient(135deg, var(--c), transparent 80%);
+  transition: opacity 0.3s; z-index: 0;
+}
+.cat-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-md); border-color: var(--c); }
+.cat-card[aria-pressed="true"] {
+  border-color: var(--c); box-shadow: 0 14px 32px rgba(15, 118, 110, 0.16);
+  transform: translateY(-4px);
+}
+.cat-card[aria-pressed="true"]::after { opacity: 0.08; }
+
+.cat-icon-box {
+  position: relative; z-index: 1; width: 60px; height: 60px; border-radius: 18px;
+  background: var(--c); color: #fff; display: grid; place-items: center;
+  margin-bottom: 16px; box-shadow: 0 8px 18px rgba(0,0,0,0.12);
+  transition: transform 0.3s;
+}
+.cat-card:hover .cat-icon-box { transform: scale(1.08) rotate(-4deg); }
+.cat-icon-box svg { width: 30px; height: 30px; stroke: #fff; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+.cat-card h3 { position: relative; z-index: 1; font-size: 1.3rem; font-weight: 900; margin-bottom: 4px; color: var(--ink); }
+.cat-card span { position: relative; z-index: 1; color: var(--muted); font-size: 0.9rem; }
+
+.filter-bar {
+  background: var(--surface); padding: 20px; border-radius: 24px;
+  border: 1px solid var(--line); box-shadow: var(--shadow-sm);
+  margin-bottom: 28px; display: flex; flex-direction: column; gap: 16px;
+}
+.search-wrap { position: relative; }
+.search-wrap svg {
+  position: absolute; right: 18px; top: 50%; transform: translateY(-50%);
+  width: 22px; height: 22px; stroke: var(--muted); fill: none; stroke-width: 2;
+}
+.search-input {
+  width: 100%; padding: 14px 50px 14px 20px; border-radius: 16px;
+  border: 2px solid var(--line); background: var(--bg); color: var(--ink);
+  font-size: 1.05rem; transition: 0.2s;
+}
+.search-input:focus { outline: none; border-color: var(--emerald); background: var(--surface); }
+
+.brands-row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+.brand-chip {
+  padding: 8px 18px; border-radius: 14px; border: 1.5px solid var(--line);
+  background: var(--bg); color: var(--ink); font-weight: 700; cursor: pointer;
+  transition: 0.2s; font-size: 0.95rem;
+}
+.brand-chip:hover { border-color: var(--emerald); }
+.brand-chip[aria-pressed="true"] {
+  background: var(--emerald); color: #fff; border-color: var(--emerald);
+  box-shadow: 0 6px 16px rgba(15, 118, 110, 0.25);
+}
+
+.products-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 20px;
+}
+.prod-card {
+  background: var(--surface); border: 1px solid var(--line);
+  border-radius: 24px; padding: 22px; display: flex; flex-direction: column;
+  box-shadow: var(--shadow-sm); transition: all 0.3s ease;
+}
+.prod-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-md); border-color: var(--emerald-light); }
+.prod-meta {
+  display: flex; justify-content: space-between; align-items: center;
+  margin-bottom: 12px; font-size: 0.85rem; font-weight: 700;
+}
+.prod-cat { background: var(--sage); color: var(--emerald); padding: 4px 12px; border-radius: 10px; }
+.prod-brand { color: var(--muted); }
+.prod-title { font-size: 1.2rem; font-weight: 800; margin-bottom: 12px; line-height: 1.4; }
+.prod-footer {
+  margin-top: auto; padding-top: 16px; border-top: 1px dashed var(--line);
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+}
+.prod-price { font-size: 1.25rem; font-weight: 900; color: var(--emerald); }
+.prod-price.ask { font-size: 0.95rem; color: var(--muted); font-weight: 700; }
+
+.add-btn {
+  background: var(--sage); color: var(--emerald); border: none;
+  padding: 10px 16px; border-radius: 14px; font-weight: 800; cursor: pointer;
+  display: flex; align-items: center; gap: 6px; transition: 0.2s;
+}
+.add-btn:hover { background: var(--emerald); color: #fff; transform: scale(1.04); }
+.add-btn svg { width: 18px; height: 18px; stroke: currentColor; fill: none; stroke-width: 2.5; }
+
+.services-sec {
+  background: var(--surface); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
+}
+.services-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 20px;
+}
+.srv-card {
+  background: var(--bg); border: 1px solid var(--line); border-radius: 22px;
+  padding: 24px;
+}
+.srv-card h3 { font-size: 1.2rem; font-weight: 800; margin-bottom: 8px; color: var(--emerald); }
+.srv-card p { color: var(--muted); font-size: 0.96rem; }
+
+.cart-drawer {
+  position: fixed; top: 0; left: 0; width: 100%; max-width: 400px; height: 100vh;
+  background: var(--surface); border-right: 1px solid var(--line);
+  box-shadow: var(--shadow-lg); z-index: 60; padding: 24px;
+  display: none; flex-direction: column; gap: 16px;
+}
+.cart-drawer.open { display: flex; }
+.cart-head { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--line); padding-bottom: 12px; }
+.cart-items { flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 12px; }
+.cart-item { background: var(--bg); padding: 12px 14px; border-radius: 14px; display: flex; justify-content: space-between; align-items: center; }
+
+footer { text-align: center; padding: 36px 20px; color: var(--muted); font-size: 0.95rem; }
+</style>
+</head>
+<body>
+
+<header class="navbar">
+  <div class="wrap">
+    <a href="#" class="nav-logo">الضمان</a>
+    <nav class="nav-links">
+      <a href="#parts">قطع الغيار</a>
+      <a href="#services">خدمات الصيانة</a>
+    </nav>
+    <button class="cart-trigger" id="openCartBtn" type="button">
+      <span>السلة</span>
+      <span class="cart-badge" id="cartCount">0</span>
+    </button>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="organic-shape s1"></div>
+  <div class="organic-shape s2"></div>
+  <div class="wrap">
+    <span class="pill-badge">قطع أصلية • صيانة سريعة</span>
+    <h1>الضمان</h1>
+    <div class="slogan">لصيانة وبيع قطع غيار الهواتف</div>
+    <p>تصفح قطع الغيار حسب النوع أو الشركة، وأضف ما تحتاجه إلى سلة الطلبات بسهولة.</p>
+    <div class="hero-btns">
+      <a href="#parts" class="btn-main">تصفح القطع</a>
+      <a href="#services" class="btn-glass">خدمات الصيانة</a>
+    </div>
+  </div>
+</section>
+
+<section id="parts">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>قطع الغيار</h2>
+      <p>اختر القسم أو ابحث باسم الجهاز أو القطعة</p>
+    </div>
+
+    <div class="cats-grid" id="catsGrid">
+      <button class="cat-card" type="button" style="--c:#0f766e" data-cat="all" aria-pressed="true">
+        <div class="cat-icon-box">
+          <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+        </div>
+        <h3>جميع القطع</h3>
+        <span>عرض كامل المتوفر</span>
+      </button>
+      <button class="cat-card" type="button" style="--c:#0284c7" data-cat="شاشات" aria-pressed="false">
+        <div class="cat-icon-box">
+          <svg viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="2"/><line x1="11" y1="18" x2="13" y2="18"/></svg>
+        </div>
+        <h3>شاشات</h3>
+        <span>OLED و LCD أصلية</span>
+      </button>
+      <button class="cat-card" type="button" style="--c:#d97706" data-cat="بطاريات" aria-pressed="false">
+        <div class="cat-icon-box">
+          <svg viewBox="0 0 24 24"><rect x="2" y="7" width="18" height="10" rx="2"/><line x1="22" y1="11" x2="22" y2="13"/></svg>
+        </div>
+        <h3>بطاريات</h3>
+        <span>سعة عالية وأمان</span>
+      </button>
+      <button class="cat-card" type="button" style="--c:#4f46e5" data-cat="ملحقات وصيانة" aria-pressed="false">
+        <div class="cat-icon-box">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65
