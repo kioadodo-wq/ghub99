@@ -10,276 +10,7 @@
 </body>
 </html>
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>متجر قطع وصيانة الهواتف</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;900&display=swap" rel="stylesheet">
-<style>
-:root{
-  --bg:#f6f3ff; --card:#fff; --ink:#1b1340; --muted:#6a6590; --line:#e4defa;
-  --violet:#6c3cff; --pink:#ff3d81; --cyan:#00cfff; --yellow:#ffd23f; --green:#19c37d;
-}
-@media (prefers-color-scheme: dark){
-  :root{--bg:#120d2b;--card:#1d1640;--ink:#f3f0ff;--muted:#a9a3d1;--line:#32295f}
-}
-*{box-sizing:border-box;margin:0}
-html{scroll-behavior:smooth}
-body{font-family:'Tajawal',Tahoma,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.7;font-size:17px;overflow-x:hidden}
-a{color:inherit;text-decoration:none}
-.wrap{max-width:1100px;margin:0 auto;padding:0 18px}
-:focus-visible{outline:3px solid var(--yellow);outline-offset:2px}
-
-/* header */
-header{background:#150f35;color:#fff;position:sticky;top:0;z-index:10;box-shadow:0 4px 18px #0004}
-.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 0}
-.logo{font-weight:900;font-size:1.25rem;display:flex;align-items:center;gap:8px}
-.logo i{font-style:normal;background:linear-gradient(135deg,var(--pink),var(--violet));width:36px;height:36px;border-radius:10px;display:grid;place-items:center}
-.btn{display:inline-block;background:linear-gradient(135deg,var(--pink),#ff7a3d);color:#fff;font-weight:700;border:0;border-radius:12px;padding:10px 20px;font-family:inherit;font-size:1rem;cursor:pointer;transition:transform .15s,box-shadow .15s;box-shadow:0 6px 16px #ff3d8140}
-.btn:hover{transform:translateY(-2px) scale(1.03);box-shadow:0 10px 22px #ff3d8160}
-.btn.wa{background:linear-gradient(135deg,#25d366,#128c7e);box-shadow:0 6px 16px #25d36640}
-.btn.ghost{background:#ffffff1a;box-shadow:none;border:2px solid #ffffff55}
-
-/* hero */
-.hero{position:relative;color:#fff;background:linear-gradient(135deg,#2a1670,#6c3cff 55%,#ff3d81);padding:50px 0 70px;overflow:hidden}
-.blob{position:absolute;border-radius:50%;filter:blur(40px);opacity:.55;animation:float 9s ease-in-out infinite}
-.b1{width:260px;height:260px;background:var(--cyan);top:-70px;left:-60px}
-.b2{width:220px;height:220px;background:var(--yellow);bottom:-80px;right:30%;animation-delay:-4s}
-.heroin{position:relative;display:grid;grid-template-columns:1.2fr .8fr;gap:30px;align-items:center}
-.pill{display:inline-block;background:#ffffff26;border-radius:999px;padding:4px 16px;font-size:.92rem;margin-bottom:14px}
-.hero h1{font-size:clamp(2rem,5.2vw,3.3rem);font-weight:900;line-height:1.3}
-.hero h1 b{color:var(--yellow)}
-.hero p{color:#ece6ff;max-width:500px;margin:14px 0 26px}
-.row{display:flex;gap:10px;flex-wrap:wrap}
-.phone{justify-self:center;width:190px;height:360px;border-radius:34px;background:#0e0a24;border:6px solid #fff;position:relative;animation:float 5s ease-in-out infinite;box-shadow:0 30px 60px #0006}
-.phone::before{content:"";position:absolute;top:10px;left:50%;width:60px;height:8px;border-radius:9px;background:#2d2560;transform:translateX(-50%)}
-.screen{position:absolute;inset:30px 10px 14px;border-radius:20px;background:linear-gradient(160deg,var(--cyan),var(--violet) 55%,var(--pink));display:grid;place-items:center;font-size:4rem}
-.tool{position:absolute;font-size:2rem;animation:float 4s ease-in-out infinite}
-.t1{top:6%;right:-18px}.t2{bottom:14%;left:-24px;animation-delay:-2s}.t3{top:44%;right:-34px;animation-delay:-1s}
-@keyframes float{50%{transform:translateY(-14px)}}
-
-/* ticker */
-.ticker{background:var(--yellow);color:#2a1670;font-weight:800;overflow:hidden;white-space:nowrap;padding:10px 0;transform:rotate(-1deg);margin:-26px -10px 0;position:relative;z-index:2}
-.track{display:inline-block;animation:slide 28s linear infinite}
-.track span{margin:0 26px}
-@keyframes slide{to{transform:translateX(50%)}}
-
-section{padding:50px 0}
-h2{font-size:1.8rem;font-weight:900;margin-bottom:4px}
-.sub{color:var(--muted);margin-bottom:22px}
-
-/* perks */
-.perks{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;margin-top:6px}
-.perk{background:var(--card);border-radius:16px;padding:18px;border:1px solid var(--line);text-align:center;transition:transform .2s}
-.perk:hover{transform:translateY(-5px) rotate(-1deg)}
-.perk em{font-style:normal;font-size:2rem;display:block}
-.perk strong{display:block}
-.perk span{color:var(--muted);font-size:.9rem}
-
-/* products */
-.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px}
-.chip{background:var(--card);color:var(--ink);border:2px solid var(--line);border-radius:999px;padding:6px 18px;font-family:inherit;font-weight:700;font-size:.95rem;cursor:pointer;transition:.15s}
-.chip:hover{border-color:var(--violet)}
-.chip[aria-pressed="true"]{background:linear-gradient(135deg,var(--violet),var(--pink));color:#fff;border-color:transparent}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(235px,1fr));gap:18px}
-.item{background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden;display:flex;flex-direction:column;transition:transform .2s,box-shadow .2s;animation:pop .4s both}
-.item:hover{transform:translateY(-8px);box-shadow:0 18px 34px #6c3cff30}
-@keyframes pop{from{opacity:0;transform:scale(.92)}}
-.thumb{height:140px;display:grid;place-items:center;font-size:3.6rem;position:relative}
-.thumb img{width:100%;height:100%;object-fit:cover}
-.badge{position:absolute;top:10px;right:10px;background:var(--yellow);color:#2a1670;font-weight:900;font-size:.8rem;border-radius:999px;padding:2px 12px}
-.info{padding:14px 16px 16px;display:flex;flex-direction:column;gap:2px;flex:1}
-.info h3{font-size:1.05rem;font-weight:800}
-.cat{color:var(--muted);font-size:.88rem}
-.price{font-weight:900;font-size:1.25rem;color:var(--violet);margin:6px 0 12px}
-.old{color:var(--muted);font-weight:400;font-size:.9rem;text-decoration:line-through;margin-right:8px}
-.info .btn{margin-top:auto;text-align:center}
-.empty{color:var(--muted)}
-
-/* services */
-.services{background:linear-gradient(160deg,#1b1340,#2a1670);color:#fff}
-.services .sub{color:#c9c2f2}
-.svcgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}
-.svc{background:#ffffff14;border:1px solid #ffffff22;border-radius:18px;padding:18px;transition:.2s}
-.svc:hover{background:#ffffff24;transform:translateY(-4px)}
-.svc em{font-style:normal;font-size:2rem}
-.svc h3{font-size:1.1rem;margin:4px 0 2px}
-.svc small{color:#c9c2f2}
-.svc .p{font-weight:900;color:var(--yellow);font-size:1.2rem;margin-top:6px}
-
-.contact{text-align:center}
-.contact p{margin-bottom:8px;color:var(--muted)}
-footer{background:#150f35;color:#a9a3d1;text-align:center;padding:20px 0;font-size:.9rem}
-
-/* floating whatsapp */
-.fab{position:fixed;bottom:18px;left:18px;z-index:20;width:58px;height:58px;border-radius:50%;background:#25d366;display:grid;place-items:center;font-size:1.8rem;box-shadow:0 8px 22px #25d36680;animation:pulse 2s infinite}
-@keyframes pulse{0%{box-shadow:0 0 0 0 #25d36699}70%{box-shadow:0 0 0 16px #25d36600}100%{box-shadow:0 0 0 0 #25d36600}}
-
-@media (max-width:760px){
-  .heroin{grid-template-columns:1fr;text-align:center}
-  .hero p{margin-inline:auto}.row{justify-content:center}
-  .phone{width:150px;height:290px}.screen{font-size:3rem}
-}
-@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-</style>
-</head>
-<body>
-
-<header>
-  <div class="wrap bar">
-    <div class="logo"><i>📱</i><span id="storeName"></span></div>
-    <a class="btn wa" id="waTop" target="_blank" rel="noopener">واتساب</a>
-  </div>
-</header>
-
-<div class="hero">
-  <div class="blob b1"></div><div class="blob b2"></div>
-  <div class="wrap heroin">
-    <div>
-      <span class="pill">🔥 عروض هذا الأسبوع</span>
-      <h1>هاتفك عطلان؟ <b>نصلحه</b> بسرعة وبضمان!</h1>
-      <p>شاشات، بطاريات، شواحن وإكسسوارات بأسعار منافسة. اطلب مباشرة عبر واتساب واستلم بسرعة.</p>
-      <div class="row">
-        <a class="btn" href="#products">تسوّق الآن</a>
-        <a class="btn ghost" href="#services">أسعار الصيانة</a>
-      </div>
-    </div>
-    <div class="phone">
-      <div class="screen">⚡</div>
-      <span class="tool t1">🔧</span><span class="tool t2">🔋</span><span class="tool t3">🛠️</span>
-    </div>
-  </div>
-</div>
-
-<div class="ticker"><div class="track" id="track"></div></div>
-
-<section>
-  <div class="wrap">
-    <div class="perks">
-      <div class="perk"><em>🚚</em><strong>توصيل سريع</strong><span>داخل المدينة</span></div>
-      <div class="perk"><em>✅</em><strong>ضمان على الصيانة</strong><span>تأكد من جودة الشغل</span></div>
-      <div class="perk"><em>⚡</em><strong>صيانة بنفس اليوم</strong><span>لأغلب الأعطال</span></div>
-      <div class="perk"><em>💬</em><strong>رد فوري</strong><span>عبر واتساب</span></div>
-    </div>
-  </div>
-</section>
-
-<section id="products" style="padding-top:10px">
-  <div class="wrap">
-    <h2>القطع المتوفرة</h2>
-    <p class="sub">اضغط «اطلب الآن» وسيفتح واتساب برسالة جاهزة.</p>
-    <div class="filters" id="filters"></div>
-    <div class="grid" id="grid"></div>
-  </div>
-</section>
-
-<section class="services" id="services">
-  <div class="wrap">
-    <h2>خدمات الصيانة</h2>
-    <p class="sub">الأسعار تقريبية وتختلف حسب نوع الجهاز.</p>
-    <div class="svcgrid" id="svc"></div>
-  </div>
-</section>
-
-<section class="contact" id="contact">
-  <div class="wrap">
-    <h2>زورونا أو راسلونا</h2>
-    <p id="addr"></p>
-    <p id="hours"></p>
-    <a class="btn wa" id="waBottom" target="_blank" rel="noopener">ابدأ المحادثة على واتساب</a>
-  </div>
-</section>
-
-<footer><div class="wrap" id="foot"></div></footer>
-<a class="fab" id="waFab" target="_blank" rel="noopener" aria-label="واتساب">💬</a>
-
-<script>
-/* ===== عدّل هذا الجزء فقط ===== */
-const STORE = {
-  name: "متجر التقنية",
-  whatsapp: "7733911008",   // رقمك بالصيغة الدولية بدون + ولا صفر (العراق: 964 ثم الرقم بدون الصفر)
-  address: "📍 الديوانية، اسم الشارع أو المنطقة",
-  hours: "🕘 يومياً من 9 صباحاً حتى 9 مساءً"
-};
-
-// badge: شارة اختيارية مثل "جديد" أو "خصم" | old: السعر القديم (اختياري) | img: اسم صورة مرفوعة (اختياري)
-const PRODUCTS = [
-  { name: "شاشة آيفون 11 أصلية",    cat: "شاشات",     price: 85000, old: 95000, badge: "خصم",   icon: "📱", img: "" },
-  { name: "شاشة سامسونج A12",        cat: "شاشات",     price: 45000, icon: "📱", img: "" },
-  { name: "شاشة شاومي ريدمي نوت 10", cat: "شاشات",     price: 40000, icon: "📱", img: "" },
-  { name: "بطارية آيفون 11",         cat: "بطاريات",   price: 25000, badge: "الأكثر طلباً", icon: "🔋", img: "" },
-  { name: "بطارية سامسونج A12",      cat: "بطاريات",   price: 15000, icon: "🔋", img: "" },
-  { name: "شاحن سريع 25 واط",        cat: "شواحن",     price: 12000, old: 15000, badge: "خصم", icon: "🔌", img: "" },
-  { name: "كيبل Type-C مقوّى",       cat: "شواحن",     price: 4000,  icon: "🔌", img: "" },
-  { name: "كفر حماية شفاف",          cat: "إكسسوارات", price: 3000,  icon: "🛡️", img: "" },
-  { name: "واقي شاشة زجاج",          cat: "إكسسوارات", price: 2500,  badge: "جديد", icon: "✨", img: "" },
-  { name: "سماعة بلوتوث",            cat: "إكسسوارات", price: 18000, icon: "🎧", img: "" }
-];
-
-const SERVICES = [
-  { name: "تبديل شاشة",       time: "ساعة تقريباً", price: "من 15,000 د.ع", icon: "📱" },
-  { name: "تبديل بطارية",     time: "30 دقيقة",     price: "من 10,000 د.ع", icon: "🔋" },
-  { name: "منفذ الشحن",       time: "ساعة",         price: "من 12,000 د.ع", icon: "🔌" },
-  { name: "تحديث وفورمات",    time: "ساعة",         price: "من 8,000 د.ع",  icon: "💾" },
-  { name: "فحص الجهاز",       time: "15 دقيقة",     price: "مجاناً",         icon: "🔍" }
-];
-/* ===== نهاية الجزء القابل للتعديل ===== */
-
-const COLORS = ["#ffe3f0,#ffd0e6","#e2f6ff,#cdeeff","#fff3cf,#ffe8a3","#e4ffe9,#c8f5d3","#ece4ff,#dacdff"];
-const wa = m => "https://wa.me/" + STORE.whatsapp + "?text=" + encodeURIComponent(m);
-const fmt = n => n.toLocaleString("en-US") + " د.ع";
-const hello = wa("مرحباً، أريد الاستفسار عن قطع أو صيانة هاتف");
-
-document.title = STORE.name;
-document.getElementById("storeName").textContent = STORE.name;
-document.getElementById("addr").textContent = STORE.address;
-document.getElementById("hours").textContent = STORE.hours;
-document.getElementById("foot").textContent = "© " + new Date().getFullYear() + " " + STORE.name;
-["waTop","waBottom","waFab"].forEach(id => document.getElementById(id).href = hello);
-
-const words = ["🔧 صيانة سريعة","📱 شاشات أصلية","🔋 بطاريات مضمونة","⚡ شواحن سريعة","🛡️ إكسسوارات","✅ ضمان على الشغل"];
-document.getElementById("track").innerHTML = [...words,...words,...words,...words].map(w => `<span>${w}</span>`).join("");
-
-document.getElementById("svc").innerHTML = SERVICES.map(s => `
-  <a class="svc" target="_blank" rel="noopener" href="${wa("مرحباً، أريد حجز صيانة: " + s.name)}">
-    <em>${s.icon}</em><h3>${s.name}</h3><small>المدة: ${s.time}</small><div class="p">${s.price}</div>
-  </a>`).join("");
-
-const cats = ["الكل", ...new Set(PRODUCTS.map(p => p.cat))];
-let current = "الكل";
-const fEl = document.getElementById("filters"), gEl = document.getElementById("grid");
-
-function renderFilters(){
-  fEl.innerHTML = cats.map(c => `<button class="chip" aria-pressed="${c === current}" data-c="${c}">${c}</button>`).join("");
-}
-function renderGrid(){
-  const list = PRODUCTS.filter(p => current === "الكل" || p.cat === current);
-  if(!list.length){ gEl.innerHTML = '<p class="empty">لا توجد قطع في هذا القسم حالياً.</p>'; return; }
-  gEl.innerHTML = list.map((p, i) => {
-    const bg = COLORS[cats.indexOf(p.cat) % COLORS.length];
-    return `
-    <article class="item" style="animation-delay:${i * 50}ms">
-      <div class="thumb" style="background:linear-gradient(135deg,${bg})">
-        ${p.badge ? `<span class="badge">${p.badge}</span>` : ""}
-        ${p.img ? `<img src="${p.img}" alt="${p.name}">` : p.icon}
-      </div>
-      <div class="info">
-        <h3>${p.name}</h3>
-        <span class="cat">${p.cat}</span>
-        <div class="price">${fmt(p.price)}${p.old ? `<span class="old">${fmt(p.old)}</span>` : ""}</div>
-        <a class="btn" target="_blank" rel="noopener" href="${wa("مرحباً، أريد طلب: " + p.name + " (" + fmt(p.price) + ")")}">اطلب الآن 🛒</a>
-      </div>
-    </article>`;
-  }).join("");
-}
-fEl.addEventListener("click", e => {
-  const b = e.target.closest("button"); if(!b) return;
-  current = b.dataset.c; renderFilters(); renderGrid();
-});
-  <!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
@@ -287,7 +18,7 @@ fEl.addEventListener("click", e => {
 <title>الضمان لصيانة وبيع قطع الهواتف</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700;900&family=Lalezar&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#f6f3ff;--card:#fff;--ink:#1b1340;--muted:#6a6590;--line:#e4defa;--violet:#6c3cff;--pink:#ff3d81;--cyan:#00cfff;--yellow:#ffd23f}
 @media (prefers-color-scheme: dark){:root{--bg:#120d2b;--card:#1d1640;--ink:#f3f0ff;--muted:#a9a3d1;--line:#32295f}}
@@ -297,60 +28,46 @@ body{font-family:'Tajawal',Tahoma,Arial,sans-serif;background:var(--bg);color:va
 a{color:inherit;text-decoration:none}
 .wrap{max-width:1100px;margin:0 auto;padding:0 18px}
 :focus-visible{outline:3px solid var(--yellow);outline-offset:2px}
-header{background:#150f35;color:#fff;position:sticky;top:0;z-index:10;box-shadow:0 4px 18px #0004}
-.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 0}
-.logo{font-weight:900;font-size:1.25rem;display:flex;align-items:center;gap:8px}
-.logo i{font-style:normal;background:linear-gradient(135deg,var(--pink),var(--violet));width:36px;height:36px;border-radius:10px;display:grid;place-items:center}
-.lt{display:flex;flex-direction:column;line-height:1.2}
-.lt small{font-weight:500;font-size:.72rem;color:#c9c2f2}
-.btn{display:inline-block;background:linear-gradient(135deg,var(--pink),#ff7a3d);color:#fff;font-weight:700;border:0;border-radius:12px;padding:9px 18px;font-family:inherit;font-size:1rem;cursor:pointer;transition:transform .15s,box-shadow .15s;box-shadow:0 6px 16px #ff3d8140}
+.btn{display:inline-block;background:linear-gradient(135deg,var(--pink),#ff7a3d);color:#fff;font-weight:700;border:0;border-radius:12px;padding:10px 20px;font-family:inherit;font-size:1rem;cursor:pointer;transition:transform .15s}
 .btn:hover{transform:translateY(-2px) scale(1.03)}
-.btn.wa{background:linear-gradient(135deg,#25d366,#128c7e);box-shadow:0 6px 16px #25d36640}
-.btn.ghost{background:#ffffff1a;box-shadow:none;border:2px solid #ffffff55}
+.btn.wa{background:linear-gradient(135deg,#25d366,#128c7e)}
+.btn.ghost{background:#ffffff1a;border:2px solid #ffffff66}
 
-.hero{position:relative;color:#fff;background:linear-gradient(135deg,#2a1670,#6c3cff 55%,#ff3d81);padding:44px 0 64px;overflow:hidden}
-.blob{position:absolute;border-radius:50%;filter:blur(40px);opacity:.55;animation:float 9s ease-in-out infinite}
+/* hero: اسم المحل */
+.hero{position:relative;color:#fff;text-align:center;background:linear-gradient(135deg,#2a1670,#6c3cff 55%,#ff3d81);padding:64px 0 76px;overflow:hidden}
+.blob{position:absolute;border-radius:50%;filter:blur(40px);opacity:.5;animation:float 9s ease-in-out infinite}
 .b1{width:240px;height:240px;background:var(--cyan);top:-70px;left:-60px}
-.b2{width:200px;height:200px;background:var(--yellow);bottom:-80px;right:30%;animation-delay:-4s}
-.heroin{position:relative;display:grid;grid-template-columns:1.2fr .8fr;gap:30px;align-items:center}
-.pill{display:inline-block;background:#ffffff26;border-radius:999px;padding:4px 16px;font-size:.92rem;margin-bottom:12px}
-.hero h1{font-size:clamp(1.9rem,5vw,3.1rem);font-weight:900;line-height:1.3}
-.hero h1 b{color:var(--yellow)}
-.hero p{color:#ece6ff;max-width:500px;margin:12px 0 22px}
-.row{display:flex;gap:10px;flex-wrap:wrap}
-.phone{justify-self:center;width:170px;height:320px;border-radius:32px;background:#0e0a24;border:6px solid #fff;position:relative;animation:float 5s ease-in-out infinite;box-shadow:0 30px 60px #0006}
-.screen{position:absolute;inset:26px 9px 12px;border-radius:18px;background:linear-gradient(160deg,var(--cyan),var(--violet) 55%,var(--pink));display:grid;place-items:center;font-size:3.6rem}
-.tool{position:absolute;font-size:1.9rem;animation:float 4s ease-in-out infinite}
-.t1{top:6%;right:-18px}.t2{bottom:14%;left:-24px;animation-delay:-2s}
+.b2{width:200px;height:200px;background:var(--yellow);bottom:-80px;right:15%;animation-delay:-4s}
 @keyframes float{50%{transform:translateY(-14px)}}
-
-.ticker{background:var(--yellow);color:#2a1670;font-weight:800;overflow:hidden;white-space:nowrap;padding:9px 0;transform:rotate(-1deg);margin:-24px -10px 0;position:relative;z-index:2}
-.track{display:inline-block;animation:slide 28s linear infinite}
-.track span{margin:0 26px}
-@keyframes slide{to{transform:translateX(50%)}}
+.hero .wrap{position:relative}
+.brand{font-family:'Lalezar','Tajawal',sans-serif;font-weight:400;font-size:clamp(4.6rem,18vw,9rem);line-height:1.05;background:linear-gradient(100deg,#fff 5%,var(--yellow) 55%,#ff9ec4);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 6px 0 #0003);animation:drop .9s cubic-bezier(.2,1.4,.4,1) both}
+.slogan{font-family:'Lalezar','Tajawal',sans-serif;font-size:clamp(1.5rem,5vw,2.5rem);margin:2px 0 10px;animation:rise .7s .3s both}
+.hero p{color:#ece6ff;max-width:480px;margin:0 auto 24px}
+.row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+@keyframes drop{from{opacity:0;transform:translateY(-36px) scale(.88)}}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}}
 
 section{padding:46px 0}
 h2{font-size:1.8rem;font-weight:900;margin-bottom:4px}
 .sub{color:var(--muted);margin-bottom:20px}
 
-/* catalog */
+/* الأقسام */
 .cats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:18px}
-.cat{border:2px solid transparent;border-radius:18px;padding:14px 10px;text-align:center;color:#fff;font-family:inherit;cursor:pointer;transition:transform .2s,box-shadow .2s;opacity:.88}
+.cat{border:3px solid transparent;border-radius:18px;padding:16px 10px;text-align:center;color:#fff;font-family:inherit;cursor:pointer;transition:transform .2s;opacity:.9}
 .cat:hover{transform:translateY(-4px);opacity:1}
-.cat[aria-pressed="true"]{opacity:1;border-color:var(--ink);box-shadow:0 10px 24px #0003;transform:translateY(-4px)}
-.cat em{font-style:normal;font-size:2rem;display:block}
-.cat strong{display:block;font-size:1.05rem}
+.cat[aria-pressed="true"]{opacity:1;border-color:var(--ink);transform:translateY(-4px);box-shadow:0 10px 24px #0003}
+.cat em{font-style:normal;font-size:2.1rem;display:block}
+.cat strong{display:block;font-size:1.1rem}
 .cat small{opacity:.9}
 .search{width:100%;padding:13px 18px;border-radius:14px;border:2px solid var(--line);background:var(--card);color:var(--ink);font-family:inherit;font-size:1.05rem;margin-bottom:14px}
 .search:focus{outline:none;border-color:var(--violet)}
-.brands{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:14px}
+.brands{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:12px}
 .chip{background:var(--card);color:var(--ink);border:2px solid var(--line);border-radius:999px;padding:3px 14px;font-family:inherit;font-weight:700;font-size:.9rem;cursor:pointer}
-.chip:hover{border-color:var(--violet)}
 .chip[aria-pressed="true"]{background:var(--violet);color:#fff;border-color:var(--violet)}
 .count{color:var(--muted);font-size:.92rem;margin-bottom:12px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px}
-.item{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:2px;border-top:5px solid var(--c,var(--violet));transition:transform .2s,box-shadow .2s}
-.item:hover{transform:translateY(-5px);box-shadow:0 14px 28px #6c3cff26}
+.item{background:var(--card);border:1px solid var(--line);border-top:5px solid var(--c,var(--violet));border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:2px;transition:transform .2s}
+.item:hover{transform:translateY(-5px)}
 .item small{color:var(--muted)}
 .item h3{font-size:1.05rem;font-weight:800;line-height:1.4}
 .price{font-weight:900;font-size:1.15rem;color:var(--violet);margin:6px 0 10px}
@@ -365,7 +82,6 @@ h2{font-size:1.8rem;font-weight:900;margin-bottom:4px}
 .svc{background:#ffffff14;border:1px solid #ffffff22;border-radius:18px;padding:18px;transition:.2s}
 .svc:hover{background:#ffffff24;transform:translateY(-4px)}
 .svc em{font-style:normal;font-size:2rem}
-.svc h3{font-size:1.1rem}
 .svc small{color:#c9c2f2}
 .svc .p{font-weight:900;color:var(--yellow);font-size:1.2rem}
 .contact{text-align:center}
@@ -373,42 +89,30 @@ h2{font-size:1.8rem;font-weight:900;margin-bottom:4px}
 footer{background:#150f35;color:#a9a3d1;text-align:center;padding:20px 0;font-size:.9rem}
 .fab{position:fixed;bottom:18px;left:18px;z-index:20;width:58px;height:58px;border-radius:50%;background:#25d366;display:grid;place-items:center;font-size:1.8rem;animation:pulse 2s infinite}
 @keyframes pulse{0%{box-shadow:0 0 0 0 #25d36699}70%{box-shadow:0 0 0 16px #25d36600}100%{box-shadow:0 0 0 0 #25d36600}}
-@media (max-width:760px){.heroin{grid-template-columns:1fr;text-align:center}.hero p{margin-inline:auto}.row{justify-content:center}.phone{width:140px;height:270px}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 
-<header>
-  <div class="wrap bar">
-    <div class="logo"><i>📱</i><div class="lt"><span id="storeName"></span><small id="tagline"></small></div></div>
-    <a class="btn wa" id="waTop" target="_blank" rel="noopener">واتساب</a>
-  </div>
-</header>
-
 <div class="hero">
   <div class="blob b1"></div><div class="blob b2"></div>
-  <div class="wrap heroin">
-    <div>
-      <span class="pill">🔥 أكثر من 250 قطعة متوفرة</span>
-      <h1>كل قطع الهواتف في مكان واحد <b>وبأفضل سعر</b></h1>
-      <p>شاشات وفلات شحن وبطاريات لكل الماركات. ابحث عن موديلك واطلبه مباشرة عبر واتساب.</p>
-      <div class="row">
-        <a class="btn" href="#products">ابحث عن قطعتك</a>
-        <a class="btn ghost" href="#services">أسعار الصيانة</a>
-      </div>
+  <div class="wrap">
+    <h1 class="brand" id="heroName">الضمان</h1>
+    <div class="slogan" id="heroTag">لصيانة وبيع قطع الهواتف</div>
+    <p>شاشات وفلات شحن وبطاريات لكل الماركات. ابحث عن موديلك واطلبه عبر واتساب.</p>
+    <div class="row">
+      <a class="btn" href="#products">تصفح القطع</a>
+      <a class="btn ghost" href="#services">أسعار الصيانة</a>
     </div>
-    <div class="phone"><div class="screen">⚡</div><span class="tool t1">🔧</span><span class="tool t2">🔋</span></div>
   </div>
 </div>
-<div class="ticker"><div class="track" id="track"></div></div>
 
 <section id="products">
   <div class="wrap">
-    <h2>تصفح القطع</h2>
+    <h2>أقسام القطع</h2>
     <p class="sub">اختر القسم، ثم الماركة، أو اكتب اسم الموديل في البحث.</p>
     <div class="cats" id="cats"></div>
-    <input class="search" id="q" type="search" placeholder="🔎 ابحث عن موديل... مثال: A12 أو آيفون 11" autocomplete="off">
+    <input class="search" id="q" type="search" placeholder="🔎 ابحث عن موديل... مثال: A12" autocomplete="off">
     <div class="brands" id="brands"></div>
     <div class="count" id="count"></div>
     <div class="grid" id="grid"></div>
@@ -436,53 +140,40 @@ footer{background:#150f35;color:#a9a3d1;text-align:center;padding:20px 0;font-si
 <a class="fab" id="waFab" target="_blank" rel="noopener" aria-label="واتساب">💬</a>
 
 <script>
-/* ============ 1) معلومات المتجر ============ */
+/* ===== 1) معلومات المحل ===== */
 const STORE = {
   name: "الضمان",
   tagline: "لصيانة وبيع قطع الهواتف",
-  whatsapp: "964700000000",   // رقمك دولي بدون + ولا صفر: 964 ثم الرقم بدون الصفر
+  whatsapp: "964700000000",   // ← ضع رقمك هنا: 964 ثم الرقم بدون الصفر الأول (بدون + ولا مسافات)
   address: "📍 الديوانية، اسم الشارع أو المنطقة",
   hours: "🕘 يومياً من 9 صباحاً حتى 9 مساءً"
 };
 
-/* ============ 2) الأقسام والقطع ============
- كل سطر = قطعة واحدة بالشكل:   الماركة | الموديل | السعر
- - السعر اختياري (إذا تركته فارغاً يظهر «اسأل عن السعر»)
- - لنسخ قائمة من Excel: انسخ الأعمدة الثلاثة والصقها مباشرة بين علامتي ` `
- - لإضافة قسم جديد: انسخ أحد الأقسام وغيّر اسمه ولونه
-*/
+/* ===== 2) الأقسام =====
+ كل سطر = قطعة:   الماركة | الموديل | السعر   (السعر اختياري)
+ يمكنك لصق الأعمدة من Excel مباشرة بين علامتي ` `
+ لإضافة قسم جديد انسخ أحد الأقسام بالكامل (من { إلى }, ) وغيّر الاسم واللون */
 const CATALOG = [
  { name:"الشاشات", icon:"📱", color:"#6c3cff", data:`
 آيفون | آيفون 11 أصلية | 85000
 آيفون | آيفون XR | 70000
-آيفون | آيفون 12 | 110000
 سامسونج | A12 | 45000
 سامسونج | A32 | 55000
-سامسونج | S20 | 90000
 شاومي | ريدمي نوت 10 | 40000
-شاومي | ريدمي 9 | 35000
-هواوي | Y9 2019 | 38000
-أوبو | A15 |
+هواوي | Y9 2019 |
 `},
  { name:"فلات الشحن", icon:"🔌", color:"#ff3d81", data:`
 آيفون | فلات شحن آيفون 11 | 8000
-آيفون | فلات شحن آيفون 12 | 9000
 سامسونج | فلات شحن A12 | 5000
-سامسونج | فلات شحن A32 | 5500
 شاومي | فلات شحن ريدمي نوت 10 | 5000
-هواوي | فلات شحن Y9 2019 | 4500
 `},
  { name:"البطاريات", icon:"🔋", color:"#19a974", data:`
 آيفون | بطارية آيفون 11 | 25000
-آيفون | بطارية آيفون XR | 22000
 سامسونج | بطارية A12 | 15000
-شاومي | بطارية ريدمي 9 | 14000
 `},
  { name:"الإكسسوارات", icon:"🎧", color:"#ff8a00", data:`
 عام | شاحن سريع 25 واط | 12000
-عام | كيبل Type-C | 4000
 عام | كفر حماية شفاف | 3000
-عام | واقي شاشة زجاج | 2500
 `}
 ];
 
@@ -490,15 +181,14 @@ const SERVICES = [
   { name:"تبديل شاشة",    time:"ساعة تقريباً", price:"من 15,000 د.ع", icon:"📱" },
   { name:"تبديل بطارية",  time:"30 دقيقة",     price:"من 10,000 د.ع", icon:"🔋" },
   { name:"منفذ الشحن",    time:"ساعة",         price:"من 12,000 د.ع", icon:"🔌" },
-  { name:"تحديث وفورمات", time:"ساعة",         price:"من 8,000 د.ع",  icon:"💾" },
   { name:"فحص الجهاز",    time:"15 دقيقة",     price:"مجاناً",         icon:"🔍" }
 ];
-/* ============ نهاية الجزء القابل للتعديل ============ */
+/* ===== نهاية الجزء القابل للتعديل ===== */
 
 const PAGE = 48;
+const $ = id => document.getElementById(id);
 const wa = m => "https://wa.me/" + STORE.whatsapp + "?text=" + encodeURIComponent(m);
 const hello = wa("مرحباً، أريد الاستفسار عن قطع أو صيانة هاتف");
-const $ = id => document.getElementById(id);
 
 const ITEMS = [];
 CATALOG.forEach(c => c.data.split("\n").forEach(line => {
@@ -508,70 +198,56 @@ CATALOG.forEach(c => c.data.split("\n").forEach(line => {
   ITEMS.push({ cat:c.name, color:c.color, brand:p[0], model:p[1], price:isNaN(price) ? null : price });
 }));
 
-document.title = STORE.name + " " + STORE.tagline;
-$("tagline").textContent = STORE.tagline;
-$("storeName").textContent = STORE.name;
+$("heroName").textContent = STORE.name;
+$("heroTag").textContent = STORE.tagline;
 $("addr").textContent = STORE.address;
 $("hours").textContent = STORE.hours;
 $("foot").textContent = "© " + new Date().getFullYear() + " " + STORE.name + " " + STORE.tagline;
-["waTop","waBottom","waFab"].forEach(id => $(id).href = hello);
-const words = ["🔧 صيانة سريعة","📱 شاشات لكل الموديلات","🔌 فلات شحن","🔋 بطاريات مضمونة","✅ ضمان على الشغل"];
-$("track").innerHTML = [...words,...words,...words,...words].map(w => `<span>${w}</span>`).join("");
-$("svc").innerHTML = SERVICES.map(s => `
-  <a class="svc" target="_blank" rel="noopener" href="${wa("مرحباً، أريد حجز صيانة: " + s.name)}">
-    <em>${s.icon}</em><h3>${s.name}</h3><small>المدة: ${s.time}</small><div class="p">${s.price}</div></a>`).join("");
+document.title = STORE.name + " " + STORE.tagline;
+$("waBottom").href = hello;
+$("waFab").href = hello;
+$("svc").innerHTML = SERVICES.map(s =>
+  '<a class="svc" target="_blank" rel="noopener" href="' + wa("مرحباً، أريد حجز صيانة: " + s.name) + '">' +
+  '<em>' + s.icon + '</em><h3>' + s.name + '</h3><small>المدة: ' + s.time + '</small><div class="p">' + s.price + '</div></a>').join("");
 
 let cat = CATALOG[0].name, brand = "الكل", query = "", shown = PAGE;
 
 function renderCats(){
   $("cats").innerHTML = CATALOG.map(c => {
     const n = ITEMS.filter(i => i.cat === c.name).length;
-    return `<button class="cat" style="background:${c.color}" aria-pressed="${c.name === cat}" data-c="${c.name}">
-      <em>${c.icon}</em><strong>${c.name}</strong><small>${n} قطعة</small></button>`;
+    return '<button class="cat" style="background:' + c.color + '" aria-pressed="' + (c.name === cat) + '" data-c="' + c.name + '">' +
+      '<em>' + c.icon + '</em><strong>' + c.name + '</strong><small>' + n + ' قطعة</small></button>';
   }).join("");
 }
 function renderBrands(){
   const inCat = ITEMS.filter(i => i.cat === cat);
-  const names = ["الكل", ...new Set(inCat.map(i => i.brand))];
+  const names = ["الكل"].concat(Array.from(new Set(inCat.map(i => i.brand))));
   $("brands").innerHTML = names.map(b => {
     const n = b === "الكل" ? inCat.length : inCat.filter(i => i.brand === b).length;
-    return `<button class="chip" aria-pressed="${b === brand}" data-b="${b}">${b} (${n})</button>`;
+    return '<button class="chip" aria-pressed="' + (b === brand) + '" data-b="' + b + '">' + b + ' (' + n + ')</button>';
   }).join("");
 }
 function renderGrid(){
   const q = query.trim().toLowerCase();
-  const list = ITEMS.filter(i =>
-    i.cat === cat && (brand === "الكل" || i.brand === brand) &&
-    (!q || (i.brand + " " + i.model).toLowerCase().includes(q)));
-  $("count").textContent = list.length ? `${list.length} نتيجة` : "";
-  $("grid").innerHTML = list.length ? list.slice(0, shown).map(i => `
-    <article class="item" style="--c:${i.color}">
-      <small>${i.brand}</small>
-      <h3>${i.model}</h3>
-      <div class="price ${i.price ? "" : "ask"}">${i.price ? i.price.toLocaleString("en-US") + " د.ع" : "اسأل عن السعر"}</div>
-      <a class="btn" target="_blank" rel="noopener"
-         href="${wa("مرحباً، أريد طلب (" + i.cat + "): " + i.brand + " " + i.model + (i.price ? " - " + i.price.toLocaleString("en-US") + " د.ع" : ""))}">اطلب الآن 🛒</a>
-    </article>`).join("")
-    : `<p class="empty">لم نجد هذا الموديل. اكتب لنا على واتساب وسنوفره لك.</p>`;
+  const list = ITEMS.filter(i => i.cat === cat && (brand === "الكل" || i.brand === brand) &&
+    (!q || (i.brand + " " + i.model).toLowerCase().indexOf(q) > -1));
+  $("count").textContent = list.length ? list.length + " نتيجة" : "";
+  $("grid").innerHTML = list.length ? list.slice(0, shown).map(i => {
+    const ptxt = i.price ? i.price.toLocaleString("en-US") + " د.ع" : "";
+    const msg = "مرحباً، أريد طلب (" + i.cat + "): " + i.brand + " " + i.model + (ptxt ? " - " + ptxt : "");
+    return '<article class="item" style="--c:' + i.color + '"><small>' + i.brand + '</small><h3>' + i.model + '</h3>' +
+      '<div class="price' + (i.price ? '' : ' ask') + '">' + (ptxt || "اسأل عن السعر") + '</div>' +
+      '<a class="btn" target="_blank" rel="noopener" href="' + wa(msg) + '">اطلب الآن 🛒</a></article>';
+  }).join("") : '<p class="empty">لم نجد هذا الموديل. اكتب لنا على واتساب وسنوفره لك.</p>';
   $("more").hidden = list.length <= shown;
 }
 function renderAll(){ renderCats(); renderBrands(); renderGrid(); }
 
-$("cats").addEventListener("click", e => {
-  const b = e.target.closest("button"); if(!b) return;
-  cat = b.dataset.c; brand = "الكل"; shown = PAGE; renderAll();
-});
-$("brands").addEventListener("click", e => {
-  const b = e.target.closest("button"); if(!b) return;
-  brand = b.dataset.b; shown = PAGE; renderBrands(); renderGrid();
-});
+$("cats").addEventListener("click", e => { const b = e.target.closest("button"); if(!b) return; cat = b.dataset.c; brand = "الكل"; shown = PAGE; renderAll(); });
+$("brands").addEventListener("click", e => { const b = e.target.closest("button"); if(!b) return; brand = b.dataset.b; shown = PAGE; renderBrands(); renderGrid(); });
 $("q").addEventListener("input", e => { query = e.target.value; shown = PAGE; renderGrid(); });
 $("more").addEventListener("click", () => { shown += PAGE; renderGrid(); });
 renderAll();
-</script>
-</body>
-</html>
-renderFilters(); renderGrid();
 </script>
 </body>
 </html>
