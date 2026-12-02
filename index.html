@@ -783,3 +783,517 @@
   </script>
 </body>
 </html>
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>أقسام مركز الضمان</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-page: #f7f4ef;
+      --card-bg: #ffffff;
+      --ink-main: #1f1719;
+      --ink-muted: #67585c;
+      --maroon-velvet: #3b0d16;
+      --border-soft: #e7dfd8;
+      --shadow-modern: 0 12px 28px rgba(31, 23, 25, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Cairo', sans-serif;
+    }
+
+    body {
+      background: var(--bg-page);
+      color: var(--ink-main);
+      min-height: 100vh;
+      line-height: 1.7;
+    }
+
+    .container {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 20px 18px 70px;
+    }
+
+    .banner {
+      background: linear-gradient(135deg, #24050b, #540f1d, #2b060e);
+      color: #fff6e5;
+      border-radius: 26px;
+      padding: 24px;
+      margin-bottom: 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      border: 1.5px solid rgba(255, 213, 126, 0.4);
+      box-shadow: var(--shadow-modern);
+    }
+
+    .back-btn {
+      text-decoration: none;
+      background: #ffe8b5;
+      color: #24050b;
+      padding: 9px 18px;
+      border-radius: 13px;
+      font-weight: 900;
+      font-size: 0.92rem;
+    }
+
+    .sec-title {
+      font-size: 1.2rem;
+      font-weight: 900;
+      margin-bottom: 14px;
+      color: var(--maroon-velvet);
+    }
+
+    .brands-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(125px, 1fr));
+      gap: 12px;
+      margin-bottom: 28px;
+    }
+
+    .brand-card {
+      background: var(--card-bg);
+      border: 1.5px solid var(--border-soft);
+      border-radius: 18px;
+      padding: 14px 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      font-weight: 800;
+      color: var(--ink-main);
+      box-shadow: var(--shadow-modern);
+      transition: all 0.2s ease;
+    }
+
+    .brand-card:hover,
+    .brand-card.active {
+      background: var(--maroon-velvet);
+      color: #fff6e5;
+      border-color: var(--maroon-velvet);
+      transform: translateY(-2px);
+    }
+
+    .brand-circle {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #ffd57e, #d97706);
+      color: #24050b;
+      display: grid;
+      place-items: center;
+      font-weight: 900;
+      font-size: 0.92rem;
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: 1fr 350px;
+      gap: 22px;
+      align-items: start;
+    }
+
+    @media (max-width: 960px) {
+      .layout { grid-template-columns: 1fr; }
+    }
+
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(235px, 1fr));
+      gap: 16px;
+    }
+
+    .prod-card {
+      background: var(--card-bg);
+      border: 1.5px solid var(--border-soft);
+      border-radius: 20px;
+      padding: 18px;
+      box-shadow: var(--shadow-modern);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .prod-name {
+      font-weight: 900;
+      font-size: 1.06rem;
+      color: var(--ink-main);
+    }
+
+    .prod-desc {
+      font-size: 0.88rem;
+      color: var(--ink-muted);
+    }
+
+    .prod-price {
+      font-weight: 900;
+      font-size: 1.12rem;
+      color: var(--maroon-velvet);
+    }
+
+    .add-btn {
+      background: linear-gradient(135deg, #3b0d16, #72182a);
+      color: #fff6e5;
+      border: none;
+      border-radius: 12px;
+      padding: 9px 14px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .cart-card {
+      background: var(--card-bg);
+      border: 1.5px solid var(--border-soft);
+      border-radius: 22px;
+      padding: 20px;
+      box-shadow: var(--shadow-modern);
+      position: sticky;
+      top: 18px;
+    }
+
+    .cart-item {
+      background: #faf6f1;
+      border: 1px solid var(--border-soft);
+      border-radius: 13px;
+      padding: 10px 12px;
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.88rem;
+    }
+
+    .qty-btn {
+      width: 24px;
+      height: 24px;
+      border-radius: 7px;
+      border: 1px solid var(--border-soft);
+      background: #fff;
+      font-weight: 900;
+      cursor: pointer;
+    }
+
+    .total-box {
+      display: flex;
+      justify-content: space-between;
+      font-weight: 900;
+      font-size: 1.08rem;
+      padding: 12px 0;
+      border-top: 1.5px dashed var(--border-soft);
+    }
+
+    .checkout-btn {
+      width: 100%;
+      background: linear-gradient(135deg, #0f766e, #0d9488);
+      color: #fff;
+      border: none;
+      border-radius: 14px;
+      padding: 12px;
+      font-weight: 900;
+      font-size: 1rem;
+      cursor: pointer;
+    }
+
+    .summary-box {
+      margin-top: 14px;
+      background: #faf6f1;
+      border: 1.5px solid var(--border-soft);
+      border-radius: 16px;
+      padding: 14px;
+      font-size: 0.88rem;
+      display: none;
+    }
+
+    .summary-box.show { display: block; }
+
+    .wa-link {
+      display: block;
+      text-align: center;
+      text-decoration: none;
+      margin-top: 10px;
+      background: #16a34a;
+      color: #fff;
+      padding: 10px;
+      border-radius: 12px;
+      font-weight: 800;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="banner">
+      <div>
+        <h1 id="catTitle" style="font-size:1.5rem;font-weight:900;">القسم</h1>
+        <p id="customerInfoLine" style="font-size:0.9rem;color:#ffe8b5;">الزبون: زائر</p>
+      </div>
+      <a href="index.html" class="back-btn">العودة للرئيسية</a>
+    </div>
+
+    <h2 class="sec-title">شركات الموبايل في الشرق الأوسط</h2>
+    <div class="brands-grid" id="brandsGrid"></div>
+
+    <div class="layout">
+      <div>
+        <h2 class="sec-title" id="itemsHeading">منتجات القسم</h2>
+        <div class="products-grid" id="productsGrid"></div>
+      </div>
+
+      <aside class="cart-card">
+        <h3 style="font-size:1.15rem;font-weight:900;margin-bottom:12px;">سلة المشتريات</h3>
+        <div id="cartList"></div>
+        <div class="total-box">
+          <span>المجموع الكلي:</span>
+          <span id="cartTotal">0 د.ع</span>
+        </div>
+        <button type="button" class="checkout-btn" id="checkoutBtn">إتمام الشراء</button>
+        <div class="summary-box" id="summaryBox">
+          <pre id="summaryText" style="white-space:pre-wrap;font-family:'Cairo',sans-serif;"></pre>
+          <a id="waShopBtn" target="_blank" rel="noopener" class="wa-link">إرسال الطلب إلى واتساب المحل</a>
+          <a id="waCustBtn" target="_blank" rel="noopener" class="wa-link" style="background:#3b0d16;">فتح واتساب لرقم الزبون</a>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <script>
+    const SHOP_PHONE = "9647700000000";
+
+    const CAT_NAMES = {
+      screens: "شاشات الموبايل",
+      flex: "فلات شحن",
+      battery: "بطاريات",
+      tools: "أدوات الصيانة"
+    };
+
+    const ME_BRANDS = [
+      { id: "apple", name: "Apple", code: "AP" },
+      { id: "samsung", name: "Samsung", code: "SM" },
+      { id: "xiaomi", name: "Xiaomi", code: "MI" },
+      { id: "redmi", name: "Redmi", code: "RD" },
+      { id: "poco", name: "POCO", code: "PC" },
+      { id: "huawei", name: "Huawei", code: "HW" },
+      { id: "honor", name: "Honor", code: "HN" },
+      { id: "oppo", name: "OPPO", code: "OP" },
+      { id: "vivo", name: "Vivo", code: "VV" },
+      { id: "realme", name: "Realme", code: "RL" },
+      { id: "infinix", name: "Infinix", code: "IF" },
+      { id: "tecno", name: "Tecno", code: "TC" },
+      { id: "oneplus", name: "OnePlus", code: "1+" }
+    ];
+
+    const ITEMS_BY_CAT = {
+      screens: [
+        { id: "sc-1", brand: "apple", brandName: "Apple", name: "شاشة iPhone 11", desc: "دقة ألوان عالية + استجابة لمس ممتازة", price: 45000 },
+        { id: "sc-2", brand: "apple", brandName: "Apple", name: "شاشة iPhone 13 Pro", desc: "شاشة عالية الدقة + فحص شامل قبل التسليم", price: 120000 },
+        { id: "sc-3", brand: "samsung", brandName: "Samsung", name: "شاشة Galaxy A54", desc: "ألوان واضحة + تركيب مطابق للموديل", price: 85000 },
+        { id: "sc-4", brand: "redmi", brandName: "Redmi", name: "شاشة Redmi Note 13", desc: "وضوح ممتاز + استجابة لمس سلسة", price: 38000 },
+        { id: "sc-5", brand: "honor", brandName: "Honor", name: "شاشة Honor X9b", desc: "مقاومة جيدة + سطوع عالي", price: 68000 }
+      ],
+      flex: [
+        { id: "fl-1", brand: "samsung", brandName: "Samsung", name: "فلات شحن Galaxy A11", desc: "مدخل شحن متين + فحص كفاءة الشحن", price: 12000 },
+        { id: "fl-2", brand: "samsung", brandName: "Samsung", name: "فلات شحن Galaxy A34", desc: "ثبات في التوصيل والشحن", price: 16000 },
+        { id: "fl-3", brand: "redmi", brandName: "Redmi", name: "فلات شحن Redmi Note 12", desc: "مدخل شحن سريع + جودة عالية", price: 11000 },
+        { id: "fl-4", brand: "infinix", brandName: "Infinix", name: "فلات شحن Infinix Hot 40", desc: "توصيل سريع + متانة عملية", price: 10000 }
+      ],
+      battery: [
+        { id: "bt-1", brand: "apple", brandName: "Apple", name: "بطارية iPhone 11", desc: "أداء ثابت وحماية حرارية", price: 28000 },
+        { id: "bt-2", brand: "samsung", brandName: "Samsung", name: "بطارية Galaxy S22 Ultra", desc: "سعة مناسبة وثبات في التشغيل", price: 34000 },
+        { id: "bt-3", brand: "poco", brandName: "POCO", name: "بطارية POCO X6 Pro", desc: "دعم الشحن السريع + كفاءة عالية", price: 26000 },
+        { id: "bt-4", brand: "oppo", brandName: "OPPO", name: "بطارية OPPO Reno 11", desc: "استقرار جيد وعمر تشغيلي موثوق", price: 24000 }
+      ],
+      tools: [
+        { id: "tl-1", brand: "apple", brandName: "Apple", name: "طقم مفكات صيانة دقيقة", desc: "مناسب لفك أجهزة الموبايل بدقة", price: 18000 },
+        { id: "tl-2", brand: "samsung", brandName: "Samsung", name: "لاصق تثبيت شاشات احترافي", desc: "تثبيت نظيف ومحكم بعد الصيانة", price: 7000 },
+        { id: "tl-3", brand: "xiaomi", brandName: "Xiaomi", name: "ملقط فني مضاد للكهرباء الساكنة", desc: "للعمل على الفلاتات والقطع الدقيقة", price: 8000 }
+      ]
+    };
+
+    const params = new URLSearchParams(window.location.search);
+    const catKey = CAT_NAMES[params.get("cat")] ? params.get("cat") : "screens";
+    let activeBrand = "all";
+    let cart = JSON.parse(localStorage.getItem("aldaman_cart_v2") || "[]");
+
+    document.getElementById("catTitle").textContent = CAT_NAMES[catKey];
+
+    const cust = JSON.parse(localStorage.getItem("aldaman_customer_v2") || "null");
+    if (cust && cust.name) {
+      document.getElementById("customerInfoLine").textContent =
+        `الزبون: ${cust.name} | الهاتف: ${cust.phone} | الموقع: ${cust.location}`;
+    }
+
+    function fmt(n) {
+      return `${Number(n).toLocaleString("ar-IQ")} د.ع`;
+    }
+
+    function renderBrands() {
+      const grid = document.getElementById("brandsGrid");
+      const allCard = `
+        <button type="button" class="brand-card ${activeBrand === "all" ? "active" : ""}" data-b="all">
+          <div class="brand-circle">الكل</div>
+          <span>كل الشركات</span>
+        </button>
+      `;
+      const cards = ME_BRANDS.map(b => `
+        <button type="button" class="brand-card ${activeBrand === b.id ? "active" : ""}" data-b="${b.id}">
+          <div class="brand-circle">${b.code}</div>
+          <span>${b.name}</span>
+        </button>
+      `).join("");
+
+      grid.innerHTML = allCard + cards;
+      grid.querySelectorAll(".brand-card").forEach(btn => {
+        btn.addEventListener("click", () => {
+          activeBrand = btn.dataset.b;
+          renderBrands();
+          renderProducts();
+        });
+      });
+    }
+
+    function renderProducts() {
+      const grid = document.getElementById("productsGrid");
+      const list = ITEMS_BY_CAT[catKey] || [];
+      const filtered = activeBrand === "all" ? list : list.filter(x => x.brand === activeBrand);
+
+      if (!filtered.length) {
+        grid.innerHTML = `<div class="prod-card" style="grid-column:1/-1;text-align:center;"><p class="prod-desc">لا توجد منتجات لهذه الشركة في هذا القسم حالياً.</p></div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(p => `
+        <article class="prod-card">
+          <div>
+            <div style="font-size:0.8rem;font-weight:800;color:#72182a;margin-bottom:4px;">${p.brandName}</div>
+            <h3 class="prod-name">${p.name}</h3>
+            <p class="prod-desc">${p.desc}</p>
+          </div>
+          <div>
+            <div class="prod-price" style="margin-bottom:10px;">${fmt(p.price)}</div>
+            <button type="button" class="add-btn" style="width:100%;" onclick="addItem('${p.id}')">إضافة إلى السلة</button>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    window.addItem = function(id) {
+      const found = (ITEMS_BY_CAT[catKey] || []).find(i => i.id === id);
+      if (!found) return;
+      const exist = cart.find(c => c.id === found.id);
+      if (exist) exist.qty += 1;
+      else cart.push({ ...found, catTitle: CAT_NAMES[catKey], qty: 1 });
+      saveCart();
+    };
+
+    window.changeQty = function(id, delta) {
+      const item = cart.find(c => c.id === id);
+      if (!item) return;
+      item.qty += delta;
+      if (item.qty <= 0) cart = cart.filter(c => c.id !== id);
+      saveCart();
+    };
+
+    function saveCart() {
+      localStorage.setItem("aldaman_cart_v2", JSON.stringify(cart));
+      const listEl = document.getElementById("cartList");
+      const totalEl = document.getElementById("cartTotal");
+
+      if (!cart.length) {
+        listEl.innerHTML = `<p class="prod-desc" style="text-align:center;padding:12px;">السلة فارغة</p>`;
+        totalEl.textContent = fmt(0);
+        document.getElementById("summaryBox").classList.remove("show");
+        return;
+      }
+
+      let sum = 0;
+      listEl.innerHTML = cart.map(item => {
+        const line = item.price * item.qty;
+        sum += line;
+        return `
+          <div class="cart-item">
+            <div>
+              <div style="font-weight:800;">${item.name}</div>
+              <div style="font-size:0.78rem;color:#67585c;">${fmt(item.price)} × ${item.qty} = ${fmt(line)}</div>
+            </div>
+            <div style="display:flex;align-items:center;gap:6px;">
+              <button type="button" class="qty-btn" onclick="changeQty('${item.id}', -1)">-</button>
+              <span style="font-weight:900;">${item.qty}</span>
+              <button type="button" class="qty-btn" onclick="changeQty('${item.id}', 1)">+</button>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      totalEl.textContent = fmt(sum);
+    }
+
+    function normalizePhone(p) {
+      let d = (p || "").replace(/\D/g, "");
+      if (d.startsWith("07") && d.length === 11) d = "964" + d.slice(1);
+      return d;
+    }
+
+    document.getElementById("checkoutBtn").addEventListener("click", () => {
+      if (!cart.length) {
+        alert("أضف منتجاً واحداً على الأقل إلى السلة.");
+        return;
+      }
+      const customer = JSON.parse(localStorage.getItem("aldaman_customer_v2") || "null");
+      if (!customer || !customer.name || !customer.phone) {
+        alert("يرجى تسجيل بيانات الزبون من الصفحة الرئيسية أولاً.");
+        return;
+      }
+
+      let grand = 0;
+      const lines = cart.map((it, i) => {
+        const sub = it.price * it.qty;
+        grand += sub;
+        return `${i + 1}. ${it.name} (${it.catTitle})\n   العدد: ${it.qty} | سعر القطعة: ${fmt(it.price)} | المجموع: ${fmt(sub)}`;
+      });
+
+      const msg =
+`مركز الضمان لصيانة وقطع غيار الهواتف
+----------------------------
+اسم الزبون: ${customer.name}
+رقم الهاتف: ${customer.phone}
+الموقع: ${customer.location || "-"}
+----------------------------
+قائمة المشتريات:
+${lines.join("\n")}
+----------------------------
+مجموع المنتجات: ${fmt(grand)}`;
+
+      document.getElementById("summaryText").textContent = msg;
+      document.getElementById("summaryBox").classList.add("show");
+
+      const encoded = encodeURIComponent(msg);
+      const shopUrl = `https://wa.me/${SHOP_PHONE}?text=${encoded}`;
+      const custPhoneClean = normalizePhone(customer.phone);
+      const custUrl = custPhoneClean ? `https://wa.me/${custPhoneClean}?text=${encoded}` : `https://wa.me/?text=${encoded}`;
+
+      document.getElementById("waShopBtn").href = shopUrl;
+      document.getElementById("waCustBtn").href = custUrl;
+
+      window.open(shopUrl, "_blank", "noopener");
+    });
+
+    renderBrands();
+    renderProducts();
+    saveCart();
+  </script>
+</body>
+</html>
