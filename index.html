@@ -3,20 +3,26 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>الضمان لتجارة قطع غيار الموبايل</title>
+  <title>مركز الضمان لصيانة وقطع غيار الهواتف</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --offwhite: #f5f1ea;
-      --offwhite-card: #fbf9f5;
-      --brown-matte: #4a3728;
-      --brown-dark: #2f2218;
-      --brown-soft: #7c624e;
-      --border-matte: #dfd5c7;
-      --accent-gold: #c69c6d;
-      --shadow-soft: 0 10px 28px rgba(47, 34, 24, 0.08);
+      --bg-page: #f7f4ef;
+      --card-bg: #ffffff;
+      --ink-main: #1f1719;
+      --ink-muted: #67585c;
+      --maroon-velvet: #3b0d16;
+      --maroon-deep: #1d0409;
+      --gold-glow: #ffd57e;
+      --gold-rich: #e5a93c;
+      --teal-vivid: #0d9488;
+      --amber-vivid: #d97706;
+      --indigo-vivid: #4f46e5;
+      --rose-vivid: #e11d48;
+      --border-soft: #e7dfd8;
+      --shadow-modern: 0 14px 34px rgba(31, 23, 25, 0.08);
     }
 
     * {
@@ -27,636 +33,753 @@
     }
 
     body {
-      background-color: var(--offwhite);
-      color: var(--brown-matte);
+      background:
+        radial-gradient(circle at 12% 8%, rgba(13, 148, 136, 0.08), transparent 36%),
+        radial-gradient(circle at 88% 18%, rgba(225, 29, 72, 0.07), transparent 38%),
+        var(--bg-page);
+      color: var(--ink-main);
       min-height: 100vh;
-      line-height: 1.65;
-    }
-
-    /* شريط علوي معقول مع اسم ورقم يتناوبان بالظهور والاختفاء */
-    .top-bar {
-      background-color: var(--brown-dark);
-      color: var(--offwhite);
-      padding: 10px 20px;
-      border-bottom: 1px solid rgba(198, 156, 109, 0.25);
-      position: sticky;
-      top: 0;
-      z-index: 50;
-    }
-
-    .top-bar-inner {
-      max-width: 1180px;
-      margin: 0 auto;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 24px;
-      min-height: 30px;
-      font-size: 0.95rem;
-      font-weight: 700;
-    }
-
-    .ticker-slot {
-      flex: 1;
-      display: flex;
-      align-items: center;
-      overflow: hidden;
-      height: 28px;
-      position: relative;
-    }
-
-    .ticker-slot.end {
-      justify-content: flex-end;
-    }
-
-    .cycle-text {
-      position: absolute;
-      white-space: nowrap;
-      opacity: 0;
-      animation: cycleFade 6s infinite ease-in-out;
-    }
-
-    .cycle-name {
-      animation-delay: 0s;
-      color: #f7e7ce;
-    }
-
-    .cycle-phone {
-      animation-delay: 3s;
-      color: #e6c79c;
-      direction: ltr;
-    }
-
-    @keyframes cycleFade {
-      0% { opacity: 0; transform: translateY(8px); }
-      10% { opacity: 1; transform: translateY(0); }
-      40% { opacity: 1; transform: translateY(0); }
-      50% { opacity: 0; transform: translateY(-8px); }
-      100% { opacity: 0; transform: translateY(-8px); }
+      line-height: 1.7;
+      overflow-x: hidden;
     }
 
     .container {
-      max-width: 1180px;
+      max-width: 1220px;
       margin: 0 auto;
-      padding: 24px 18px 60px;
+      padding: 20px 18px 70px;
     }
 
-    /* تسجيل الدخول في بداية الموقع */
-    .login-card {
-      background: var(--offwhite-card);
-      border: 1.5px solid var(--border-matte);
+    /* شريط علوي عصري + زر حساب الزبون */
+    .top-nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border-soft);
+      border-radius: 20px;
+      padding: 12px 18px;
+      margin-bottom: 22px;
+      box-shadow: var(--shadow-modern);
+    }
+
+    .brand-mini {
+      font-weight: 900;
+      font-size: 1.1rem;
+      color: var(--maroon-velvet);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .account-btn {
+      background: linear-gradient(135deg, var(--maroon-velvet), #691828);
+      color: #fff6e5;
+      border: none;
+      border-radius: 14px;
+      padding: 9px 16px;
+      font-weight: 800;
+      font-size: 0.92rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 8px 18px rgba(59, 13, 22, 0.22);
+      transition: transform 0.2s ease;
+    }
+
+    .account-btn:hover {
+      transform: translateY(-2px);
+    }
+
+    /* نافذة تسجيل الدخول المنبثقة */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(18, 6, 9, 0.72);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      z-index: 120;
+    }
+
+    .modal-overlay.open {
+      display: flex;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 440px;
+      background: #fffdfb;
+      border: 2px solid #ecdcc8;
+      border-radius: 26px;
+      padding: 26px;
+      box-shadow: 0 28px 60px rgba(0, 0, 0, 0.35);
+      animation: popIn 0.28s ease;
+    }
+
+    @keyframes popIn {
+      from { opacity: 0; transform: scale(0.94) translateY(10px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    .modal-card h2 {
+      font-size: 1.3rem;
+      font-weight: 900;
+      color: var(--maroon-velvet);
+      margin-bottom: 6px;
+    }
+
+    .modal-card p {
+      font-size: 0.9rem;
+      color: var(--ink-muted);
+      margin-bottom: 16px;
+    }
+
+    .input-group {
+      margin-bottom: 13px;
+    }
+
+    .input-group label {
+      display: block;
+      font-size: 0.9rem;
+      font-weight: 800;
+      margin-bottom: 5px;
+      color: var(--ink-main);
+    }
+
+    .input-group input {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 13px;
+      border: 1.5px solid #dfd3c7;
+      background: #fff;
+      font-size: 0.95rem;
+      outline: none;
+    }
+
+    .input-group input:focus {
+      border-color: var(--maroon-velvet);
+    }
+
+    .modal-actions {
+      display: flex;
+      gap: 10px;
+      margin-top: 8px;
+    }
+
+    .btn-primary-gold {
+      flex: 1;
+      background: linear-gradient(135deg, #4f101d, #8a1c32);
+      color: #ffe8b5;
+      border: none;
+      border-radius: 14px;
+      padding: 12px;
+      font-weight: 900;
+      font-size: 0.98rem;
+      cursor: pointer;
+    }
+
+    .btn-close-soft {
+      background: #f2ece6;
+      color: var(--ink-main);
+      border: none;
+      border-radius: 14px;
+      padding: 12px 16px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    /* نافذة حساب الزبون داخل الموقع */
+    .account-drawer {
+      background: #ffffff;
+      border: 1.5px solid var(--border-soft);
       border-radius: 22px;
-      padding: 24px;
-      box-shadow: var(--shadow-soft);
-      margin-bottom: 26px;
+      padding: 18px 22px;
+      margin-bottom: 24px;
+      box-shadow: var(--shadow-modern);
+      display: none;
     }
 
-    .login-header {
+    .account-drawer.show {
+      display: block;
+    }
+
+    .account-grid {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 16px;
-    }
-
-    .login-header h2 {
-      font-size: 1.2rem;
-      color: var(--brown-dark);
-      font-weight: 800;
-    }
-
-    .customer-badge {
-      background: #efe6d8;
-      color: var(--brown-dark);
-      padding: 6px 14px;
-      border-radius: 999px;
-      font-size: 0.88rem;
-      font-weight: 700;
-      border: 1px solid var(--border-matte);
-    }
-
-    .login-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
       gap: 14px;
     }
 
-    .field label {
-      display: block;
-      font-size: 0.9rem;
+    .account-details {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+      font-size: 0.95rem;
       font-weight: 700;
-      margin-bottom: 6px;
-      color: var(--brown-dark);
     }
 
-    .field input {
+    /* المربع الكبير والواسع كشاشة متحركة بقماش مخمل ماروني داكن ونجوم لامعة */
+    .velvet-stage {
+      position: relative;
       width: 100%;
-      padding: 11px 14px;
-      border-radius: 12px;
-      border: 1.5px solid var(--border-matte);
-      background: #fff;
-      color: var(--brown-dark);
-      font-size: 0.95rem;
-      outline: none;
-      transition: border-color 0.2s;
-    }
-
-    .field input:focus {
-      border-color: var(--brown-matte);
-    }
-
-    .btn-matte {
-      background: var(--brown-matte);
-      color: var(--offwhite);
-      border: none;
-      border-radius: 12px;
-      padding: 11px 22px;
-      font-weight: 800;
-      font-size: 0.95rem;
-      cursor: pointer;
-      transition: transform 0.2s, background 0.2s;
-      align-self: end;
-    }
-
-    .btn-matte:hover {
-      background: var(--brown-dark);
-      transform: translateY(-1px);
-    }
-
-    .status-msg {
-      margin-top: 10px;
-      font-size: 0.9rem;
-      font-weight: 700;
-      color: #2e6f40;
-      min-height: 22px;
-    }
-
-    /* المربع الكبير المتحرك اللامع باسم المحل */
-    .hero-shine-box {
-      position: relative;
+      min-height: 290px;
+      border-radius: 32px;
       overflow: hidden;
-      border-radius: 28px;
-      padding: 44px 24px;
-      text-align: center;
-      color: #fffaf2;
-      background: linear-gradient(125deg, #2d1e14, #5c402c, #8a5a36, #4a3525, #2d1e14);
-      background-size: 300% 300%;
-      animation: bgShift 9s ease infinite;
-      box-shadow: 0 18px 40px rgba(47, 34, 24, 0.22);
-      border: 1.5px solid rgba(247, 226, 194, 0.45);
-      margin-bottom: 34px;
-    }
-
-    .hero-shine-box::before {
-      content: "";
-      position: absolute;
-      top: -60%;
-      left: -40%;
-      width: 45%;
-      height: 220%;
-      background: linear-gradient(
-        90deg,
-        transparent,
-        rgba(255, 250, 240, 0.14),
-        rgba(255, 240, 210, 0.42),
-        rgba(255, 250, 240, 0.14),
-        transparent
-      );
-      transform: rotate(22deg);
-      animation: shineSweep 4.2s infinite ease-in-out;
-      pointer-events: none;
-    }
-
-    @keyframes bgShift {
-      0% { background-position: 0% 50%; }
-      50% { background-position: 100% 50%; }
-      100% { background-position: 0% 50%; }
-    }
-
-    @keyframes shineSweep {
-      0% { left: -45%; }
-      55% { left: 125%; }
-      100% { left: 125%; }
-    }
-
-    .hero-title {
-      position: relative;
-      z-index: 2;
-      font-size: clamp(1.6rem, 3.8vw, 2.55rem);
-      font-weight: 900;
-      letter-spacing: 0.2px;
-      text-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
-      margin-bottom: 10px;
-    }
-
-    .hero-slogan {
-      position: relative;
-      z-index: 2;
-      font-size: clamp(1rem, 2vw, 1.22rem);
-      color: #f6e4c8;
-      font-weight: 700;
-    }
-
-    .section-block {
-      margin-bottom: 36px;
-    }
-
-    .section-title {
-      font-size: 1.25rem;
-      font-weight: 900;
-      color: var(--brown-dark);
-      margin-bottom: 16px;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    /* لوغوهات شركات الموبايل في الشرق الأوسط */
-    .brands-strip {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(115px, 1fr));
-      gap: 14px;
-    }
-
-    .brand-logo-card {
-      background: var(--offwhite-card);
-      border: 1.5px solid var(--border-matte);
-      border-radius: 18px;
-      padding: 14px 10px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 8px;
-      box-shadow: var(--shadow-soft);
-      transition: transform 0.22s, border-color 0.22s;
-    }
-
-    .brand-logo-card:hover {
-      transform: translateY(-3px);
-      border-color: var(--brown-matte);
-    }
-
-    .brand-mark {
-      width: 44px;
-      height: 44px;
-      border-radius: 50%;
-      background: var(--brown-matte);
-      color: #fff8ed;
-      display: grid;
-      place-items: center;
-      font-weight: 900;
-      font-size: 0.92rem;
-      box-shadow: inset 0 2px 5px rgba(255,255,255,0.25), 0 5px 12px rgba(47,34,24,0.2);
-    }
-
-    .brand-name {
-      font-size: 0.88rem;
-      font-weight: 800;
-      color: var(--brown-dark);
-    }
-
-    /* أقسام دوائر 3D حيوية */
-    .cats-3d-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
-      gap: 24px;
-      justify-items: center;
-    }
-
-    .cat-3d-link {
-      text-decoration: none;
-      color: inherit;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 12px;
-      group: true;
-    }
-
-    .sphere-3d {
-      width: 138px;
-      height: 138px;
-      border-radius: 50%;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 6px;
-      color: #fffdf9;
-      position: relative;
-      cursor: pointer;
-      transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.32s ease;
-      box-shadow:
-        inset -10px -12px 22px rgba(0, 0, 0, 0.34),
-        inset 10px 10px 20px rgba(255, 255, 255, 0.32),
-        0 16px 28px rgba(47, 34, 24, 0.24);
+      text-align: center;
+      padding: 46px 24px;
+      margin-bottom: 26px;
+      border: 2px solid rgba(255, 213, 126, 0.45);
+      box-shadow: 0 24px 55px rgba(29, 4, 9, 0.34);
+      background:
+        radial-gradient(circle at 25% 25%, rgba(255, 204, 112, 0.14), transparent 45%),
+        radial-gradient(circle at 80% 70%, rgba(225, 29, 72, 0.16), transparent 50%),
+        repeating-radial-gradient(circle at 50% 50%, rgba(255,255,255,0.015) 0px, rgba(0,0,0,0.08) 2px),
+        linear-gradient(135deg, #24050b 0%, #450b16 45%, #2b060e 100%);
+      animation: stagePulse 7s ease-in-out infinite;
     }
 
-    .sphere-3d::after {
-      content: "";
+    @keyframes stagePulse {
+      0%, 100% { filter: brightness(1); }
+      50% { filter: brightness(1.08); }
+    }
+
+    .stars-layer {
       position: absolute;
-      top: 14px;
-      right: 26px;
-      width: 34px;
-      height: 18px;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .star-dot {
+      position: absolute;
       border-radius: 50%;
-      background: rgba(255, 255, 255, 0.35);
-      transform: rotate(-28deg);
+      background: #fff2c6;
+      box-shadow: 0 0 10px #ffd57e, 0 0 20px rgba(255, 213, 126, 0.75);
+      animation: twinkle var(--dur, 3.2s) infinite ease-in-out;
+    }
+
+    @keyframes twinkle {
+      0%, 100% { opacity: 0.2; transform: scale(0.75); }
+      50% { opacity: 1; transform: scale(1.35); }
+    }
+
+    /* اسم مركز الضمان مثل أكريليك لامع ذهبي مشع مع أنميشن */
+    .acrylic-gold-title {
+      position: relative;
+      z-index: 3;
+      font-size: clamp(2rem, 5.2vw, 3.6rem);
+      font-weight: 900;
+      padding: 12px 30px;
+      border-radius: 22px;
+      background: linear-gradient(120deg, #ffe39f 0%, #f5b942 35%, #fff6d1 50%, #d88b1c 75%, #ffe39f 100%);
+      background-size: 220% auto;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      filter: drop-shadow(0 0 16px rgba(255, 206, 92, 0.55)) drop-shadow(0 6px 14px rgba(0, 0, 0, 0.65));
+      animation: goldFlow 4.5s linear infinite, floatTitle 3.8s ease-in-out infinite;
+    }
+
+    .acrylic-gold-title::after {
+      content: "مركز الضمان";
+      position: absolute;
+      inset: 12px 30px;
+      z-index: -1;
+      border-radius: 16px;
+      background: linear-gradient(180deg, rgba(255, 245, 210, 0.22), rgba(216, 139, 28, 0.08));
+      border: 1px solid rgba(255, 224, 150, 0.35);
+      color: transparent;
       pointer-events: none;
     }
 
-    .cat-3d-link:hover .sphere-3d {
-      transform: translateY(-8px) scale(1.05);
-      box-shadow:
-        inset -10px -12px 22px rgba(0, 0, 0, 0.38),
-        inset 10px 10px 22px rgba(255, 255, 255, 0.4),
-        0 24px 36px rgba(47, 34, 24, 0.32);
+    @keyframes goldFlow {
+      0% { background-position: 0% center; }
+      100% { background-position: 220% center; }
     }
 
-    .s-screens { background: radial-gradient(circle at 32% 28%, #8d6748, #4a3728 72%); }
-    .s-flex    { background: radial-gradient(circle at 32% 28%, #9e7344, #573d24 72%); }
-    .s-battery { background: radial-gradient(circle at 32% 28%, #7d624c, #3b2b1e 72%); }
-    .s-acc     { background: radial-gradient(circle at 32% 28%, #b08960, #5c432c 72%); }
-    .s-tools   { background: radial-gradient(circle at 32% 28%, #6e5542, #2d2016 72%); }
+    @keyframes floatTitle {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-5px); }
+    }
 
-    .sphere-3d svg {
-      width: 42px;
-      height: 42px;
-      stroke: currentColor;
+    /* عبارة عن صيانة الهواتف أسفل المربع الكبير */
+    .repair-banner {
+      background: linear-gradient(120deg, #ffffff, #fff7ea);
+      border: 1.5px solid #e6d7c5;
+      border-radius: 22px;
+      padding: 20px 24px;
+      text-align: center;
+      margin-bottom: 30px;
+      box-shadow: var(--shadow-modern);
+    }
+
+    .repair-banner h2 {
+      font-size: clamp(1.2rem, 2.5vw, 1.6rem);
+      font-weight: 900;
+      color: var(--maroon-velvet);
+      margin-bottom: 6px;
+    }
+
+    .repair-banner p {
+      color: var(--ink-muted);
+      font-weight: 700;
+      font-size: 0.98rem;
+    }
+
+    /* صور مميزة لصيانة الهواتف */
+    .sec-heading {
+      font-size: 1.25rem;
+      font-weight: 900;
+      color: var(--ink-main);
+      margin-bottom: 16px;
+    }
+
+    .repair-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 18px;
+      margin-bottom: 36px;
+    }
+
+    .repair-visual-card {
+      background: var(--card-bg);
+      border: 1.5px solid var(--border-soft);
+      border-radius: 22px;
+      padding: 20px;
+      box-shadow: var(--shadow-modern);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      transition: transform 0.25s ease;
+    }
+
+    .repair-visual-card:hover {
+      transform: translateY(-4px);
+    }
+
+    .repair-art {
+      height: 110px;
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      background: linear-gradient(135deg, #2c0910, #691727);
+      box-shadow: inset 0 2px 10px rgba(255, 213, 126, 0.25);
+    }
+
+    .repair-art svg {
+      width: 48px;
+      height: 48px;
+      stroke: #ffd57e;
       fill: none;
       stroke-width: 2;
-      stroke-linecap: round;
-      stroke-linejoin: round;
     }
 
-    .cat-3d-label {
-      font-size: 1.05rem;
+    /* شريط الشركات العالمية يدور مثل الأسطوانة */
+    .cylinder-section {
+      background: #ffffff;
+      border: 1.5px solid var(--border-soft);
+      border-radius: 26px;
+      padding: 24px 16px 34px;
+      margin-bottom: 38px;
+      box-shadow: var(--shadow-modern);
+      overflow: hidden;
+    }
+
+    .cylinder-stage {
+      perspective: 1100px;
+      height: 150px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .cylinder-ring {
+      position: relative;
+      width: 150px;
+      height: 92px;
+      transform-style: preserve-3d;
+      animation: spinCylinder 22s linear infinite;
+    }
+
+    .cylinder-ring:hover {
+      animation-play-state: paused;
+    }
+
+    @keyframes spinCylinder {
+      from { transform: rotateY(0deg); }
+      to { transform: rotateY(360deg); }
+    }
+
+    .cyl-item {
+      position: absolute;
+      inset: 0;
+      border-radius: 18px;
+      background: linear-gradient(145deg, #fffdf9, #f5ebe0);
+      border: 1.5px solid #dec9b2;
+      box-shadow: 0 10px 22px rgba(59, 13, 22, 0.14);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      backface-visibility: visible;
+    }
+
+    .cyl-badge {
       font-weight: 900;
-      color: var(--brown-dark);
+      font-size: 1rem;
+      color: var(--maroon-velvet);
+    }
+
+    .cyl-sub {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--ink-muted);
+    }
+
+    /* أقسام بأشكال وأنميشن خاص بكل قسم وتفتح صفحة جديدة */
+    .cats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 22px;
+    }
+
+    .cat-box {
+      text-decoration: none;
+      color: #ffffff;
+      padding: 26px 20px;
+      min-height: 185px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 10px;
+      font-weight: 900;
+      transition: transform 0.28s ease, box-shadow 0.28s ease;
+    }
+
+    .cat-box:hover {
+      transform: translateY(-7px) scale(1.02);
+    }
+
+    /* 1. قسم الشاشات: شكل شاشة بوميض ضوئي */
+    .cat-screens {
+      border-radius: 24px;
+      background: linear-gradient(135deg, #0f766e, #14b8a6);
+      box-shadow: 0 16px 32px rgba(13, 148, 136, 0.28);
+      animation: screenGlow 3.6s ease-in-out infinite;
+    }
+
+    @keyframes screenGlow {
+      0%, 100% { box-shadow: 0 14px 28px rgba(13, 148, 136, 0.25); }
+      50% { box-shadow: 0 18px 38px rgba(20, 184, 166, 0.45); }
+    }
+
+    /* 2. قسم فلات شحن: شكل كبسولة مائلة مع نبض طاقة */
+    .cat-flex {
+      border-radius: 44px 16px 44px 16px;
+      background: linear-gradient(135deg, #4338ca, #7c3aed);
+      box-shadow: 0 16px 32px rgba(79, 70, 229, 0.28);
+      animation: flexWave 3.2s ease-in-out infinite;
+    }
+
+    @keyframes flexWave {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-5px); }
+    }
+
+    /* 3. قسم البطاريات: شكل دائري حيوي بنبض شحن */
+    .cat-battery {
+      border-radius: 50%;
+      width: 205px;
+      height: 205px;
+      margin: 0 auto;
+      background: linear-gradient(145deg, #b45309, #f59e0b);
+      box-shadow: 0 16px 34px rgba(217, 119, 6, 0.3);
+      animation: batteryBeat 2.8s ease-in-out infinite;
+    }
+
+    @keyframes batteryBeat {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.03); }
+    }
+
+    /* 4. قسم أدوات الصيانة: شكل سداسي/مقصوص بحركة فنية */
+    .cat-tools {
+      border-radius: 18px 42px 18px 42px;
+      background: linear-gradient(135deg, #be123c, #f43f5e);
+      box-shadow: 0 16px 32px rgba(225, 29, 72, 0.28);
+      animation: toolTilt 4s ease-in-out infinite;
+    }
+
+    @keyframes toolTilt {
+      0%, 100% { transform: rotate(0deg); }
+      50% { transform: rotate(-1.5deg); }
+    }
+
+    .cat-title-txt {
+      font-size: 1.22rem;
+      font-weight: 900;
+    }
+
+    .cat-desc-txt {
+      font-size: 0.88rem;
+      font-weight: 700;
+      opacity: 0.94;
     }
   </style>
 </head>
 <body>
 
-  <!-- شريط علوي معقول: اسم المحل ورقم المحل يتناوبان بالظهور والاختفاء -->
-  <header class="top-bar">
-    <div class="top-bar-inner">
-      <div class="ticker-slot">
-        <span class="cycle-text cycle-name">الضمان لتجارة قطع غيار الموبايل</span>
-        <span class="cycle-text cycle-phone">+964 770 000 0000</span>
+  <div class="container">
+    <!-- شريط علوي مع زر حساب الزبون -->
+    <header class="top-nav">
+      <div class="brand-mini">
+        <span>✦</span>
+        <span>مركز الضمان</span>
       </div>
-      <div class="ticker-slot end">
-        <span class="cycle-text cycle-name">مبيعات وصيانة أصلية</span>
-        <span class="cycle-text cycle-phone">واتساب: 07700000000</span>
-      </div>
-    </div>
-  </header>
+      <button type="button" class="account-btn" id="openAccountBtn">
+        <span>حساب الزبون:</span>
+        <span id="navCustomerName">تسجيل الدخول</span>
+      </button>
+    </header>
 
-  <main class="container">
-    <!-- تسجيل الدخول باسم الزبون ورقم هاتفه وعنوانه فقط -->
-    <section class="login-card">
-      <div class="login-header">
-        <h2>بيانات الزبون</h2>
-        <span class="customer-badge" id="customerBadge">لم يتم تسجيل البيانات بعد</span>
+    <!-- نافذة حساب الزبون داخل الموقع -->
+    <section class="account-drawer" id="accountDrawer">
+      <div class="account-grid">
+        <div class="account-details">
+          <span>الاسم: <strong id="accName">-</strong></span>
+          <span>رقم الهاتف: <strong id="accPhone">-</strong></span>
+          <span>الموقع: <strong id="accLocation">-</strong></span>
+        </div>
+        <button type="button" class="btn-close-soft" id="editAccountBtn">تعديل بيانات الحساب</button>
       </div>
-      <form class="login-grid" id="customerForm">
-        <div class="field">
-          <label for="custName">اسم الزبون</label>
-          <input type="text" id="custName" placeholder="اكتب اسمك الكامل" required />
+    </section>
+
+    <!-- مربع كبير وواسع كشاشة متحركة بنجوم لامعة ومخمل ماروني داكن -->
+    <section class="velvet-stage">
+      <div class="stars-layer" id="starsLayer"></div>
+      <h1 class="acrylic-gold-title">مركز الضمان</h1>
+    </section>
+
+    <!-- عبارة عن صيانة الهواتف أسفل المربع الكبير -->
+    <section class="repair-banner">
+      <h2>صيانة الهواتف بدقة عالية وخبرة متكاملة</h2>
+      <p>تشخيص الأعطال، تبديل الشاشات وفلات الشحن والبطاريات، ومعالجة مشاكل الدوائر بعناية وجودة مضمونة</p>
+    </section>
+
+    <!-- صور مميزة لصيانة الهواتف -->
+    <section>
+      <h2 class="sec-heading">خدمات الصيانة والخبرة الفنية</h2>
+      <div class="repair-cards">
+        <div class="repair-visual-card">
+          <div class="repair-art">
+            <svg viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="2"/><line x1="9" y1="12" x2="15" y2="12"/></svg>
+          </div>
+          <h3 style="font-weight:900;color:var(--maroon-velvet);">فحص وتبديل الشاشات</h3>
+          <p style="font-size:0.9rem;color:var(--ink-muted);">فحص دقة اللمس والسطوع والتركيب الاحترافي لمختلف الموديلات.</p>
         </div>
-        <div class="field">
-          <label for="custPhone">رقم الهاتف (واتساب)</label>
-          <input type="tel" id="custPhone" placeholder="مثال: 07801234567" required />
+
+        <div class="repair-visual-card">
+          <div class="repair-art">
+            <svg viewBox="0 0 24 24"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+          </div>
+          <h3 style="font-weight:900;color:var(--maroon-velvet);">معالجة الشحن والفلاتات</h3>
+          <p style="font-size:0.9rem;color:var(--ink-muted);">إصلاح أعطال الشحن السريع وفلاتات المداخل والميكروفون.</p>
         </div>
-        <div class="field">
-          <label for="custAddress">العنوان</label>
-          <input type="text" id="custAddress" placeholder="المحافظة / المنطقة / أقرب نقطة دالة" required />
+
+        <div class="repair-visual-card">
+          <div class="repair-art">
+            <svg viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+          </div>
+          <h3 style="font-weight:900;color:var(--maroon-velvet);">صيانة دقيقة وأدوات متقدمة</h3>
+          <p style="font-size:0.9rem;color:var(--ink-muted);">استخدام أدوات دقيقة لحماية البورد والقطع الحساسة أثناء الصيانة.</p>
         </div>
-        <button type="submit" class="btn-matte">حفظ بيانات الزبون</button>
+      </div>
+    </section>
+
+    <!-- الشركات العالمية تدور مثل الأسطوانة -->
+    <section class="cylinder-section">
+      <h2 class="sec-heading" style="text-align:center;">شركات الهواتف العالمية</h2>
+      <div class="cylinder-stage">
+        <div class="cylinder-ring" id="cylinderRing"></div>
+      </div>
+    </section>
+
+    <!-- أقسام بأشكال وأنميشن خاص بكل قسم وتنبثق صفحة جديدة عند الضغط -->
+    <section>
+      <h2 class="sec-heading">الأقسام</h2>
+      <div class="cats-grid">
+        <a href="section.html?cat=screens" class="cat-box cat-screens">
+          <span class="cat-title-txt">شاشات الموبايل</span>
+          <span class="cat-desc-txt">جميع شركات الشرق الأوسط وموديلاتها</span>
+        </a>
+
+        <a href="section.html?cat=flex" class="cat-box cat-flex">
+          <span class="cat-title-txt">فلات شحن</span>
+          <span class="cat-desc-txt">فلات شحن ومداخل حسب الشركة</span>
+        </a>
+
+        <a href="section.html?cat=battery" class="cat-box cat-battery">
+          <span class="cat-title-txt">بطاريات</span>
+          <span class="cat-desc-txt">بطاريات أصلية وعالية الكفاءة</span>
+        </a>
+
+        <a href="section.html?cat=tools" class="cat-box cat-tools">
+          <span class="cat-title-txt">أدوات الصيانة</span>
+          <span class="cat-desc-txt">مستلزمات ومعدات صيانة الهواتف</span>
+        </a>
+      </div>
+    </section>
+  </div>
+
+  <!-- نافذة منبثقة لتسجيل الدخول بالاسم ورقم الهاتف والموقع -->
+  <div class="modal-overlay" id="loginModal">
+    <div class="modal-card">
+      <h2>تسجيل الدخول إلى مركز الضمان</h2>
+      <p>أدخل اسمك ورقم هاتفك وموقعك لإنشاء حسابك داخل الموقع</p>
+      <form id="loginForm">
+        <div class="input-group">
+          <label for="cName">اسم الزبون</label>
+          <input type="text" id="cName" placeholder="اكتب اسمك الكامل" required />
+        </div>
+        <div class="input-group">
+          <label for="cPhone">رقم الهاتف</label>
+          <input type="tel" id="cPhone" placeholder="مثال: 07801234567" required />
+        </div>
+        <div class="input-group">
+          <label for="cLocation">الموقع</label>
+          <input type="text" id="cLocation" placeholder="المحافظة / المنطقة / العنوان" required />
+        </div>
+        <div class="modal-actions">
+          <button type="submit" class="btn-primary-gold">حفظ وتسجيل الدخول</button>
+          <button type="button" class="btn-close-soft" id="closeModalBtn">إغلاق</button>
+        </div>
       </form>
-      <div class="status-msg" id="statusMsg"></div>
-    </section>
-
-    <!-- مربع كبير متحرك لامع باسم المحل وعبارة -->
-    <section class="hero-shine-box">
-      <h1 class="hero-title">الضمان لتجارة قطع غيار الموبايل</h1>
-      <p class="hero-slogan">جودة تُعتمد وثقة تدوم — كل قطعة أصلية تعيد لهاتفك نبضه من جديد</p>
-    </section>
-
-    <!-- لوغوهات شركات الموبايل المتوفرة في الشرق الأوسط -->
-    <section class="section-block">
-      <h2 class="section-title">شركات الموبايل في الشرق الأوسط</h2>
-      <div class="brands-strip" id="homeBrands"></div>
-    </section>
-
-    <!-- أقسام دوائر 3D تفتح صفحة جديدة -->
-    <section class="section-block">
-      <h2 class="section-title">الأقسام</h2>
-      <div class="cats-3d-grid">
-        <a class="cat-3d-link" href="section.html?cat=screens">
-          <div class="sphere-3d s-screens">
-            <svg viewBox="0 0 24 24">
-              <rect x="6" y="2" width="12" height="20" rx="2"></rect>
-              <line x1="11" y1="18" x2="13" y2="18"></line>
-            </svg>
-          </div>
-          <span class="cat-3d-label">قسم الشاشات</span>
-        </a>
-
-        <a class="cat-3d-link" href="section.html?cat=flex">
-          <div class="sphere-3d s-flex">
-            <svg viewBox="0 0 24 24">
-              <path d="M12 3v12"></path>
-              <path d="M8 11l4 4 4-4"></path>
-              <rect x="5" y="17" width="14" height="4" rx="1.5"></rect>
-            </svg>
-          </div>
-          <span class="cat-3d-label">قسم فلات شحن</span>
-        </a>
-
-        <a class="cat-3d-link" href="section.html?cat=battery">
-          <div class="sphere-3d s-battery">
-            <svg viewBox="0 0 24 24">
-              <rect x="2" y="6" width="18" height="12" rx="2"></rect>
-              <line x1="22" y1="10" x2="22" y2="14"></line>
-              <line x1="6" y1="12" x2="10" y2="12"></line>
-              <line x1="8" y1="10" x2="8" y2="14"></line>
-            </svg>
-          </div>
-          <span class="cat-3d-label">قسم البطاريات</span>
-        </a>
-
-        <a class="cat-3d-link" href="section.html?cat=accessories">
-          <div class="sphere-3d s-acc">
-            <svg viewBox="0 0 24 24">
-              <path d="M3 18v-6a9 9 0 0 1 18 0v6"></path>
-              <path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"></path>
-            </svg>
-          </div>
-          <span class="cat-3d-label">إكسسوارات</span>
-        </a>
-
-        <a class="cat-3d-link" href="section.html?cat=tools">
-          <div class="sphere-3d s-tools">
-            <svg viewBox="0 0 24 24">
-              <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"></path>
-            </svg>
-          </div>
-          <span class="cat-3d-label">أدوات الصيانة</span>
-        </a>
-      </div>
-    </section>
-  </main>
+    </div>
+  </div>
 
   <script>
-    const MIDDLE_EAST_BRANDS = [
-      { id: "apple", name: "Apple", mark: "AP" },
-      { id: "samsung", name: "Samsung", mark: "SM" },
-      { id: "xiaomi", name: "Xiaomi", mark: "MI" },
-      { id: "redmi", name: "Redmi", mark: "RD" },
-      { id: "poco", name: "POCO", mark: "PC" },
-      { id: "huawei", name: "Huawei", mark: "HW" },
-      { id: "honor", name: "Honor", mark: "HN" },
-      { id: "oppo", name: "OPPO", mark: "OP" },
-      { id: "vivo", name: "Vivo", mark: "VV" },
-      { id: "realme", name: "Realme", mark: "RL" },
-      { id: "infinix", name: "Infinix", mark: "IF" },
-      { id: "tecno", name: "Tecno", mark: "TC" },
-      { id: "oneplus", name: "OnePlus", mark: "1+" },
-      { id: "motorola", name: "Motorola", mark: "MT" },
-      { id: "nothing", name: "Nothing", mark: "NT" },
-      { id: "sony", name: "Sony", mark: "SN" }
+    // توليد النجوم اللامعة داخل مربع المخمل الماروني الداكن
+    const starsLayer = document.getElementById("starsLayer");
+    for (let i = 0; i < 36; i++) {
+      const dot = document.createElement("span");
+      dot.className = "star-dot";
+      const size = (Math.random() * 4 + 2).toFixed(1);
+      dot.style.width = `${size}px`;
+      dot.style.height = `${size}px`;
+      dot.style.top = `${(Math.random() * 90 + 4).toFixed(1)}%`;
+      dot.style.left = `${(Math.random() * 94 + 3).toFixed(1)}%`;
+      dot.style.setProperty("--dur", `${(Math.random() * 2.5 + 2).toFixed(1)}s`);
+      dot.style.animationDelay = `${(Math.random() * 3).toFixed(1)}s`;
+      starsLayer.appendChild(dot);
+    }
+
+    // بناء حلقة الشركات العالمية الدوارة مثل الأسطوانة
+    const GLOBAL_BRANDS = [
+      "Apple", "Samsung", "Xiaomi", "Huawei",
+      "Honor", "OPPO", "Vivo", "Realme",
+      "Infinix", "Tecno", "OnePlus", "Motorola"
     ];
+    const cylinderRing = document.getElementById("cylinderRing");
+    const stepDeg = 360 / GLOBAL_BRANDS.length;
+    const radiusPx = 310;
 
-    const brandsContainer = document.getElementById("homeBrands");
-    brandsContainer.innerHTML = MIDDLE_EAST_BRANDS.map(b => `
-      <div class="brand-logo-card">
-        <div class="brand-mark">${b.mark}</div>
-        <div class="brand-name">${b.name}</div>
-      </div>
-    `).join("");
+    cylinderRing.innerHTML = GLOBAL_BRANDS.map((name, idx) => {
+      const angle = idx * stepDeg;
+      return `
+        <div class="cyl-item" style="transform: rotateY(${angle}deg) translateZ(${radiusPx}px);">
+          <span class="cyl-badge">${name}</span>
+          <span class="cyl-sub">شركة عالمية</span>
+        </div>
+      `;
+    }).join("");
 
-    const form = document.getElementById("customerForm");
-    const nameInput = document.getElementById("custName");
-    const phoneInput = document.getElementById("custPhone");
-    const addressInput = document.getElementById("custAddress");
-    const badge = document.getElementById("customerBadge");
-    const statusMsg = document.getElementById("statusMsg");
+    // إدارة تسجيل الدخول وحساب الزبون
+    const loginModal = document.getElementById("loginModal");
+    const loginForm = document.getElementById("loginForm");
+    const cName = document.getElementById("cName");
+    const cPhone = document.getElementById("cPhone");
+    const cLocation = document.getElementById("cLocation");
 
-    function loadSavedCustomer() {
-      const saved = JSON.parse(localStorage.getItem("aldaman_customer") || "null");
-      if (saved && saved.name) {
-        nameInput.value = saved.name || "";
-        phoneInput.value = saved.phone || "";
-        addressInput.value = saved.address || "";
-        badge.textContent = `الزبون: ${saved.name} | ${saved.phone}`;
+    const navCustomerName = document.getElementById("navCustomerName");
+    const openAccountBtn = document.getElementById("openAccountBtn");
+    const accountDrawer = document.getElementById("accountDrawer");
+    const accName = document.getElementById("accName");
+    const accPhone = document.getElementById("accPhone");
+    const accLocation = document.getElementById("accLocation");
+    const editAccountBtn = document.getElementById("editAccountBtn");
+    const closeModalBtn = document.getElementById("closeModalBtn");
+
+    function renderCustomerAccount(data) {
+      if (data && data.name) {
+        navCustomerName.textContent = data.name;
+        accName.textContent = data.name;
+        accPhone.textContent = data.phone || "-";
+        accLocation.textContent = data.location || "-";
+      } else {
+        navCustomerName.textContent = "تسجيل الدخول";
       }
     }
 
-    form.addEventListener("submit", (e) => {
-      e.preventDefault();
-      const customer = {
-        name: nameInput.value.trim(),
-        phone: phoneInput.value.trim(),
-        address: addressInput.value.trim()
-      };
-      localStorage.setItem("aldaman_customer", JSON.stringify(customer));
-      badge.textContent = `الزبون: ${customer.name} | ${customer.phone}`;
-      statusMsg.textContent = "تم حفظ بياناتك بنجاح، يمكنك الآن اختيار أي قسم.";
+    function initPageCustomer() {
+      const saved = JSON.parse(localStorage.getItem("aldaman_customer_v2") || "null");
+      if (saved && saved.name && saved.phone && saved.location) {
+        cName.value = saved.name;
+        cPhone.value = saved.phone;
+        cLocation.value = saved.location;
+        renderCustomerAccount(saved);
+        loginModal.classList.remove("open");
+      } else {
+        loginModal.classList.add("open");
+      }
+    }
+
+    openAccountBtn.addEventListener("click", () => {
+      const saved = JSON.parse(localStorage.getItem("aldaman_customer_v2") || "null");
+      if (saved && saved.name) {
+        accountDrawer.classList.toggle("show");
+      } else {
+        loginModal.classList.add("open");
+      }
     });
 
-    loadSavedCustomer();
+    editAccountBtn.addEventListener("click", () => {
+      loginModal.classList.add("open");
+    });
+
+    closeModalBtn.addEventListener("click", () => {
+      loginModal.classList.remove("open");
+    });
+
+    loginForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const customerData = {
+        name: cName.value.trim(),
+        phone: cPhone.value.trim(),
+        location: cLocation.value.trim()
+      };
+      localStorage.setItem("aldaman_customer_v2", JSON.stringify(customerData));
+      renderCustomerAccount(customerData);
+      loginModal.classList.remove("open");
+      accountDrawer.classList.add("show");
+    });
+
+    initPageCustomer();
   </script>
 </body>
 </html>
-
-<!DOCTYPE html>
-<html lang="ar" dir="rtl">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>الضمان لتجارة قطع غيار الموبايل</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
-  <style>
-    :root {
-      --offwhite: #f5f1ea;
-      --offwhite-card: #fbf9f5;
-      --brown-matte: #4a3728;
-      --brown-dark: #2f2218;
-      --brown-soft: #7c624e;
-      --border-matte: #dfd5c7;
-      --shadow-soft: 0 10px 28px rgba(47, 34, 24, 0.08);
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      font-family: 'Cairo', sans-serif;
-    }
-
-    body {
-      background-color: var(--offwhite);
-      color: var(--brown-matte);
-      min-height: 100vh;
-      line-height: 1.65;
-    }
-
-    /* شريط علوي معقول: اسم المحل ورقم المحل يتناوبان بالظهور والاختفاء */
-    .top-bar {
-      background-color: var(--brown-dark);
-      color: var(--offwhite);
-      padding: 10px 20px;
-      border-bottom: 1px solid rgba(198, 156, 109, 0.25);
-      position: sticky;
-      top: 0;
-      z-index: 40;
-    }
-
-    .top-bar-inner {
-      max-width: 1180px;
-      margin: 0 auto;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 20px;
-      min-height: 30px;
-      font-size: 0.95rem;
-      font-weight: 700;
-    }
-
-    .ticker-slot {
-      flex: 1;
-      height: 28px;
-      position: relative;
-      overflow: hidden;
-      display: flex;
-      align-items: center;
-    }
-
-    .ticker-slot.end {
-      justify-content: flex-end;
-    }
-
-    .cycle-text {
-      position: absolute;
-      white-space: nowrap;
-      opacity: 0;
-      animation: cycleFade 6s infinite ease-in-out;
-    }
-
-    .cycle-name { color: #f7e7ce; animation-delay: 0s; }
-    .cycle-phone { color: #e6c79c; animation-delay: 3s; direction: ltr; }
-
-    @keyframes cycleFade {
-      0% { opacity: 0; transform: translateY(8px); }
-      10% { opacity: 1; transform: translateY(0); }
-      40% { opacity: 1; transform: translateY(0); }
-      50% { opacity: 0; transform: translateY(-8px); }
-      100% { opacity: 0; transform: translateY(-8px); }
-    }
-
-    .container {
