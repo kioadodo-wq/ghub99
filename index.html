@@ -80,21 +80,6 @@
       background: rgba(255, 255, 255, 0.9);
       border: 1px solid rgba(15, 23, 42, 0.08);
     }
-
-    @media print {
-      body * { visibility: hidden; }
-      #invoicePrintableArea, #invoicePrintableArea * { visibility: visible; }
-      #invoicePrintableArea {
-        position: fixed;
-        left: 0;
-        top: 0;
-        width: 100%;
-        background: #ffffff !important;
-        color: #000000 !important;
-        padding: 20px;
-      }
-      .no-print { display: none !important; }
-    }
   </style>
 </head>
 <body class="bg-slate-50 text-slate-900 dark:bg-[#080b12] dark:text-slate-100 transition-colors duration-300">
@@ -105,10 +90,10 @@
   <!-- Top Bar -->
   <div class="bg-gradient-to-l from-rose-950 via-amber-900 to-slate-900 text-amber-100 text-xs py-2 px-4 border-b border-amber-500/20">
     <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
-      <span class="font-semibold mx-auto sm:mx-0">🛡️ ضمان حقيقي يصل إلى 12 شهراً على جميع الشاشات والبطاريات الأصلية</span>
+      <span class="font-semibold mx-auto sm:mx-0">🛡️ بعض الشاشات لايتوفر بها ضمان علما ان نوعيات الشاشة مميزه لدى الضمان</span>
       <div class="hidden md:flex items-center gap-4">
-        <span>🚚 توصيل سريع لجميع المحافظات</span>
-        <span>🕘 يومياً من 9 صباحاً - 11 مساءً</span>
+        <span>كل الهلا بيكم بموقع الضمان </span>
+        <span>🕘 يومياً من 9 صباحاً - 7 مساءً</span>
       </div>
     </div>
   </div>
@@ -126,7 +111,7 @@
               <span class="text-2xl font-black bg-gradient-to-l from-amber-400 to-amber-600 bg-clip-text text-transparent">الضمان</span>
               <span class="text-[10px] px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-500 border border-amber-500/30 font-bold">PRO</span>
             </div>
-            <p class="text-[11px] text-slate-500 dark:text-slate-400 font-semibold">لصيانة الموبايل وقطع الغيار</p>
+            <p class="text-[11px] text-slate-500 dark:text-slate-400 font-semibold">لصيانة الموبايل وبيع قطع الغيار</p>
           </div>
         </a>
 
@@ -247,7 +232,7 @@
           </h1>
 
           <p class="text-slate-600 dark:text-slate-300 text-base sm:text-lg leading-relaxed max-w-2xl mx-auto lg:mx-0">
-            في مركز <strong>الضمان</strong>، نجمع بين أحدث أجهزة الفحص المجهري والليزر، وفريق من أمهر المهندسين، مع توفير كافة قطع الغيار الأصلية (شاشات، بطاريات، فلاتات شحن، وأدوات الصيانة) بضمان مكتوب وفاتورة إلكترونية فورية.
+            في مركز <strong>الضمان</strong>، نجمع بين أحدث أجهزة الفحص المجهري والليزر، وفريق من أمهر المهندسين، مع توفير كافة قطع الغيار الأصلية (شاشات، بطاريات، فلاتات شحن، وأدوات الصيانة) فاتورة إلكترونية فورية.
           </p>
 
           <div class="flex flex-wrap items-center justify-center lg:justify-start gap-4 pt-2">
@@ -398,7 +383,7 @@
           <div class="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-slate-200 dark:border-slate-800 text-xs">
             <span id="resNotes" class="text-slate-500 dark:text-slate-400">ملاحظة الفني</span>
             <button type="button" onclick="openInvoiceForTicket()" class="px-4 py-2 rounded-xl bg-slate-200 dark:bg-slate-800 hover:bg-amber-500 hover:text-slate-950 font-bold transition">
-              📄 عرض الفاتورة الإلكترونية
+              📄 عرض تفاصيل الوصل
             </button>
           </div>
         </div>
@@ -515,7 +500,7 @@
           </div>
           <div>
             <label class="block text-xs font-bold mb-1.5">رقم الهاتف</label>
-            <input type="tel" id="bookPhone" required placeholder="07733911008"
+            <input type="tel" id="bookPhone" required placeholder="07XXXXXXXXX"
               class="w-full px-4 py-3 rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-300 dark:border-slate-800 text-sm focus:border-amber-500 focus:outline-none" />
           </div>
           <div>
@@ -563,8 +548,8 @@
         </div>
         <div class="p-6 rounded-2xl bg-white dark:bg-slate-950 border border-slate-200 dark:border-slate-800">
           <div class="w-11 h-11 rounded-xl bg-emerald-500/15 text-emerald-500 flex items-center justify-center text-lg mb-4">🧾</div>
-          <h3 class="font-extrabold text-base mb-2">فاتورة إلكترونية موثقة</h3>
-          <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">تصدر لكل عملية شراء أو صيانة فاتورة واضحة برقم تسلسلي وتاريخ، ويمكن طباعتها أو حفظها بصيغة PDF.</p>
+          <h3 class="font-extrabold text-base mb-2">فاتورة إلكترونية واضحة</h3>
+          <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">تعرض الفاتورة للزبون مباشرة بعد الشراء بجميع المواد والأسعار والأعداد والمجموع الكلي مع إرسال الطلب إلى واتساب الموقع.</p>
         </div>
         <div class="p-6 rounded-2xl bg-white dark:bg-slate-950 border border-slate-200 dark:border-slate-800">
           <div class="w-11 h-11 rounded-xl bg-rose-500/15 text-rose-500 flex items-center justify-center text-lg mb-4">⚠️</div>
@@ -598,12 +583,12 @@
       <form id="loginForm" onsubmit="handleLoginSubmit(event)" class="space-y-4">
         <div>
           <label class="block text-xs font-bold mb-1.5">اسم المستخدم (للمدير) أو رقم الهاتف (للزبون)</label>
-          <input type="ggt" id="loginUser" required placeholder="أدخل اسم المستخدم أو رقم الهاتف"
+          <input type="text" id="loginUser" required placeholder="أدخل اسم المستخدم أو رقم الهاتف"
             class="w-full px-4 py-3 rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-300 dark:border-slate-800 text-sm focus:border-amber-500 focus:outline-none" />
         </div>
         <div>
           <label class="block text-xs font-bold mb-1.5">كلمة المرور</label>
-          <input type="password" id="loginPass" required placeholder="112113"
+          <input type="password" id="loginPass" required placeholder="••••••••"
             class="w-full px-4 py-3 rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-300 dark:border-slate-800 text-sm focus:border-amber-500 focus:outline-none" />
         </div>
         <button type="submit" class="w-full py-3 rounded-xl bg-gradient-to-l from-amber-500 to-amber-600 text-slate-950 font-black text-sm shadow-lg hover:brightness-110 transition">
@@ -639,33 +624,56 @@
     </div>
   </div>
 
-  <!-- 2. Cart Modal -->
+  <!-- 2. Cart Modal (مع العنوان + الدفع الإلكتروني + إرسال للواتساب وعرض الفاتورة) -->
   <div id="cartModal" class="modal-center">
     <div class="modal-box bg-white dark:bg-slate-950 w-full max-w-lg rounded-3xl p-6 border border-slate-200 dark:border-slate-800 shadow-2xl relative">
       <button type="button" onclick="closeModal('cartModal')" class="absolute top-4 left-4 w-8 h-8 rounded-full bg-slate-100 dark:bg-slate-900 flex items-center justify-center text-slate-400 hover:text-rose-500 font-bold">✕</button>
       <h3 class="text-xl font-black mb-4">🛒 سلة المشتريات</h3>
-      <div id="cartItemsContainer" class="space-y-3 mb-5 max-h-60 overflow-y-auto"></div>
+      <div id="cartItemsContainer" class="space-y-3 mb-5 max-h-56 overflow-y-auto"></div>
 
       <div class="border-t border-slate-200 dark:border-slate-800 pt-4 space-y-3">
         <div class="flex justify-between items-center text-base font-black">
-          <span>الإجمالي:</span>
+          <span>المجموع الكلي:</span>
           <span id="cartTotalDisplay" class="text-amber-500 text-lg">0 د.ع</span>
         </div>
-        <input type="text" id="cartCustomerName" placeholder="اسم الزبون"
+
+        <input type="text" id="cartCustomerName" required placeholder="اسم الزبون الكامل"
           class="w-full px-3.5 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-300 dark:border-slate-800 text-xs font-bold" />
-        <input type="tel" id="cartCustomerPhone" placeholder="رقم الهاتف"
+        <input type="tel" id="cartCustomerPhone" required placeholder="رقم هاتف الزبون"
           class="w-full px-3.5 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-300 dark:border-slate-800 text-xs font-bold" />
+        <input type="text" id="cartCustomerAddress" required placeholder="عنوان الزبون (المحافظة - المنطقة - أقرب نقطة دالة)"
+          class="w-full px-3.5 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-300 dark:border-slate-800 text-xs font-bold" />
+
+        <div>
+          <label class="block text-xs font-extrabold mb-1.5 text-amber-500">طريقة الدفع</label>
+          <select id="cartPaymentMethod" onchange="toggleElectronicPaymentBox()"
+            class="w-full px-3.5 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-300 dark:border-slate-800 text-xs font-bold">
+            <option value="الدفع الإلكتروني (زين كاش / ماستر كارد)">💳 الدفع الإلكتروني (زين كاش / ماستر كارد)</option>
+            <option value="الدفع عند الاستلام">💵 الدفع نقداً عند الاستلام</option>
+          </select>
+        </div>
+
+        <div id="electronicPaymentBox" class="p-3.5 rounded-2xl bg-amber-500/10 border border-amber-500/30 space-y-2.5 text-xs">
+          <div class="font-black text-amber-400">بيانات الدفع الإلكتروني الفوري</div>
+          <select id="epayProvider" class="w-full px-3 py-2 rounded-xl bg-white dark:bg-slate-950 border border-slate-300 dark:border-slate-700 font-bold">
+            <option value="زين كاش (ZainCash)">زين كاش (ZainCash)</option>
+            <option value="ماستر كارد / فيزا (Mastercard / Visa)">ماستر كارد / فيزا (Mastercard / Visa)</option>
+          </select>
+          <input type="text" id="epayRef" placeholder="رقم مرجع التحويل أو آخر 4 أرقام من البطاقة"
+            class="w-full px-3 py-2 rounded-xl bg-white dark:bg-slate-950 border border-slate-300 dark:border-slate-700 font-bold" />
+        </div>
+
         <button type="button" onclick="checkoutCart()" class="w-full py-3 rounded-xl bg-gradient-to-l from-amber-500 to-amber-600 text-slate-950 font-black text-sm hover:brightness-110 transition">
-          إتمام الطلب وإصدار الفاتورة
+          إتمام الشراء وإرسال للواتساب وعرض الفاتورة
         </button>
       </div>
     </div>
   </div>
 
-  <!-- 3. Invoice Modal -->
+  <!-- 3. Invoice Display Modal (عرض الفاتورة للزبون بدون طباعة تلقائية) -->
   <div id="invoiceModal" class="modal-center">
     <div class="modal-box bg-white text-slate-900 w-full max-w-lg rounded-3xl p-6 shadow-2xl relative">
-      <button type="button" onclick="closeModal('invoiceModal')" class="no-print absolute top-4 left-4 w-8 h-8 rounded-full bg-slate-100 flex items-center justify-center text-slate-600 hover:text-rose-600 font-bold">✕</button>
+      <button type="button" onclick="closeModal('invoiceModal')" class="absolute top-4 left-4 w-8 h-8 rounded-full bg-slate-100 flex items-center justify-center text-slate-600 hover:text-rose-600 font-bold">✕</button>
 
       <div id="invoicePrintableArea" class="space-y-4">
         <div class="flex items-start justify-between border-b-2 border-slate-800 pb-4">
@@ -680,24 +688,27 @@
         </div>
 
         <div class="p-3 rounded-xl bg-slate-100 text-xs space-y-1">
-          <div><strong>اسم العميل:</strong> <span id="invClientName"></span></div>
+          <div><strong>اسم الزبون:</strong> <span id="invClientName"></span></div>
           <div><strong>رقم الهاتف:</strong> <span id="invClientPhone"></span></div>
+          <div><strong>العنوان:</strong> <span id="invClientAddress"></span></div>
+          <div><strong>طريقة الدفع:</strong> <span id="invPaymentMethod"></span></div>
         </div>
 
         <div id="invLinesContainer" class="text-xs"></div>
 
         <div class="border-t pt-3 text-[11px] text-slate-600 space-y-1">
-          <p>• يُعتمد هذا المستند كفاتورة رسمية وضمان وفق سياسة مركز الضمان.</p>
-          <p>• يرجى الاحتفاظ بالفاتورة لمراجعة قسم الصيانة أو المتابعة.</p>
+          <p>• تم تجهيز تفاصيل الطلب وإرسالها إلى واتساب الموقع.</p>
+          <p>• يرجى الاحتفاظ برقم الفاتورة للمراجعة أو الاستفسار.</p>
         </div>
       </div>
 
-      <div class="no-print mt-5 flex gap-3">
-        <button type="button" onclick="window.print()" class="flex-1 py-3 rounded-xl bg-rose-900 text-white font-black text-xs hover:bg-rose-800 transition">
-          🖨️ طباعة / حفظ PDF
-        </button>
+      <div class="mt-5 flex flex-wrap gap-2.5">
+        <a id="invWhatsappLink" href="#" target="_blank" rel="noopener noreferrer"
+          class="flex-1 text-center py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-black text-xs transition">
+          💬 فتح محادثة الواتساب للطلب
+        </a>
         <button type="button" onclick="closeModal('invoiceModal')" class="px-5 py-3 rounded-xl bg-slate-200 text-slate-800 font-bold text-xs">
-          إغلاق
+          إغلاق الفاتورة
         </button>
       </div>
     </div>
@@ -725,7 +736,7 @@
           ➕ إضافة قطعة / أداة
         </button>
         <button type="button" onclick="renderAdminTab('settings')" id="admTab-settings" class="adm-tab-btn px-4 py-2 rounded-xl bg-slate-100 dark:bg-slate-900 whitespace-nowrap">
-          🔑 بيانات دخول المدير
+          🔑 بيانات الإدارة والواتساب
         </button>
       </div>
 
@@ -735,6 +746,7 @@
 
   <script>
     const USD_TO_IQD = 1500;
+    const DEFAULT_WHATSAPP = '9647733911008'; // غيّر رقم الواتساب إلى رقم متجرك بصيغة دولية بدون +
     let currency = 'IQD';
     let currentCategory = 'شاشات';
     let selectedBrand = 'all';
@@ -782,7 +794,7 @@
     }
 
     if (!localStorage.getItem('daman_admin_creds')) {
-      writeStore('daman_admin_creds', { username: 'admin', password: '123' });
+      writeStore('daman_admin_creds', { username: 'admin', password: '123', whatsapp: DEFAULT_WHATSAPP });
     }
     if (!localStorage.getItem('daman_registered_customers')) {
       writeStore('daman_registered_customers', []);
@@ -848,6 +860,16 @@
       document.getElementById(id).classList.remove('active');
     }
 
+    function toggleElectronicPaymentBox() {
+      const method = document.getElementById('cartPaymentMethod').value;
+      const box = document.getElementById('electronicPaymentBox');
+      if (method.includes('الإلكتروني')) {
+        box.classList.remove('hidden');
+      } else {
+        box.classList.add('hidden');
+      }
+    }
+
     function updateSessionUI() {
       const adminBtn = document.getElementById('adminHeaderBtn');
       const authLabel = document.getElementById('authNavLabel');
@@ -906,7 +928,7 @@
       const u = document.getElementById('loginUser').value.trim();
       const p = document.getElementById('loginPass').value.trim();
 
-      const adminCreds = readStore('daman_admin_creds', { username: 'admin', password: '123' });
+      const adminCreds = readStore('daman_admin_creds', { username: 'admin', password: '123', whatsapp: DEFAULT_WHATSAPP });
       if (u === adminCreds.username && p === adminCreds.password) {
         currentSession = { role: 'admin', username: adminCreds.username };
         writeStore('daman_current_session', currentSession);
@@ -1183,6 +1205,7 @@
       renderProducts();
     }
 
+    // ================== السلة + الدفع الإلكتروني + الواتساب + الفاتورة ==================
     function addItemToCart(id, name, priceUSD) {
       const existing = cart.find(i => i.id === id);
       if (existing) existing.qty += 1;
@@ -1197,6 +1220,13 @@
       document.getElementById('cartBadge').textContent = count;
     }
 
+    function changeCartQty(index, delta) {
+      cart[index].qty += delta;
+      if (cart[index].qty <= 0) cart.splice(index, 1);
+      updateCartBadge();
+      renderCart();
+    }
+
     function renderCart() {
       const container = document.getElementById('cartItemsContainer');
       const totalEl = document.getElementById('cartTotalDisplay');
@@ -1209,14 +1239,20 @@
 
       let totalUSD = 0;
       container.innerHTML = cart.map((item, idx) => {
-        totalUSD += item.priceUSD * item.qty;
+        const lineUSD = item.priceUSD * item.qty;
+        totalUSD += lineUSD;
         return `
-          <div class="flex items-center justify-between p-3 rounded-2xl bg-slate-100 dark:bg-slate-900 text-xs">
+          <div class="flex items-center justify-between gap-2 p-3 rounded-2xl bg-slate-100 dark:bg-slate-900 text-xs">
             <div>
               <div class="font-bold">${item.name}</div>
-              <div class="text-amber-500 font-extrabold mt-0.5">${formatMoney(item.priceUSD)} × ${item.qty}</div>
+              <div class="text-slate-400 mt-0.5">سعر القطعة: ${formatMoney(item.priceUSD)} • المجموع: <span class="text-amber-500 font-black">${formatMoney(lineUSD)}</span></div>
             </div>
-            <button type="button" onclick="removeCartItem(${idx})" class="text-rose-500 font-bold px-2 py-1 hover:underline">حذف</button>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <button type="button" onclick="changeCartQty(${idx}, -1)" class="w-6 h-6 rounded-lg bg-slate-200 dark:bg-slate-800 font-black">-</button>
+              <span class="font-black px-1">${item.qty}</span>
+              <button type="button" onclick="changeCartQty(${idx}, 1)" class="w-6 h-6 rounded-lg bg-slate-200 dark:bg-slate-800 font-black">+</button>
+              <button type="button" onclick="removeCartItem(${idx})" class="text-rose-500 font-bold px-1.5">✕</button>
+            </div>
           </div>
         `;
       }).join('');
@@ -1234,35 +1270,98 @@
         showToast('السلة فارغة!', 'error');
         return;
       }
-      const name = document.getElementById('cartCustomerName').value.trim() || 'زبون نقدي';
-      const phone = document.getElementById('cartCustomerPhone').value.trim() || 'غير محدد';
+
+      const name = document.getElementById('cartCustomerName').value.trim();
+      const phone = document.getElementById('cartCustomerPhone').value.trim();
+      const address = document.getElementById('cartCustomerAddress').value.trim();
+      const paymentMethod = document.getElementById('cartPaymentMethod').value;
+      const epayProvider = document.getElementById('epayProvider').value;
+      const epayRef = document.getElementById('epayRef').value.trim();
+
+      if (!name || !phone || !address) {
+        showToast('يرجى إدخال اسم الزبون ورقم الهاتف والعنوان', 'error');
+        return;
+      }
+
+      let paymentSummary = paymentMethod;
+      if (paymentMethod.includes('الإلكتروني')) {
+        paymentSummary = `${epayProvider}${epayRef ? ' (مرجع: ' + epayRef + ')' : ''}`;
+      }
+
+      const invCode = `INV-${Math.floor(1000 + Math.random() * 9000)}`;
+      const dateStr = new Date().toLocaleString('ar-IQ');
 
       let totalUSD = 0;
-      const rows = cart.map(item => {
+      const rowsHtml = cart.map(item => {
         const sub = item.priceUSD * item.qty;
         totalUSD += sub;
-        return `<tr class="border-b"><td class="py-2">${item.name}</td><td class="text-center">${item.qty}</td><td class="text-left font-bold">${formatMoney(sub)}</td></tr>`;
+        return `
+          <tr class="border-b">
+            <td class="py-2 font-bold">${item.name}</td>
+            <td class="text-center">${formatMoney(item.priceUSD)}</td>
+            <td class="text-center font-bold">${item.qty}</td>
+            <td class="text-left font-black">${formatMoney(sub)}</td>
+          </tr>
+        `;
       }).join('');
 
-      document.getElementById('invIdText').textContent = `فاتورة #INV-${Math.floor(1000 + Math.random() * 9000)}`;
-      document.getElementById('invDateText').textContent = new Date().toLocaleDateString('ar-IQ');
+      document.getElementById('invIdText').textContent = `فاتورة #${invCode}`;
+      document.getElementById('invDateText').textContent = dateStr;
       document.getElementById('invClientName').textContent = name;
       document.getElementById('invClientPhone').textContent = phone;
+      document.getElementById('invClientAddress').textContent = address;
+      document.getElementById('invPaymentMethod').textContent = paymentSummary;
       document.getElementById('invLinesContainer').innerHTML = `
         <table class="w-full text-right border-collapse">
-          <thead><tr class="border-b-2 border-slate-300"><th class="py-1.5">المنتج</th><th class="text-center">الكمية</th><th class="text-left">المبلغ</th></tr></thead>
-          <tbody>${rows}</tbody>
+          <thead>
+            <tr class="border-b-2 border-slate-300">
+              <th class="py-1.5">المادة</th>
+              <th class="text-center">السعر</th>
+              <th class="text-center">العدد</th>
+              <th class="text-left">المجموع</th>
+            </tr>
+          </thead>
+          <tbody>${rowsHtml}</tbody>
         </table>
-        <div class="mt-3 text-left font-black text-sm text-rose-900">المجموع الكلي: ${formatMoney(totalUSD)}</div>
+        <div class="mt-3 text-left font-black text-base text-rose-900">المجموع الكلي: ${formatMoney(totalUSD)}</div>
       `;
+
+      // تجهيز رسالة الواتساب للموقع
+      const adminCreds = readStore('daman_admin_creds', { whatsapp: DEFAULT_WHATSAPP });
+      const waNumber = (adminCreds.whatsapp || DEFAULT_WHATSAPP).replace(/[^\d]/g, '');
+
+      const itemsLines = cart.map((item, i) => {
+        const sub = item.priceUSD * item.qty;
+        return `${i + 1}. ${item.name}\n   السعر: ${formatMoney(item.priceUSD)} | العدد: ${item.qty} | المجموع: ${formatMoney(sub)}`;
+      }).join('\n');
+
+      const waMessage = [
+        `📦 *طلب جديد من مركز الضمان*`,
+        `رقم الفاتورة: #${invCode}`,
+        `👤 اسم الزبون: ${name}`,
+        `📞 رقم الهاتف: ${phone}`,
+        `📍 العنوان: ${address}`,
+        `💳 طريقة الدفع: ${paymentSummary}`,
+        `------------------`,
+        `🛒 *المواد المطلوبة:*`,
+        itemsLines,
+        `------------------`,
+        `💰 *المجموع الكلي: ${formatMoney(totalUSD)}*`
+      ].join('\n');
+
+      const waUrl = `https://wa.me/${waNumber}?text=${encodeURIComponent(waMessage)}`;
+      document.getElementById('invWhatsappLink').href = waUrl;
 
       cart = [];
       updateCartBadge();
       renderCart();
       closeModal('cartModal');
       openModal('invoiceModal');
+      window.open(waUrl, '_blank', 'noopener,noreferrer');
+      showToast('تم عرض الفاتورة وتجهيز إرسال الطلب إلى الواتساب', 'success');
     }
 
+    // ================== تتبع وحجز الصيانة ==================
     function quickTrack(code) {
       document.getElementById('trackInput').value = code;
       displayTicketById(code);
@@ -1313,6 +1412,8 @@
       document.getElementById('invDateText').textContent = new Date().toLocaleDateString('ar-IQ');
       document.getElementById('invClientName').textContent = lastTicketData.customer;
       document.getElementById('invClientPhone').textContent = lastTicketData.phone;
+      document.getElementById('invClientAddress').textContent = 'مركز صيانة الضمان';
+      document.getElementById('invPaymentMethod').textContent = 'حسب الاتفاق بعد الفحص';
       document.getElementById('invLinesContainer').innerHTML = `
         <div class="p-3 rounded-xl bg-slate-50 border space-y-1">
           <div><strong>الجهاز:</strong> ${lastTicketData.device}</div>
@@ -1320,6 +1421,7 @@
           <div class="text-sm font-black text-rose-900 pt-2">التكلفة: ${formatMoney(lastTicketData.costUSD)}</div>
         </div>
       `;
+      document.getElementById('invWhatsappLink').href = '#tracker';
       openModal('invoiceModal');
     }
 
@@ -1346,6 +1448,7 @@
       document.getElementById('tracker').scrollIntoView({ behavior: 'smooth' });
     }
 
+    // ================== لوحة الإدارة ==================
     function openAdminDashboard() {
       if (!currentSession || currentSession.role !== 'admin') {
         openModal('loginModal');
@@ -1446,10 +1549,10 @@
       }
 
       if (tabName === 'settings') {
-        const creds = readStore('daman_admin_creds', { username: 'admin', password: '123' });
+        const creds = readStore('daman_admin_creds', { username: 'admin', password: '123', whatsapp: DEFAULT_WHATSAPP });
         body.innerHTML = `
           <form onsubmit="saveAdminCreds(event)" class="max-w-md space-y-3 text-xs">
-            <h4 class="font-black text-sm">تغيير اسم المستخدم وكلمة المرور للإدارة:</h4>
+            <h4 class="font-black text-sm">إعدادات دخول المدير ورقم الواتساب:</h4>
             <div>
               <label class="block font-bold mb-1">اسم المستخدم</label>
               <input type="text" id="admUserInput" value="${creds.username}" required class="w-full px-3.5 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-300 dark:border-slate-800" />
@@ -1457,6 +1560,10 @@
             <div>
               <label class="block font-bold mb-1">كلمة المرور</label>
               <input type="text" id="admPassInput" value="${creds.password}" required class="w-full px-3.5 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-300 dark:border-slate-800" />
+            </div>
+            <div>
+              <label class="block font-bold mb-1">رقم واتساب الموقع (بصيغة دولية بدون + مثل: 9647800000000)</label>
+              <input type="text" id="admWhatsappInput" value="${creds.whatsapp || DEFAULT_WHATSAPP}" required class="w-full px-3.5 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-300 dark:border-slate-800" dir="ltr" />
             </div>
             <button type="submit" class="px-5 py-2.5 rounded-xl bg-amber-500 text-slate-950 font-black">حفظ التغييرات</button>
           </form>
@@ -1494,13 +1601,14 @@
       e.preventDefault();
       const username = document.getElementById('admUserInput').value.trim();
       const password = document.getElementById('admPassInput').value.trim();
-      writeStore('daman_admin_creds', { username, password });
+      const whatsapp = document.getElementById('admWhatsappInput').value.trim().replace(/[^\d]/g, '') || DEFAULT_WHATSAPP;
+      writeStore('daman_admin_creds', { username, password, whatsapp });
       if (currentSession && currentSession.role === 'admin') {
         currentSession.username = username;
         writeStore('daman_current_session', currentSession);
         updateSessionUI();
       }
-      showToast('تم تحديث بيانات دخول المدير', 'success');
+      showToast('تم تحديث بيانات الإدارة ورقم الواتساب', 'success');
     }
 
     function exportCustomersToCSV() {
