@@ -1510,3 +1510,1612 @@
   </script>
 </body>
 </html>
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>الضمان | لصيانة الموبايل وبيع قطع غيار الموبايل الأصلية</title>
+  
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Google Fonts: Cairo & Tajawal for premium Arabic typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Cairo', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              dark: '#090d16',
+              card: '#111827',
+              accent: '#d97706', // Amber / Gold
+              crimson: '#881337', // Deep Maroon / Crimson
+              burgundy: '#120609',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Custom Scrollbar & Global Polish */
+    body {
+      font-family: 'Cairo', sans-serif;
+      scroll-behavior: smooth;
+      overflow-x: hidden;
+    }
+
+    /* Custom Modal Styling requested by user with Glassmorphism */
+    .modal-center {
+      position: fixed;
+      inset: 0;
+      background: rgba(18, 6, 9, 0.78);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      z-index: 110;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      opacity: 0;
+      transition: opacity 0.25s ease;
+    }
+
+    .modal-center.active {
+      display: flex;
+      opacity: 1;
+    }
+
+    .modal-box {
+      transform: scale(0.95);
+      transition: transform 0.25s ease;
+      max-height: 92vh;
+      overflow-y: auto;
+    }
+
+    .modal-center.active .modal-box {
+      transform: scale(1);
+    }
+
+    /* Glass Effect */
+    .glass-panel {
+      background: rgba(17, 24, 39, 0.75);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    html:not(.dark) .glass-panel {
+      background: rgba(255, 255, 255, 0.88);
+      border: 1px solid rgba(15, 23, 42, 0.08);
+    }
+
+    /* Print Styles for Electronic Invoice */
+    @media print {
+      body * {
+        visibility: hidden;
+      }
+      #invoicePrintableArea, #invoicePrintableArea * {
+        visibility: visible;
+      }
+      #invoicePrintableArea {
+        position: fixed;
+        left: 0;
+        top: 0;
+        width: 100%;
+        background: white !important;
+        color: black !important;
+        padding: 20px;
+        box-shadow: none !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-[#080b12] dark:text-slate-100 transition-colors duration-300">
+
+  <!-- Toast Notification Container -->
+  <div id="toastContainer" class="fixed bottom-5 left-5 z-[150] flex flex-col gap-3 max-w-sm w-full pointer-events-none"></div>
+
+  <!-- Top Announcement Bar -->
+  <div class="bg-gradient-to-l from-rose-950 via-amber-900 to-slate-900 text-amber-100 text-xs sm:text-sm py-2 px-4 text-center font-medium border-b border-amber-500/20">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+      <span class="flex items-center gap-2 mx-auto sm:mx-0">
+        <i class="fa-solid fa-shield-halved text-amber-400"></i>
+        ضمان حقيقي يصل إلى 12 شهراً على جميع الشاشات والبطاريات الأصلية
+      </span>
+      <div class="hidden md:flex items-center gap-4 text-xs">
+        <span><i class="fa-solid fa-truck-fast text-amber-400 ml-1"></i> توصيل سريع لجميع المحافظات</span>
+        <span><i class="fa-solid fa-clock text-amber-400 ml-1"></i> يومياً من 9 صباحاً - 11 مساءً</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Navbar -->
+  <header class="sticky top-0 z-50 glass-panel shadow-lg">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+        
+        <!-- Logo -->
+        <a href="#" class="flex items-center gap-3 group">
+          <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-amber-500 via-amber-600 to-rose-900 flex items-center justify-center text-white shadow-lg shadow-amber-500/20 group-hover:scale-105 transition">
+            <i class="fa-solid fa-mobile-screen-button text-2xl"></i>
+          </div>
+          <div>
+            <div class="flex items-center gap-1.5">
+              <span class="text-2xl font-black tracking-tight bg-gradient-to-l from-amber-400 to-amber-600 bg-clip-text text-transparent">الضمان</span>
+              <span class="text-[10px] px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-500 border border-amber-500/30 font-bold">PRO</span>
+            </div>
+            <p class="text-[11px] text-slate-500 dark:text-slate-400 font-semibold">لصيانة الموبايل وقطع الغيار</p>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation Links -->
+        <nav class="hidden lg:flex items-center gap-6 font-bold text-sm">
+          <a href="#home" class="hover:text-amber-500 transition">الرئيسية</a>
+          <a href="#store" onclick="selectMainCategory('screens')" class="hover:text-amber-500 transition">شاشات الموبايل</a>
+          <a href="#store" onclick="selectMainCategory('batteries')" class="hover:text-amber-500 transition">البطاريات</a>
+          <a href="#store" onclick="selectMainCategory('charging')" class="hover:text-amber-500 transition">فلاتات الشحن</a>
+          <a href="#store" onclick="selectMainCategory('tools')" class="hover:text-amber-500 transition text-amber-500">أدوات الصيانة</a>
+          <a href="#tracker" class="hover:text-amber-500 transition flex items-center gap-1.5">
+            <span class="w-2 h-2 rounded-full bg-emerald-500 animate-ping"></span>
+            تتبع جهازك
+          </a>
+          <a href="#booking" class="hover:text-amber-500 transition">حجز صيانة</a>
+        </nav>
+
+        <!-- Action Controls -->
+        <div class="flex items-center gap-2 sm:gap-3">
+          
+          <!-- Currency Switcher -->
+          <button onclick="toggleCurrency()" id="currencyBtn" title="تغيير العملة" class="px-2.5 py-2 rounded-xl text-xs font-extrabold bg-slate-200/70 dark:bg-slate-800 hover:bg-amber-500/20 hover:text-amber-500 transition border border-slate-300 dark:border-slate-700">
+            IQD د.ع
+          </button>
+
+          <!-- Theme Toggle -->
+          <button onclick="toggleTheme()" title="الوضع الليلي / النهاري" class="w-10 h-10 rounded-xl flex items-center justify-center bg-slate-200/70 dark:bg-slate-800 hover:text-amber-500 transition border border-slate-300 dark:border-slate-700">
+            <i id="themeIcon" class="fa-solid fa-sun text-amber-400"></i>
+          </button>
+
+          <!-- Cart Button -->
+          <button onclick="openModal('cartModal')" class="relative w-10 h-10 rounded-xl flex items-center justify-center bg-slate-200/70 dark:bg-slate-800 hover:text-amber-500 transition border border-slate-300 dark:border-slate-700">
+            <i class="fa-solid fa-cart-shopping"></i>
+            <span id="cartBadge" class="absolute -top-1.5 -right-1.5 w-5 h-5 rounded-full bg-amber-500 text-slate-950 text-[11px] font-black flex items-center justify-center shadow">0</span>
+          </button>
+
+          <!-- Login / User Status Button -->
+          <button onclick="openModal('loginModal')" id="authNavBtn" class="hidden sm:flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-200/70 dark:bg-slate-800 hover:bg-slate-300 dark:hover:bg-slate-700 transition border border-slate-300 dark:border-slate-700">
+            <i class="fa-solid fa-user-lock text-amber-500"></i>
+            <span>تسجيل الدخول</span>
+          </button>
+
+          <!-- Admin Dashboard Button -->
+          <button onclick="openAdminDashboard()" class="flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-extrabold bg-gradient-to-l from-amber-500 to-amber-600 text-slate-950 hover:brightness-110 transition shadow-lg shadow-amber-500/20">
+            <i class="fa-solid fa-gauge-high"></i>
+            <span class="hidden md:inline">لوحة الإدارة</span>
+          </button>
+
+          <!-- Mobile Menu Button -->
+          <button onclick="toggleMobileMenu()" class="lg:hidden w-10 h-10 rounded-xl flex items-center justify-center bg-slate-200/70 dark:bg-slate-800">
+            <i class="fa-solid fa-bars"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown Menu -->
+    <div id="mobileMenu" class="hidden lg:hidden px-4 pb-5 pt-2 border-t border-slate-200 dark:border-slate-800 space-y-2 bg-white dark:bg-slate-900">
+      <a href="#home" onclick="toggleMobileMenu()" class="block py-2 px-3 rounded-lg hover:bg-amber-500/10 font-bold">الرئيسية</a>
+      <a href="#store" onclick="toggleMobileMenu(); selectMainCategory('screens')" class="block py-2 px-3 rounded-lg hover:bg-amber-500/10 font-bold">📱 شاشات الموبايل</a>
+      <a href="#store" onclick="toggleMobileMenu(); selectMainCategory('batteries')" class="block py-2 px-3 rounded-lg hover:bg-amber-500/10 font-bold">🔋 البطاريات الأصلية</a>
+      <a href="#store" onclick="toggleMobileMenu(); selectMainCategory('charging')" class="block py-2 px-3 rounded-lg hover:bg-amber-500/10 font-bold">⚡ فلاتات الشحن</a>
+      <a href="#store" onclick="toggleMobileMenu(); selectMainCategory('tools')" class="block py-2 px-3 rounded-lg hover:bg-amber-500/10 font-bold text-amber-500">🛠️ أدوات ومعدات الصيانة</a>
+      <a href="#tracker" onclick="toggleMobileMenu()" class="block py-2 px-3 rounded-lg hover:bg-amber-500/10 font-bold text-emerald-500">تتبع صيانة جهازك</a>
+      <a href="#booking" onclick="toggleMobileMenu()" class="block py-2 px-3 rounded-lg hover:bg-amber-500/10 font-bold">حجز موعد صيانة</a>
+      <button onclick="toggleMobileMenu(); openModal('loginModal')" class="w-full text-right py-2 px-3 rounded-lg bg-slate-100 dark:bg-slate-800 font-bold text-amber-500">
+        <i class="fa-solid fa-user-lock ml-2"></i> تسجيل الدخول / حساب المدير
+      </button>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section id="home" class="relative overflow-hidden pt-12 pb-20 lg:pt-20 lg:pb-28">
+    <!-- Decorative Background Glows -->
+    <div class="absolute top-0 right-1/4 w-96 h-96 bg-amber-500/10 rounded-full blur-3xl pointer-events-none"></div>
+    <div class="absolute bottom-0 left-1/4 w-96 h-96 bg-rose-900/20 rounded-full blur-3xl pointer-events-none"></div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <div class="grid lg:grid-cols-12 gap-12 items-center">
+        
+        <!-- Hero Text Content -->
+        <div class="lg:col-span-7 space-y-6 text-center lg:text-right">
+          <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-amber-500/10 border border-amber-500/30 text-amber-500 text-xs sm:text-sm font-bold">
+            <i class="fa-solid fa-award"></i>
+            <span>المركز الأول المعتمد لصيانة الهواتف الذكية وقطع الغيار الأصلية</span>
+          </div>
+
+          <h1 class="text-3xl sm:text-5xl lg:text-6xl font-black leading-tight">
+            نُعيد لهاتفك حياته بدقة
+            <span class="bg-gradient-to-l from-amber-400 via-amber-500 to-rose-500 bg-clip-text text-transparent">الوكالة وضمان حقيقي</span>
+          </h1>
+
+          <p class="text-slate-600 dark:text-slate-300 text-base sm:text-lg leading-relaxed max-w-2xl mx-auto lg:mx-0">
+            في مركز <strong>الضمان</strong>، نجمع بين أحدث أجهزة الفحص المجهري والليزر، وفريق من أمهر المهندسين، مع توفير كافة قطع الغيار الأصلية (شاشات، بطاريات، آيسيات، وكاميرات) بضمان مكتوب وفاتورة إلكترونية فورية.
+          </p>
+
+          <!-- CTA Buttons -->
+          <div class="flex flex-wrap items-center justify-center lg:justify-start gap-4 pt-2">
+            <a href="#store" class="px-7 py-4 rounded-2xl bg-gradient-to-l from-amber-500 to-amber-600 text-slate-950 font-black text-sm sm:text-base shadow-xl shadow-amber-500/25 hover:scale-[1.02] transition flex items-center gap-2">
+              <i class="fa-solid fa-microchip"></i>
+              تصفح متجر قطع الغيار
+            </a>
+            <a href="#booking" class="px-7 py-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 hover:border-amber-500 font-extrabold text-sm sm:text-base transition flex items-center gap-2">
+              <i class="fa-solid fa-screwdriver-wrench text-amber-500"></i>
+              احجز صيانة فورية
+            </a>
+          </div>
+
+          <!-- Trust Statistics -->
+          <div class="grid grid-cols-3 gap-4 pt-8 border-t border-slate-200 dark:border-slate-800/80">
+            <div>
+              <div class="text-2xl sm:text-3xl font-black text-amber-500">+15,400</div>
+              <div class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 font-semibold">جهاز تم إصلاحه بنجاح</div>
+            </div>
+            <div>
+              <div class="text-2xl sm:text-3xl font-black text-emerald-500">100%</div>
+              <div class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 font-semibold">قطع غيار أصلية ومكفولة</div>
+            </div>
+            <div>
+              <div class="text-2xl sm:text-3xl font-black text-rose-500">45 دقيقة</div>
+              <div class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 font-semibold">متوسط وقت الصيانة الفورية</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Hero Visual Card -->
+        <div class="lg:col-span-5">
+          <div class="relative rounded-3xl p-6 sm:p-8 glass-panel shadow-2xl border border-amber-500/20">
+            <div class="flex items-center justify-between mb-6">
+              <div class="flex items-center gap-3">
+                <div class="w-11 h-11 rounded-xl bg-emerald-500/15 text-emerald-500 flex items-center justify-center text-xl">
+                  <i class="fa-solid fa-shield-check"></i>
+                </div>
+                <div>
+                  <h3 class="font-extrabold text-base">شهادة ضمان إلكترونية</h3>
+                  <p class="text-xs text-slate-400">مرتبطة برقم IMEI الخاص بهاتفك</p>
+                </div>
+              </div>
+              <span class="px-3 py-1 rounded-full bg-emerald-500/15 text-emerald-400 text-xs font-bold">معتمد</span>
+            </div>
+
+            <!-- Interactive Mini Feature List -->
+            <div class="space-y-4">
+              <div class="p-4 rounded-2xl bg-slate-100/80 dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 flex items-center gap-4">
+                <div class="w-12 h-12 rounded-xl bg-amber-500/15 text-amber-500 flex items-center justify-center text-xl shrink-0">
+                  <i class="fa-solid fa-display"></i>
+                </div>
+                <div>
+                  <h4 class="font-bold text-sm">تبديل شاشات الوكالة (OLED / Original)</h4>
+                  <p class="text-xs text-slate-500 dark:text-slate-400">مع نقل بيانات True Tone والفيس آيدي بدون أي رسائل خطأ</p>
+                </div>
+              </div>
+
+              <div class="p-4 rounded-2xl bg-slate-100/80 dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 flex items-center gap-4">
+                <div class="w-12 h-12 rounded-xl bg-rose-500/15 text-rose-500 flex items-center justify-center text-xl shrink-0">
+                  <i class="fa-solid fa-microscope"></i>
+                </div>
+                <div>
+                  <h4 class="font-bold text-sm">صيانة البورد والآيسيات بالمجهر</h4>
+                  <p class="text-xs text-slate-500 dark:text-slate-400">معالجة أعطال الشحن، الشبكة، والماء بأحدث تقنيات اللحام</p>
+                </div>
+              </div>
+
+              <div class="p-4 rounded-2xl bg-slate-100/80 dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 flex items-center gap-4">
+                <div class="w-12 h-12 rounded-xl bg-sky-500/15 text-sky-500 flex items-center justify-center text-xl shrink-0">
+                  <i class="fa-solid fa-battery-full"></i>
+                </div>
+                <div>
+                  <h4 class="font-bold text-sm">بطاريات أصلية 100% صحة كاملة</h4>
+                  <p class="text-xs text-slate-500 dark:text-slate-400">ضمان استبدال فوري في حال هبوط الكفاءة</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="mt-6 pt-5 border-t border-slate-200 dark:border-slate-800 flex items-center justify-between text-xs">
+              <span class="text-slate-400">هل لديك جهاز قيد الصيانة لدينا؟</span>
+              <a href="#tracker" class="text-amber-500 font-extrabold hover:underline">تتبع حالته الآن ←</a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive Repair Status Tracker Section -->
+  <section id="tracker" class="py-16 bg-slate-100/70 dark:bg-slate-900/50 border-y border-slate-200 dark:border-slate-800/80">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-10">
+        <span class="text-amber-500 font-extrabold text-xs uppercase tracking-wider">نظام التتبع الذكي المباشر</span>
+        <h2 class="text-2xl sm:text-4xl font-black mt-2">تتبع حالة صيانة هاتفك لحظة بلحظة</h2>
+        <p class="text-slate-500 dark:text-slate-400 text-sm mt-2">
+          أدخل رقم الوصل الموجود في فاتورة الاستلام (جرب: <button onclick="quickTrack('1001')" class="text-amber-500 font-bold underline">#1001</button> أو <button onclick="quickTrack('1002')" class="text-amber-500 font-bold underline">#1002</button> أو <button onclick="quickTrack('1003')" class="text-amber-500 font-bold underline">#1003</button>)
+        </p>
+      </div>
+
+      <!-- Search Input Box -->
+      <div class="max-w-xl mx-auto">
+        <form onsubmit="handleTrackRepair(event)" class="flex flex-col sm:flex-row gap-3 p-2 rounded-2xl bg-white dark:bg-slate-950 border border-slate-300 dark:border-slate-800 shadow-xl">
+          <div class="relative flex-1 flex items-center">
+            <i class="fa-solid fa-receipt text-amber-500 mr-4"></i>
+            <input type="text" id="trackInput" placeholder="أدخل رقم الوصل مثلاً: 1001" required
+              class="w-full bg-transparent px-3 py-3 text-sm font-bold focus:outline-none" />
+          </div>
+          <button type="submit" class="px-6 py-3 rounded-xl bg-gradient-to-l from-amber-500 to-amber-600 text-slate-950 font-black text-sm hover:brightness-110 transition shrink-0">
+            <i class="fa-solid fa-magnifying-glass ml-1.5"></i> فحص الحالة
+          </button>
+        </form>
+      </div>
+
+      <!-- Tracker Result Card -->
+      <div id="trackerResult" class="mt-8 hidden">
+        <div class="rounded-3xl bg-white dark:bg-slate-950 border border-amber-500/30 p-6 sm:p-8 shadow-2xl">
+          <div class="flex flex-wrap items-center justify-between gap-4 pb-6 border-b border-slate-200 dark:border-slate-800">
+            <div>
+              <div class="flex items-center gap-3">
+                <span id="resTicketId" class="px-3 py-1 rounded-lg bg-amber-500/15 text-amber-500 font-black text-sm">#1001</span>
+                <h3 id="resDevice" class="text-xl font-black">iPhone 14 Pro Max</h3>
+              </div>
+              <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">
+                العميل: <span id="resCustomer" class="font-bold text-slate-700 dark:text-slate-200">علي الكعبي</span> | 
+                العطل: <span id="resIssue" class="font-bold text-rose-500">تبديل شاشة أصلية</span>
+              </p>
+            </div>
+            <div class="text-left">
+              <div class="text-xs text-slate-400">التكلفة التقديرية / النهائية</div>
+              <div id="resCost" class="text-xl font-black text-emerald-500">280,000 د.ع</div>
+            </div>
+          </div>
+
+          <!-- 4-Step Visual Progress Bar -->
+  <!-- Spare Parts & Tools Hierarchical Catalog Section -->
+  <section id="store" class="py-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <!-- Section Header & Global Model Search -->
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+        <div>
+          <span class="text-amber-500 font-extrabold text-xs uppercase tracking-wider">كتالوج قطع الغيار وأدوات الصيانة الشامل</span>
+          <h2 class="text-2xl sm:text-4xl font-black mt-1">اختر القسم والشركة وموديل هاتفك</h2>
+          <p class="text-slate-500 dark:text-slate-400 text-sm mt-2">تصفح هرمي ذكي يغطي 15 شركة عالمية في الشرق الأوسط وكافة موديلاتها بالإضافة إلى معدات الصيانة</p>
+        </div>
+
+        <!-- Global Quick Search -->
+        <div class="flex flex-col sm:flex-row gap-3">
+          <div class="relative">
+            <i class="fa-solid fa-magnifying-glass absolute right-3.5 top-3.5 text-amber-500 text-sm"></i>
+            <input type="text" id="globalCatalogSearch" oninput="handleCatalogSearch()" placeholder="ابحث باسم الموديل (S24 Ultra, iPhone 15, هوت إير...)"
+              class="w-full sm:w-80 pr-10 pl-4 py-3 rounded-2xl bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-800 text-sm font-bold focus:border-amber-500 focus:outline-none shadow-lg" />
+          </div>
+        </div>
+      </div>
+
+      <!-- LEVEL 1: 4 MAIN CATEGORIES CARDS -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-8" id="mainCategoriesGrid">
+        <!-- Category 1: Mobile Screens -->
+        <button onclick="selectMainCategory('screens')" data-cat="screens"
+          class="cat-card group text-right p-5 rounded-3xl border-2 transition-all duration-300 flex items-center gap-4 shadow-lg">
+          <div class="w-14 h-14 rounded-2xl bg-amber-500/15 text-amber-500 flex items-center justify-center text-2xl shrink-0 group-hover:scale-110 transition">
+            <i class="fa-solid fa-mobile-screen"></i>
+          </div>
+          <div>
+            <span class="text-[11px] font-bold text-amber-500 block">القسم الأول</span>
+            <h3 class="text-base sm:text-lg font-black">شاشات الموبايل</h3>
+            <p class="text-xs text-slate-400 mt-0.5">وكالة، OLED، Incell</p>
+          </div>
+        </button>
+
+        <!-- Category 2: Batteries -->
+        <button onclick="selectMainCategory('batteries')" data-cat="batteries"
+          class="cat-card group text-right p-5 rounded-3xl border-2 transition-all duration-300 flex items-center gap-4 shadow-lg">
+          <div class="w-14 h-14 rounded-2xl bg-emerald-500/15 text-emerald-500 flex items-center justify-center text-2xl shrink-0 group-hover:scale-110 transition">
+            <i class="fa-solid fa-battery-full"></i>
+          </div>
+          <div>
+            <span class="text-[11px] font-bold text-emerald-500 block">القسم الثاني</span>
+            <h3 class="text-base sm:text-lg font-black">البطاريات</h3>
+            <p class="text-xs text-slate-400 mt-0.5">أصلية 100% ومكفولة</p>
+          </div>
+        </button>
+
+        <!-- Category 3: Charging Flex & Sub-boards -->
+        <button onclick="selectMainCategory('charging')" data-cat="charging"
+          class="cat-card group text-right p-5 rounded-3xl border-2 transition-all duration-300 flex items-center gap-4 shadow-lg">
+          <div class="w-14 h-14 rounded-2xl bg-sky-500/15 text-sky-500 flex items-center justify-center text-2xl shrink-0 group-hover:scale-110 transition">
+            <i class="fa-solid fa-plug-circle-bolt"></i>
+          </div>
+          <div>
+            <span class="text-[11px] font-bold text-sky-500 block">القسم الثالث</span>
+            <h3 class="text-base sm:text-lg font-black">فلاتات الشحن</h3>
+            <p class="text-xs text-slate-400 mt-0.5">بوردات شحن ومايك</p>
+          </div>
+        </button>
+
+        <!-- Category 4: Repair Tools & Equipment -->
+        <button onclick="selectMainCategory('tools')" data-cat="tools"
+          class="cat-card group text-right p-5 rounded-3xl border-2 transition-all duration-300 flex items-center gap-4 shadow-lg">
+          <div class="w-14 h-14 rounded-2xl bg-rose-500/15 text-rose-500 flex items-center justify-center text-2xl shrink-0 group-hover:scale-110 transition">
+            <i class="fa-solid fa-screwdriver-wrench"></i>
+          </div>
+          <div>
+            <span class="text-[11px] font-bold text-rose-500 block">القسم الرابع (معدات)</span>
+            <h3 class="text-base sm:text-lg font-black">أدوات الصيانة</h3>
+            <p class="text-xs text-slate-400 mt-0.5">هوت إير، مجاهر، مفكات</p>
+          </div>
+        </button>
+      </div>
+
+      <!-- BREADCRUMB NAVIGATION BAR -->
+      <div id="catalogBreadcrumb" class="flex flex-wrap items-center justify-between gap-3 px-5 py-3.5 rounded-2xl glass-panel mb-8 text-xs sm:text-sm font-bold">
+        <div class="flex flex-wrap items-center gap-2" id="breadcrumbTrail">
+          <!-- Populated dynamically -->
+        </div>
+        <button id="stepBackBtn" onclick="goBackHierarchy()" class="hidden px-3.5 py-1.5 rounded-xl bg-amber-500/15 text-amber-500 hover:bg-amber-500 hover:text-slate-950 transition text-xs font-extrabold">
+          <i class="fa-solid fa-arrow-right ml-1"></i> رجوع خطوة
+        </button>
+      </div>
+
+      <!-- DYNAMIC HIERARCHICAL VIEWPORT -->
+      <div id="catalogViewport" class="min-h-[360px]">
+        <!-- Rendered dynamically by JS: Brands -> Models -> Specific Parts OR Repair Tools -->
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Instant Repair Booking Section -->
+        <!-- Right: Add New Spare Part / Tool Form -->
+        <div class="lg:col-span-4">
+          <form onsubmit="handleAddProduct(event)" class="p-5 rounded-2xl bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-3.5">
+            <h4 class="font-black text-sm flex items-center gap-2 text-amber-500">
+              <i class="fa-solid fa-plus-circle"></i> إضافة منتج / قطعة غيار جديدة
+            </h4>
+            <div>
+              <label class="block text-[11px] font-bold mb-1">اسم القطعة أو الأداة *</label>
+              <input type="text" id="newPartName" required placeholder="مثال: شاشة iPhone 16 Pro Max وكالة"
+                class="w-full px-3 py-2 rounded-xl bg-white dark:bg-slate-950 border border-slate-300 dark:border-slate-800 text-xs" />
+            </div>
+            <div class="grid grid-cols-2 gap-2">
+              <div>
+                <label class="block text-[11px] font-bold mb-1">القسم الرئيسي</label>
+                <select id="newPartMainCat" class="w-full px-3 py-2 rounded-xl bg-white dark:bg-slate-950 border border-slate-300 dark:border-slate-800 text-xs">
+                  <option value="screens">شاشات الموبايل</option>
+                  <option value="batteries">البطاريات</option>
+                  <option value="charging">فلاتات الشحن</option>
+                  <option value="tools">أدوات الصيانة</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-[11px] font-bold mb-1">الشركة / التصنيف</label>
+                <input type="text" id="newPartBrand" required placeholder="Apple أو لحام"
+                  class="w-full px-3 py-2 rounded-xl bg-white dark:bg-slate-950 border border-slate-300 dark:border-slate-800 text-xs" />
+              </div>
+            </div>
+            <div class="grid grid-cols-2 gap-2">
+              <div>
+                <label class="block text-[11px] font-bold mb-1">السعر (دينار عراقي) *</label>
+                <input type="number" id="newPartPrice" required placeholder="150000"
+                  class="w-full px-3 py-2 rounded-xl bg-white dark:bg-slate-950 border border-slate-300 dark:border-slate-800 text-xs" />
+              </div>
+              <div>
+                <label class="block text-[11px] font-bold mb-1">مدة الضمان</label>
+                <input type="text" id="newPartWarranty" value="6 أشهر"
+                  class="w-full px-3 py-2 rounded-xl bg-white dark:bg-slate-950 border border-slate-300 dark:border-slate-800 text-xs" />
+              </div>
+            </div>
+            <button type="submit" class="w-full py-2.5 rounded-xl bg-amber-500 text-slate-950 font-black text-xs hover:brightness-110 transition">
+              + نشر في المتجر فوراً
+            </button>
+          </form>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- JAVASCRIPT APPLICATION LOGIC (Hierarchical Catalog, 15 Brands, Store) -->
+  <!-- ===================================================================== -->
+  <script>
+    // 1. INITIAL DATA & STATE MANAGEMENT
+    const EXCHANGE_RATE = 1500; // 1 USD = 1500 IQD
+    let currentCurrency = 'IQD'; // 'IQD' or 'USD'
+    let isAdminLoggedIn = false;
+    let activeTrackedTicket = null;
+
+    // Hierarchical Navigation State
+    let navState = {
+      category: 'screens', // 'screens' | 'batteries' | 'charging' | 'tools'
+      brandId: null,       // e.g., 'apple', 'samsung', ...
+      modelName: null,     // e.g., 'iPhone 15 Pro Max'
+      toolSubCat: 'ALL'    // Sub-filter for tools
+    };
+
+    const CATEGORY_META = {
+      screens: { label: 'شاشات الموبايل', singular: 'شاشة', icon: 'fa-mobile-screen', color: 'amber' },
+      batteries: { label: 'البطاريات الأصلية', singular: 'بطارية', icon: 'fa-battery-full', color: 'emerald' },
+      charging: { label: 'فلاتات الشحن والبوردات الفرعية', singular: 'فلاتة شحن', icon: 'fa-plug-circle-bolt', color: 'sky' },
+      tools: { label: 'أدوات ومعدات الصيانة الاحترافية', singular: 'أداة صيانة', icon: 'fa-screwdriver-wrench', color: 'rose' }
+    };
+
+    // ALL 15 MIDDLE EAST MOBILE BRANDS & COMPREHENSIVE MODELS DATABASE
+    const BRANDS_DATABASE = [
+      {
+        id: 'apple',
+        name: 'Apple (iPhone)',
+        arName: 'آبل آيفون',
+        icon: 'fa-brands fa-apple',
+        accent: 'from-slate-700 to-slate-900',
+        series: [
+          { title: 'سلسلة iPhone 16', models: ['iPhone 16 Pro Max', 'iPhone 16 Pro', 'iPhone 16 Plus', 'iPhone 16'] },
+          { title: 'سلسلة iPhone 15', models: ['iPhone 15 Pro Max', 'iPhone 15 Pro', 'iPhone 15 Plus', 'iPhone 15'] },
+          { title: 'سلسلة iPhone 14', models: ['iPhone 14 Pro Max', 'iPhone 14 Pro', 'iPhone 14 Plus', 'iPhone 14'] },
+          { title: 'سلسلة iPhone 13 & 12', models: ['iPhone 13 Pro Max', 'iPhone 13 Pro', 'iPhone 13', 'iPhone 13 Mini', 'iPhone 12 Pro Max', 'iPhone 12 Pro', 'iPhone 12'] },
+          { title: 'سلسلة iPhone 11 & X', models: ['iPhone 11 Pro Max', 'iPhone 11 Pro', 'iPhone 11', 'iPhone XS Max', 'iPhone XS', 'iPhone XR', 'iPhone X'] }
+        ]
+      },
+      {
+        id: 'samsung',
+        name: 'Samsung (Galaxy)',
+        arName: 'سامسونج جالكسي',
+        icon: 'fa-solid fa-mobile-screen-button',
+        accent: 'from-blue-700 to-indigo-950',
+        series: [
+          { title: 'سلسلة Galaxy S الرائدة', models: ['Galaxy S24 Ultra', 'Galaxy S24+', 'Galaxy S24', 'Galaxy S23 Ultra', 'Galaxy S23+', 'Galaxy S23', 'Galaxy S22 Ultra', 'Galaxy S21 Ultra'] },
+          { title: 'سلسلة Galaxy A الأكثر مبيعاً', models: ['Galaxy A55 5G', 'Galaxy A54 5G', 'Galaxy A35 5G', 'Galaxy A34 5G', 'Galaxy A25 5G', 'Galaxy A24', 'Galaxy A15', 'Galaxy A14', 'Galaxy A73 5G', 'Galaxy A52s'] },
+          { title: 'سلسلة Note & Z Fold/Flip', models: ['Galaxy Note 20 Ultra', 'Galaxy Note 10+', 'Galaxy Z Fold 5', 'Galaxy Z Flip 5', 'Galaxy M54 5G'] }
+        ]
+      },
+      {
+        id: 'xiaomi',
+        name: 'Xiaomi / Redmi / POCO',
+        arName: 'شاومي وريدمي وبوكو',
+        icon: 'fa-solid fa-bolt',
+        accent: 'from-orange-600 to-amber-900',
+        series: [
+          { title: 'سلسلة Xiaomi الرائدة', models: ['Xiaomi 14 Ultra', 'Xiaomi 14', 'Xiaomi 13T Pro', 'Xiaomi 13T', 'Xiaomi 12 Pro'] },
+          { title: 'سلسلة Redmi Note', models: ['Redmi Note 13 Pro+ 5G', 'Redmi Note 13 Pro', 'Redmi Note 13', 'Redmi Note 12 Pro', 'Redmi Note 12', 'Redmi Note 11 Pro', 'Redmi 13C', 'Redmi 12'] },
+          { title: 'سلسلة POCO', models: ['POCO X6 Pro 5G', 'POCO X6', 'POCO F6 Pro', 'POCO F5', 'POCO M6 Pro'] }
+        ]
+      },
+      {
+        id: 'huawei',
+        name: 'Huawei',
+        arName: 'هواوي',
+        icon: 'fa-solid fa-crown',
+        accent: 'from-red-700 to-rose-950',
+        series: [
+          { title: 'سلسلة Pura / P & Mate', models: ['Huawei Pura 70 Ultra', 'Huawei P60 Pro', 'Huawei P50 Pro', 'Huawei P40 Pro', 'Huawei P30 Pro', 'Huawei Mate 60 Pro', 'Huawei Mate 50 Pro'] },
+          { title: 'سلسلة Nova & Y', models: ['Huawei Nova 12s', 'Huawei Nova 11 Pro', 'Huawei Nova 10', 'Huawei Nova 9', 'Huawei Y9a', 'Huawei Y9 Prime 2019'] }
+        ]
+      },
+      {
+        id: 'honor',
+        name: 'Honor',
+        arName: 'هونر',
+        icon: 'fa-solid fa-star',
+        accent: 'from-cyan-700 to-blue-950',
+        series: [
+          { title: 'سلسلة Magic & الأرقام', models: ['Honor Magic 6 Pro', 'Honor Magic 5 Pro', 'Honor 200 Pro', 'Honor 90 5G', 'Honor 70'] },
+          { title: 'سلسلة Honor X', models: ['Honor X9b 5G', 'Honor X9a', 'Honor X8b', 'Honor X8a', 'Honor X7b', 'Honor X6a'] }
+        ]
+      },
+      {
+        id: 'oppo',
+        name: 'Oppo',
+        arName: 'أوبو',
+        icon: 'fa-solid fa-circle-dot',
+        accent: 'from-emerald-700 to-teal-950',
+        series: [
+          { title: 'سلسلة Reno & Find', models: ['Oppo Reno 12 Pro', 'Oppo Reno 11 F 5G', 'Oppo Reno 10 Pro', 'Oppo Reno 8T', 'Oppo Find X7 Ultra'] },
+          { title: 'سلسلة Oppo A', models: ['Oppo A98 5G', 'Oppo A78', 'Oppo A58', 'Oppo A38', 'Oppo A18', 'Oppo A74'] }
+        ]
+      },
+      {
+        id: 'realme',
+        name: 'Realme',
+        arName: 'ريلمي',
+        icon: 'fa-solid fa-fire',
+        accent: 'from-yellow-500 to-amber-800',
+        series: [
+          { title: 'سلسلة GT & الأرقام', models: ['Realme GT 6', 'Realme 12 Pro+ 5G', 'Realme 12+', 'Realme 11 Pro+', 'Realme 10 Pro'] },
+          { title: 'سلسلة Realme C', models: ['Realme C67', 'Realme C65', 'Realme C55', 'Realme C53', 'Realme C35'] }
+        ]
+      },
+      {
+        id: 'infinix',
+        name: 'Infinix',
+        arName: 'انفينيكس',
+        icon: 'fa-solid fa-infinity',
+        accent: 'from-green-600 to-emerald-950',
+        series: [
+          { title: 'سلسلة Zero & GT', models: ['Infinix Zero 30 5G', 'Infinix Zero Ultra', 'Infinix GT 20 Pro', 'Infinix GT 10 Pro'] },
+          { title: 'سلسلة Note & Hot', models: ['Infinix Note 40 Pro', 'Infinix Note 30 Pro', 'Infinix Note 12', 'Infinix Hot 40 Pro', 'Infinix Hot 30', 'Infinix Smart 8'] }
+        ]
+      },
+      {
+        id: 'tecno',
+        name: 'Tecno',
+        arName: 'تكنو',
+        icon: 'fa-solid fa-microchip',
+        accent: 'from-blue-600 to-sky-950',
+        series: [
+          { title: 'سلسلة Phantom & Camon', models: ['Tecno Phantom V Fold', 'Tecno Camon 30 Premier', 'Tecno Camon 30 Pro', 'Tecno Camon 20 Pro'] },
+          { title: 'سلسلة Pova & Spark', models: ['Tecno Pova 6 Pro', 'Tecno Pova 5 Pro', 'Tecno Spark 20 Pro+', 'Tecno Spark 20', 'Tecno Spark 10 Pro'] }
+        ]
+      },
+      {
+        id: 'vivo',
+        name: 'Vivo',
+        arName: 'فيفو',
+        icon: 'fa-solid fa-v',
+        accent: 'from-indigo-600 to-blue-950',
+        series: [
+          { title: 'سلسلة X & V', models: ['Vivo X100 Pro', 'Vivo V30 Pro', 'Vivo V29 5G', 'Vivo V27'] },
+          { title: 'سلسلة Vivo Y', models: ['Vivo Y100', 'Vivo Y36', 'Vivo Y27', 'Vivo Y17s', 'Vivo Y02t'] }
+        ]
+      },
+      {
+        id: 'oneplus',
+        name: 'OnePlus',
+        arName: 'ون بلس',
+        icon: 'fa-solid fa-1',
+        accent: 'from-rose-600 to-red-950',
+        series: [
+          { title: 'سلسلة OnePlus الرائدة & Nord', models: ['OnePlus 12', 'OnePlus 12R', 'OnePlus 11 5G', 'OnePlus 10 Pro', 'OnePlus Nord 4', 'OnePlus Nord CE 4', 'OnePlus Nord 3'] }
+        ]
+      },
+      {
+        id: 'nokia',
+        name: 'Nokia',
+        arName: 'نوكيا',
+        icon: 'fa-solid fa-mobile-retro',
+        accent: 'from-sky-700 to-slate-900',
+        series: [
+          { title: 'موديلات Nokia الذكية', models: ['Nokia XR21', 'Nokia X30 5G', 'Nokia G60 5G', 'Nokia G42 5G', 'Nokia G21', 'Nokia C32'] }
+        ]
+      },
+      {
+        id: 'motorola',
+        name: 'Motorola',
+        arName: 'موتورولا',
+        icon: 'fa-solid fa-m',
+        accent: 'from-teal-700 to-slate-900',
+        series: [
+          { title: 'سلسلة Edge & Moto G', models: ['Motorola Edge 50 Pro', 'Motorola Edge 40 Neo', 'Motorola Razr 40 Ultra', 'Moto G84 5G', 'Moto G54'] }
+        ]
+      },
+      {
+        id: 'sony',
+        name: 'Sony Xperia',
+        arName: 'سوني إكسبيريا',
+        icon: 'fa-solid fa-camera-retro',
+        accent: 'from-zinc-700 to-neutral-950',
+        series: [
+          { title: 'سلسلة Xperia', models: ['Sony Xperia 1 VI', 'Sony Xperia 1 V', 'Sony Xperia 5 V', 'Sony Xperia 10 VI'] }
+        ]
+      },
+      {
+        id: 'itel',
+        name: 'Itel',
+        arName: 'آيتل',
+        icon: 'fa-solid fa-mobile',
+        accent: 'from-red-600 to-orange-900',
+        series: [
+          { title: 'سلسلة Itel S / P / A', models: ['Itel S24', 'Itel S23+', 'Itel P55 5G', 'Itel P55+', 'Itel A70'] }
+        ]
+      }
+    ];
+
+    // PROFESSIONAL REPAIR TOOLS CATALOG (Section 4)
+    const defaultTools = [
+      { id: 501, name: 'محطة لحام وهواء ساخن ديجيتال QUICK 861DW الأصلية (1000W)', subCat: 'لحام وهوت إير', priceIQD: 245000, warranty: '12 شهر', icon: 'fa-fire-flame-curved', specs: 'تحكم دقيق بالحرارة 100°C-500°C مع 3 قنوات ذاكرة' },
+      { id: 502, name: 'كاوية لحام دقيقة جداً JBC CD-2BQF مع رؤوس نانو', subCat: 'لحام وهوت إير', priceIQD: 390000, warranty: '12 شهر', icon: 'fa-wand-magic-sparkles', specs: 'تسخين خلال ثانيتين لصيانة البوردات الدقيقة' },
+      { id: 503, name: 'مايكروسكوب ثلاثي الأبعاد Mechanic MC75T-B1 مع كاميرا 4K', subCat: 'مايكروسكوبات', priceIQD: 420000, warranty: '12 شهر', icon: 'fa-microscope', specs: 'تكبير مستمر 7X-45X مع إضاءة LED دائرية مانعة للانعكاس' },
+      { id: 504, name: 'جهاز باور سبلاي ديجيتال Sunshine P-3005D (30V / 5A)', subCat: 'أجهزة فحص', priceIQD: 95000, warranty: '6 أشهر', icon: 'fa-bolt-lightning', specs: 'كشف الشورت والالتماس في البورد بدقة عالية' },
+      { id: 505, name: 'جهاز فصل الشاشات بالشفط والتسخين TBK-988Z الدوار 360°', subCat: 'أجهزة فحص', priceIQD: 110000, warranty: '6 أشهر', icon: 'fa-layer-group', specs: 'قاعدة دوارة لفصل شاشات الإيدج والآيفون بأمان' },
+      { id: 506, name: 'طقم مفكات صيانة مغناطيسية احترافية 24 قطعة QianLi iThor', subCat: 'مفكات وأدوات فتح', priceIQD: 35000, warranty: 'ضمان جودة', icon: 'fa-screwdriver', specs: 'رؤوس فولاذية S2 مقاومة للتآكل لجميع براغي الآيفون والأندرويد' },
+      { id: 507, name: 'طقم شابلونات إعادة شبلنة الآيسيات Amaoe (A10 إلى A17 Pro)', subCat: 'مفكات وأدوات فتح', priceIQD: 28000, warranty: 'ضمان جودة', icon: 'fa-table-cells', specs: 'فولاذ ياباني مقاوم للحرارة والانحناء' },
+      { id: 508, name: 'معجون قصدير سائل Mechanic 183°C + فلكس لحام أصلي 559', subCat: 'مواد استهلاكية', priceIQD: 18000, warranty: 'تاريخ حديث', icon: 'fa-flask', specs: 'انصهار مثالي بدون دخان أو بقايا موصلة' }
+    ];
+
+    // Custom admin-added items
+    let customCatalogItems = JSON.parse(localStorage.getItem('aldaman_custom_items')) || [];
+    let toolsCatalog = JSON.parse(localStorage.getItem('aldaman_tools')) || defaultTools;
+
+    // Default Repair Tickets
+    const defaultRepairs = [
+      { id: '1001', customer: 'علي الكعبي', phone: '07712345678', device: 'iPhone 14 Pro Max', issue: 'تبديل شاشة أصلية + نقل True Tone', costIQD: 320000, step: 4, notes: 'تم التركيب والفحص بنجاح والجهاز جاهز للاستلام.' },
+      { id: '1002', customer: 'سارة عبد الله', phone: '07809876543', device: 'Samsung S22 Ultra', issue: 'تبديل بطارية أصلية ومعالجة الشحن', costIQD: 75000, step: 3, notes: 'تم تبديل البطارية والجهاز الآن تحت اختبار الشحن.' },
+      { id: '1003', customer: 'حسين الربيعي', phone: '07723456789', device: 'Xiaomi 13 Pro', issue: 'صيانة بورد / سقوط في الماء', costIQD: 90000, step: 2, notes: 'جاري تنظيف البورد بالموجات فوق الصوتية تحت المجهر.' }
+    ];
+
+    let repairs = JSON.parse(localStorage.getItem('aldaman_repairs')) || defaultRepairs;
+    let cart = JSON.parse(localStorage.getItem('aldaman_cart')) || [];
+    let totalRevenueIQD = Number(localStorage.getItem('aldaman_revenue')) || 1450000;
+
+    function saveData() {
+      localStorage.setItem('aldaman_custom_items', JSON.stringify(customCatalogItems));
+      localStorage.setItem('aldaman_tools', JSON.stringify(toolsCatalog));
+      localStorage.setItem('aldaman_repairs', JSON.stringify(repairs));
+      localStorage.setItem('aldaman_cart', JSON.stringify(cart));
+      localStorage.setItem('aldaman_revenue', totalRevenueIQD.toString());
+    }
+
+    // Dynamic Price Estimator by Brand Tier & Part Category
+    function generatePartsForModel(category, brandObj, modelName) {
+      const isFlagship = /Pro Max|Ultra|Fold|Flip|P60|P70|Mate|Magic 6|X100|14|15|16|S24|S23|S22/i.test(modelName);
+      const isMidRange = /Pro|Plus|Note|Reno|A5|A7|GT|Camon|Pova|Nord|X9/i.test(modelName);
+      const isApple = brandObj.id === 'apple';
+
+      if (category === 'screens') {
+        const origPrice = isFlagship ? (isApple ? 345000 : 320000) : isMidRange ? (isApple ? 165000 : 115000) : 65000;
+        const copyPrice = Math.round(origPrice * 0.48 / 5000) * 5000;
+        return [
+          {
+            id: `scr-orig-${brandObj.id}-${modelName}`,
+            name: `شاشة ${modelName} أصلية وكالة (Original OLED / AMOLED)`,
+            warranty: '12 شهر ضمان استبدال',
+            priceIQD: origPrice,
+            quality: 'أصلي وكالة 100%',
+            icon: 'fa-display',
+            badge: 'الأفضل جودة'
+          },
+          {
+            id: `scr-copy-${brandObj.id}-${modelName}`,
+            name: `شاشة ${modelName} درجة أولى (Incell / OLED High Copy)`,
+            warranty: '3 أشهر ضمان لمس وألوان',
+            priceIQD: copyPrice,
+            quality: 'درجة أولى ممتازة',
+            icon: 'fa-mobile-screen',
+            badge: 'اقتصادية'
+          }
+        ];
+      }
+
+      if (category === 'batteries') {
+        const origBat = isFlagship ? (isApple ? 75000 : 60000) : isMidRange ? 40000 : 28000;
+        const highCapBat = origBat + 10000;
+        return [
+          {
+            id: `bat-orig-${brandObj.id}-${modelName}`,
+            name: `بطارية ${modelName} أصلية وكالة (صحة 100% سعة قياسية)`,
+            warranty: '6 أشهر ضمان حقيقي',
+            priceIQD: origBat,
+            quality: 'أصلي وكالة',
+            icon: 'fa-battery-full',
+            badge: 'أصلي'
+          },
+          {
+            id: `bat-plus-${brandObj.id}-${modelName}`,
+            name: `بطارية ${modelName} مطورة مضاعفة السعة (+20% أداء أطول)`,
+            warranty: '12 شهر ضمان استبدال',
+            priceIQD: highCapBat,
+            quality: 'سعة عالية مزدوجة',
+            icon: 'fa-battery-three-quarters',
+            badge: 'أداء مضاعف'
+          }
+        ];
+      }
+
+      if (category === 'charging') {
+        const flexPrice = isFlagship ? (isApple ? 55000 : 40000) : isMidRange ? 25000 : 18000;
+        return [
+          {
+            id: `chg-orig-${brandObj.id}-${modelName}`,
+            name: `فلاتة وبورد شحن ${modelName} أصلية تدعم الشحن السريع والمايك`,
+            warranty: '6 أشهر ضمان',
+            priceIQD: flexPrice,
+            quality: 'أصلي وكالة بآيسيات حماية',
+            icon: 'fa-plug-circle-bolt',
+            badge: 'شحن سريع'
+          }
+        ];
+      }
+      return [];
+    }
+
+    // 2. CURRENCY & THEME HELPERS
+    function formatPrice(priceIQD) {
+      if (currentCurrency === 'IQD') {
+        return Number(priceIQD).toLocaleString('en-US') + ' د.ع';
+      } else {
+        const usd = (priceIQD / EXCHANGE_RATE).toFixed(2);
+        return '$' + usd;
+      }
+    }
+
+    function toggleCurrency() {
+      currentCurrency = currentCurrency === 'IQD' ? 'USD' : 'IQD';
+      document.getElementById('currencyBtn').textContent = currentCurrency === 'IQD' ? 'IQD د.ع' : 'USD $';
+      renderCatalog();
+      updateCartUI();
+      if (activeTrackedTicket) {
+        displayTrackedTicket(activeTrackedTicket);
+      }
+      showToast(`تم تحويل العملة إلى ${currentCurrency === 'IQD' ? 'الدينار العراقي' : 'الدولار الأمريكي'}`, 'info');
+    }
+
+    function toggleTheme() {
+      const html = document.documentElement;
+      const icon = document.getElementById('themeIcon');
+      if (html.classList.contains('dark')) {
+        html.classList.remove('dark');
+        icon.className = 'fa-solid fa-moon text-slate-700';
+      } else {
+        html.classList.add('dark');
+        icon.className = 'fa-solid fa-sun text-amber-400';
+      }
+    }
+
+    function toggleMobileMenu() {
+      document.getElementById('mobileMenu').classList.toggle('hidden');
+    }
+
+    // 3. TOAST NOTIFICATIONS
+    function showToast(message, type = 'success') {
+      const container = document.getElementById('toastContainer');
+      const toast = document.createElement('div');
+      const colors = {
+        success: 'bg-emerald-950/95 border-emerald-500 text-emerald-100',
+        error: 'bg-rose-950/95 border-rose-500 text-rose-100',
+        info: 'bg-slate-900/95 border-amber-500 text-amber-100'
+      };
+      const icons = {
+        success: 'fa-circle-check text-emerald-400',
+        error: 'fa-circle-exclamation text-rose-400',
+        info: 'fa-bell text-amber-400'
+      };
+
+      toast.className = `pointer-events-auto flex items-center gap-3 px-4 py-3.5 rounded-2xl border shadow-2xl backdrop-blur-md text-xs sm:text-sm font-bold transition-all duration-300 transform translate-y-2 opacity-0 ${colors[type]}`;
+      toast.innerHTML = `<i class="fa-solid ${icons[type]} text-lg"></i><span>${message}</span>`;
+      
+      container.appendChild(toast);
+      requestAnimationFrame(() => {
+        toast.classList.remove('translate-y-2', 'opacity-0');
+      });
+
+      setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-2');
+        setTimeout(() => toast.remove(), 300);
+      }, 3500);
+    }
+
+    // 4. MODAL CONTROLLERS (.modal-center)
+    function openModal(modalId) {
+      const modal = document.getElementById(modalId);
+      if (modal) {
+        modal.classList.add('active');
+        document.body.style.overflow = 'hidden';
+      }
+    }
+
+    function closeModal(modalId) {
+      const modal = document.getElementById(modalId);
+      if (modal) {
+        modal.classList.remove('active');
+        document.body.style.overflow = '';
+      }
+    }
+
+    function backdropClose(event, modalId) {
+      if (event.target.id === modalId) {
+        closeModal(modalId);
+      }
+    }
+
+    // 5. HIERARCHICAL CATALOG NAVIGATION & RENDERING
+    function selectMainCategory(catKey) {
+      navState.category = catKey;
+      navState.brandId = null;
+      navState.modelName = null;
+      navState.toolSubCat = 'ALL';
+      document.getElementById('globalCatalogSearch').value = '';
+      updateCategoryCardsUI();
+      renderCatalog();
+    }
+
+    function selectBrand(brandId) {
+      navState.brandId = brandId;
+      navState.modelName = null;
+      renderCatalog();
+    }
+
+    function selectModel(modelName) {
+      navState.modelName = modelName;
+      renderCatalog();
+    }
+
+    function setToolSubCat(sub) {
+      navState.toolSubCat = sub;
+      renderCatalog();
+    }
+
+    function goBackHierarchy() {
+      if (navState.modelName) {
+        navState.modelName = null;
+      } else if (navState.brandId) {
+        navState.brandId = null;
+      }
+      renderCatalog();
+    }
+
+    function updateCategoryCardsUI() {
+      document.querySelectorAll('.cat-card').forEach(card => {
+        const isSelected = card.dataset.cat === navState.category;
+        if (isSelected) {
+          card.className = 'cat-card group text-right p-5 rounded-3xl border-2 border-amber-500 bg-amber-500/10 transition-all duration-300 flex items-center gap-4 shadow-xl shadow-amber-500/10 scale-[1.02]';
+        } else {
+          card.className = 'cat-card group text-right p-5 rounded-3xl border-2 border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 hover:border-amber-500/40 transition-all duration-300 flex items-center gap-4 shadow-md';
+        }
+      });
+    }
+
+    function renderBreadcrumb() {
+      const trail = document.getElementById('breadcrumbTrail');
+      const backBtn = document.getElementById('stepBackBtn');
+      const catMeta = CATEGORY_META[navState.category];
+
+      let html = `
+        <button onclick="selectMainCategory('${navState.category}')" class="text-amber-500 hover:underline flex items-center gap-1.5">
+          <i class="fa-solid ${catMeta.icon}"></i>
+          <span>${catMeta.label}</span>
+        </button>
+      `;
+
+      if (navState.category !== 'tools') {
+        if (navState.brandId) {
+          const brandObj = BRANDS_DATABASE.find(b => b.id === navState.brandId);
+          html += `
+            <i class="fa-solid fa-chevron-left text-[10px] text-slate-400"></i>
+            <button onclick="selectBrand('${brandObj.id}')" class="${!navState.modelName ? 'text-slate-900 dark:text-white font-black' : 'text-amber-500 hover:underline'}">
+              ${brandObj.name}
+            </button>
+          `;
+        } else {
+          html += `
+            <i class="fa-solid fa-chevron-left text-[10px] text-slate-400"></i>
+            <span class="text-slate-500 dark:text-slate-400">اختر شركة الموبايل (15 شركة متوفرة)</span>
+          `;
+        }
+
+        if (navState.modelName) {
+          html += `
+            <i class="fa-solid fa-chevron-left text-[10px] text-slate-400"></i>
+            <span class="px-2.5 py-0.5 rounded-lg bg-emerald-500/15 text-emerald-500 font-black">${navState.modelName}</span>
+          `;
+        }
+      }
+
+      trail.innerHTML = html;
+
+      if (navState.brandId || navState.modelName) {
+        backBtn.classList.remove('hidden');
+      } else {
+        backBtn.classList.add('hidden');
+      }
+    }
+
+    function handleCatalogSearch() {
+      const q = document.getElementById('globalCatalogSearch').value.trim().toLowerCase();
+      if (!q) {
+        renderCatalog();
+        return;
+      }
+
+      const viewport = document.getElementById('catalogViewport');
+      const catMeta = CATEGORY_META[navState.category];
+
+      // Search across tools
+      if (navState.category === 'tools') {
+        const matchedTools = toolsCatalog.filter(t => t.name.toLowerCase().includes(q) || t.subCat.toLowerCase().includes(q) || t.specs.toLowerCase().includes(q));
+        renderToolsGrid(matchedTools);
+        return;
+      }
+
+      // Search across all brands & models for the selected category (screens / batteries / charging)
+      let matchedModels = [];
+      BRANDS_DATABASE.forEach(brand => {
+        brand.series.forEach(s => {
+          s.models.forEach(model => {
+            if (model.toLowerCase().includes(q) || brand.name.toLowerCase().includes(q) || brand.arName.includes(q)) {
+              matchedModels.push({ brand, model });
+            }
+          });
+        });
+      });
+
+      if (matchedModels.length === 0) {
+        viewport.innerHTML = `
+          <div class="text-center py-14 rounded-3xl glass-panel">
+            <i class="fa-solid fa-magnifying-glass text-4xl text-slate-400 mb-3"></i>
+            <p class="font-bold text-slate-500">لا يوجد موديل مطابق لـ "${q}". جرب البحث باسم آخر مثل: iPhone 15 أو S24 أو Note 13</p>
+          </div>`;
+        return;
+      }
+
+      viewport.innerHTML = `
+        <div class="mb-4 text-xs font-bold text-slate-400">نتائج البحث السريع في قسم <span class="text-amber-500">${catMeta.label}</span> (${matchedModels.length} موديل):</div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          ${matchedModels.map(({ brand, model }) => `
+            <button onclick="navState.brandId='${brand.id}'; selectModel('${model}')"
+              class="text-right p-4 rounded-2xl bg-white dark:bg-slate-950 border border-slate-200 dark:border-slate-800 hover:border-amber-500 transition flex items-center justify-between group shadow">
+              <div>
+                <span class="text-[10px] font-extrabold text-amber-500 block">${brand.name}</span>
+                <span class="font-black text-sm group-hover:text-amber-500 transition">${model}</span>
+              </div>
+              <i class="fa-solid fa-arrow-left text-slate-400 group-hover:text-amber-500 group-hover:-translate-x-1 transition"></i>
+            </button>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    function renderCatalog() {
+      updateCategoryCardsUI();
+      renderBreadcrumb();
+      const viewport = document.getElementById('catalogViewport');
+      const catMeta = CATEGORY_META[navState.category];
+
+      // CASE A: SECTION 4 - REPAIR TOOLS & EQUIPMENT
+      if (navState.category === 'tools') {
+        const subCats = ['ALL', 'لحام وهوت إير', 'مايكروسكوبات', 'أجهزة فحص', 'مفكات وأدوات فتح', 'مواد استهلاكية'];
+        const filteredTools = navState.toolSubCat === 'ALL'
+          ? toolsCatalog
+          : toolsCatalog.filter(t => t.subCat === navState.toolSubCat);
+
+        let html = `
+          <div class="flex flex-wrap items-center gap-2 mb-6">
+            ${subCats.map(sub => `
+              <button onclick="setToolSubCat('${sub}')"
+                class="px-4 py-2 rounded-xl text-xs font-extrabold transition ${navState.toolSubCat === sub ? 'bg-rose-600 text-white shadow' : 'bg-slate-200 dark:bg-slate-900 hover:bg-rose-500/20'}">
+                ${sub === 'ALL' ? 'جميع المعدات والأدوات' : sub}
+              </button>
+            `).join('')}
+          </div>
+          <div id="toolsGridContainer"></div>
+        `;
+        viewport.innerHTML = html;
+        renderToolsGrid(filteredTools);
+        return;
+      }
+
+      // CASE B: LEVEL 2 - SELECT ONE OF THE 15 MIDDLE EAST BRANDS
+      if (!navState.brandId) {
+        viewport.innerHTML = `
+          <div class="mb-5 flex items-center justify-between">
+            <h3 class="text-lg font-black flex items-center gap-2">
+              <span class="w-7 h-7 rounded-lg bg-amber-500 text-slate-950 text-xs font-black flex items-center justify-center">2</span>
+              اختر الشركة المصنّعة للهاتف لعرض الموديلات في قسم (${catMeta.label}):
+            </h3>
+          </div>
+          <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-4">
+            ${BRANDS_DATABASE.map(brand => {
+              const totalModels = brand.series.reduce((acc, s) => acc + s.models.length, 0);
+              return `
+                <button onclick="selectBrand('${brand.id}')"
+                  class="group p-5 rounded-3xl bg-white dark:bg-slate-950 border border-slate-200 dark:border-slate-800 hover:border-amber-500 transition-all duration-300 flex flex-col items-center text-center shadow-lg hover:shadow-amber-500/10 hover:-translate-y-1">
+                  <div class="w-14 h-14 rounded-2xl bg-gradient-to-br ${brand.accent} text-white flex items-center justify-center text-2xl mb-3 shadow-md group-hover:scale-110 transition">
+                    <i class="${brand.icon}"></i>
+                  </div>
+                  <h4 class="font-black text-sm sm:text-base group-hover:text-amber-500 transition">${brand.name}</h4>
+                  <span class="text-[11px] text-slate-400 mt-0.5">${brand.arName}</span>
+                  <span class="mt-3 px-2.5 py-0.5 rounded-full bg-slate-100 dark:bg-slate-900 text-[10px] font-bold text-slate-500 dark:text-slate-400">
+                    ${totalModels} موديل متوفر
+                  </span>
+                </button>
+              `;
+            }).join('')}
+          </div>
+        `;
+        return;
+      }
+
+      // CASE C: LEVEL 3 - SELECT PHONE MODEL INSIDE SELECTED BRAND
+      const brandObj = BRANDS_DATABASE.find(b => b.id === navState.brandId);
+      if (brandObj && !navState.modelName) {
+        viewport.innerHTML = `
+          <div class="mb-6 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+              <div class="w-12 h-12 rounded-2xl bg-gradient-to-br ${brandObj.accent} text-white flex items-center justify-center text-2xl">
+                <i class="${brandObj.icon}"></i>
+              </div>
+              <div>
+                <h3 class="text-xl font-black">موديلات ${brandObj.name} (${brandObj.arName})</h3>
+                <p class="text-xs text-slate-400">اختر موديل هاتفك لعرض ${catMeta.label} المتوفرة له فوراً</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="space-y-6">
+            ${brandObj.series.map(group => `
+              <div class="p-5 sm:p-6 rounded-3xl bg-white dark:bg-slate-950 border border-slate-200 dark:border-slate-800 shadow-lg">
+                <h4 class="text-sm font-black text-amber-500 mb-4 flex items-center gap-2">
+                  <i class="fa-solid fa-layer-group"></i> ${group.title}
+                </h4>
+                <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3">
+                  ${group.models.map(model => `
+                    <button onclick="selectModel('${model}')"
+                      class="group p-3.5 rounded-2xl bg-slate-100/80 dark:bg-slate-900 hover:bg-amber-500 hover:text-slate-950 border border-slate-200 dark:border-slate-800 transition flex items-center justify-between text-right font-extrabold text-xs sm:text-sm">
+                      <span dir="ltr" class="truncate">${model}</span>
+                      <i class="fa-solid fa-chevron-left text-[10px] opacity-60 group-hover:opacity-100"></i>
+                    </button>
+                  `).join('')}
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        `;
+        return;
+      }
+
+      // CASE D: LEVEL 4 - DISPLAY AVAILABLE SPARE PARTS FOR SELECTED MODEL
+      if (brandObj && navState.modelName) {
+        const generatedParts = generatePartsForModel(navState.category, brandObj, navState.modelName);
+        const matchingCustom = customCatalogItems.filter(c =>
+          c.mainCat === navState.category &&
+          (c.name.toLowerCase().includes(navState.modelName.toLowerCase()) || c.brand.toLowerCase() === brandObj.name.toLowerCase())
+        );
+        const allParts = [...matchingCustom, ...generatedParts];
+
+        viewport.innerHTML = `
+          <div class="p-6 rounded-3xl bg-gradient-to-l from-amber-500/10 via-slate-900/40 to-transparent border border-amber-500/30 mb-6 flex flex-wrap items-center justify-between gap-4">
+            <div>
+              <span class="px-3 py-1 rounded-full bg-amber-500 text-slate-950 text-xs font-black">${catMeta.label}</span>
+              <h3 class="text-2xl font-black mt-2" dir="ltr">${navState.modelName}</h3>
+              <p class="text-xs text-slate-400 mt-1">القطع المتوفرة والمطابقة 100% لهذا الموديل مع ضمان مركز الضمان</p>
+            </div>
+            <button onclick="selectBrand('${brandObj.id}')" class="px-4 py-2.5 rounded-xl bg-slate-200 dark:bg-slate-800 hover:bg-amber-500 hover:text-slate-950 text-xs font-extrabold transition">
+              تغيير الموديل
+            </button>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            ${allParts.map((part, idx) => `
+              <div class="rounded-3xl bg-white dark:bg-slate-950 border border-slate-200 dark:border-slate-800 hover:border-amber-500 p-6 flex flex-col justify-between shadow-xl transition">
+                <div>
+                  <div class="flex items-center justify-between mb-4">
+                    <span class="px-3 py-1 rounded-lg bg-amber-500/15 text-amber-500 text-xs font-extrabold">${part.quality || brandObj.name}</span>
+                    <span class="px-3 py-1 rounded-lg bg-emerald-500/15 text-emerald-500 text-xs font-bold">${part.badge || 'متوفر بالمخزن'}</span>
+                  </div>
+                  <div class="flex items-center gap-4 mb-4">
+                    <div class="w-16 h-16 rounded-2xl bg-slate-100 dark:bg-slate-900 text-amber-500 flex items-center justify-center text-3xl shrink-0">
+                      <i class="fa-solid ${part.icon || catMeta.icon}"></i>
+                    </div>
+                    <div>
+                      <h4 class="font-black text-base leading-snug">${part.name}</h4>
+                      <p class="text-xs text-emerald-500 font-bold mt-1"><i class="fa-solid fa-shield-check ml-1"></i> ${part.warranty}</p>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="pt-4 border-t border-slate-200 dark:border-slate-800 flex items-center justify-between">
+                  <div>
+                    <span class="text-[11px] text-slate-400 block">السعر شامل التركيب أو التوصيل</span>
+                    <span class="text-xl font-black text-amber-500">${formatPrice(part.priceIQD)}</span>
+                  </div>
+                  <button onclick='addDynamicItemToCart(${JSON.stringify({ id: part.id || (9000 + idx), name: part.name, priceIQD: part.priceIQD, warranty: part.warranty })})'
+                    class="px-5 py-3 rounded-xl bg-gradient-to-l from-amber-500 to-amber-600 text-slate-950 font-black text-xs shadow-lg hover:brightness-110 transition flex items-center gap-2">
+                    <i class="fa-solid fa-cart-plus"></i> أضف للسلة
+                  </button>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        `;
+      }
+    }
+
+    function renderToolsGrid(toolsList) {
+      const container = document.getElementById('toolsGridContainer') || document.getElementById('catalogViewport');
+      if (toolsList.length === 0) {
+        container.innerHTML = `<div class="text-center py-10 text-slate-400 font-bold">لا توجد أدوات مطابقة</div>`;
+        return;
+      }
+      container.innerHTML = `
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          ${toolsList.map(tool => `
+            <div class="group rounded-3xl bg-white dark:bg-slate-950 border border-slate-200 dark:border-slate-800 hover:border-rose-500/50 p-5 flex flex-col justify-between shadow-lg transition">
+              <div>
+                <div class="flex items-center justify-between mb-3">
+                  <span class="px-2.5 py-1 rounded-lg bg-rose-500/15 text-rose-500 text-[11px] font-extrabold">${tool.subCat}</span>
+                  <span class="text-[11px] text-emerald-500 font-bold">${tool.warranty}</span>
+                </div>
+                <div class="h-28 rounded-2xl bg-slate-100 dark:bg-slate-900 flex items-center justify-center mb-4 group-hover:scale-[1.03] transition">
+                  <i class="fa-solid ${tool.icon || 'fa-screwdriver-wrench'} text-4xl text-rose-500"></i>
+                </div>
+                <h4 class="font-black text-sm leading-snug mb-2">${tool.name}</h4>
+                <p class="text-xs text-slate-400 leading-relaxed mb-4">${tool.specs}</p>
+              </div>
+
+              <div class="pt-3 border-t border-slate-200 dark:border-slate-800 flex items-center justify-between">
+                <div>
+                  <span class="text-[10px] text-slate-400 block">السعر</span>
+                  <span class="text-base font-black text-amber-500">${formatPrice(tool.priceIQD)}</span>
+                </div>
+                <button onclick='addDynamicItemToCart(${JSON.stringify({ id: tool.id, name: tool.name, priceIQD: tool.priceIQD, warranty: tool.warranty })})'
+                  class="px-4 py-2.5 rounded-xl bg-rose-600 text-white hover:bg-rose-500 font-black text-xs transition flex items-center gap-1.5">
+                  <i class="fa-solid fa-cart-plus"></i> شراء
+                </button>
+              </div>
+            </div>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    // 6. SHOPPING CART & INVOICE GENERATION
+    function addDynamicItemToCart(itemObj) {
+      const existing = cart.find(item => item.id === itemObj.id);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        cart.push({ ...itemObj, qty: 1 });
+      }
+      saveData();
+      updateCartUI();
+      showToast(`تمت إضافة "${itemObj.name}" إلى السلة`, 'success');
+    }
+
+    function updateCartQty(productId, delta) {
+      const item = cart.find(i => String(i.id) === String(productId));
+      if (!item) return;
+      item.qty += delta;
+      if (item.qty <= 0) {
+        cart = cart.filter(i => String(i.id) !== String(productId));
+      }
+      saveData();
+      updateCartUI();
+    }
+
+    function updateCartUI() {
+      const badge = document.getElementById('cartBadge');
+      const container = document.getElementById('cartItemsContainer');
+      const totalDisplay = document.getElementById('cartTotalDisplay');
+      const submitBtn = document.getElementById('checkoutSubmitBtn');
+
+      const totalQty = cart.reduce((sum, item) => sum + item.qty, 0);
+      const totalIQD = cart.reduce((sum, item) => sum + (item.priceIQD * item.qty), 0);
+
+      badge.textContent = totalQty;
+      totalDisplay.textContent = formatPrice(totalIQD);
+
+      if (cart.length === 0) {
+        container.innerHTML = `
+          <div class="text-center py-8 text-slate-400">
+            <i class="fa-solid fa-basket-shopping text-4xl mb-2 opacity-50"></i>
+            <p class="text-sm font-bold">سلة المشتريات فارغة حالياً</p>
+          </div>`;
+        submitBtn.disabled = true;
+        submitBtn.classList.add('opacity-50', 'cursor-not-allowed');
+      } else {
+        submitBtn.disabled = false;
+        submitBtn.classList.remove('opacity-50', 'cursor-not-allowed');
+        container.innerHTML = cart.map(item => `
+          <div class="flex items-center justify-between gap-3 p-3 rounded-2xl bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+            <div class="flex-1">
+              <h4 class="font-bold text-xs sm:text-sm">${item.name}</h4>
+              <span class="text-xs text-amber-500 font-extrabold">${formatPrice(item.priceIQD)}</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <button onclick="updateCartQty('${item.id}', -1)" class="w-7 h-7 rounded-lg bg-white dark:bg-slate-800 font-black text-sm hover:text-rose-500">-</button>
+              <span class="font-black text-sm w-5 text-center">${item.qty}</span>
+              <button onclick="updateCartQty('${item.id}', 1)" class="w-7 h-7 rounded-lg bg-white dark:bg-slate-800 font-black text-sm hover:text-emerald-500">+</button>
+            </div>
+          </div>
+        `).join('');
+      }
+    }
+
+    function processCheckout(event) {
+      event.preventDefault();
+      if (cart.length === 0) return;
+
+      const customerName = document.getElementById('checkoutName').value.trim();
+      const customerPhone = document.getElementById('checkoutPhone').value.trim();
+      const delivery = document.getElementById('checkoutDelivery').value;
+      const payment = document.getElementById('checkoutPayment').value;
+
+      const totalIQD = cart.reduce((sum, item) => sum + (item.priceIQD * item.qty), 0);
+      totalRevenueIQD += totalIQD;
+
+      // Populate Electronic Invoice
+      const invoiceNum = '#INV-' + Math.floor(1000 + Math.random() * 9000);
+      const today = new Date().toLocaleDateString('ar-IQ');
+
+      document.getElementById('invNumber').textContent = invoiceNum;
+      document.getElementById('invDate').textContent = today;
+      document.getElementById('invCustomer').textContent = customerName;
+      document.getElementById('invPhone').textContent = customerPhone;
+      document.getElementById('invMethod').textContent = payment;
+      document.getElementById('invDelivery').textContent = delivery;
+      document.getElementById('invTotal').textContent = formatPrice(totalIQD);
+
+      document.getElementById('invItemsBody').innerHTML = cart.map(item => `
+        <tr>
+          <td class="p-2.5 font-bold">${item.name}</td>
+          <td class="p-2.5 text-center">${item.qty}</td>
+          <td class="p-2.5 text-center text-emerald-700 font-bold">${item.warranty}</td>
+          <td class="p-2.5 text-left font-black">${formatPrice(item.priceIQD * item.qty)}</td>
+        </tr>
+      `).join('');
+
+      // Clear Cart & Open Invoice
+      cart = [];
+      saveData();
+      updateCartUI();
+      closeModal('cartModal');
+      openModal('invoiceModal');
+      showToast('تم تأكيد طلبك بنجاح وإصدار الفاتورة الإلكترونية!', 'success');
+    }
+
+    // 7. REPAIR STATUS TRACKER & BOOKING
+    function quickTrack(id) {
+      document.getElementById('trackInput').value = id;
+      const ticket = repairs.find(r => r.id === id);
+      if (ticket) {
+        displayTrackedTicket(ticket);
+      }
+    }
+
+    function handleTrackRepair(event) {
+      event.preventDefault();
+      const rawId = document.getElementById('trackInput').value.replace('#', '').trim();
+      const ticket = repairs.find(r => r.id === rawId);
+
+      if (!ticket) {
+        showToast('عذراً، لم يتم العثور على وصل بهذا الرقم. تأكد من الرقم وحاول مجدداً.', 'error');
+        document.getElementById('trackerResult').classList.add('hidden');
+        return;
+      }
+
+      displayTrackedTicket(ticket);
+      showToast(`تم جلب بيانات الوصل #${ticket.id} بنجاح`, 'success');
+    }
+
+    function displayTrackedTicket(ticket) {
+      activeTrackedTicket = ticket;
+      const resultBox = document.getElementById('trackerResult');
+      resultBox.classList.remove('hidden');
+
+      document.getElementById('resTicketId').textContent = '#' + ticket.id;
+      document.getElementById('resDevice').textContent = ticket.device;
+      document.getElementById('resCustomer').textContent = ticket.customer;
+      document.getElementById('resIssue').textContent = ticket.issue;
+      document.getElementById('resCost').textContent = ticket.costIQD > 0 ? formatPrice(ticket.costIQD) : 'قيد التقييم الفني';
+      document.getElementById('resNotes').innerHTML = `<i class="fa-solid fa-circle-info text-amber-500 ml-1"></i> ملاحظة الفني: ${ticket.notes}`;
+
+      // Update 4-Step Progress Styling
+      for (let i = 1; i <= 4; i++) {
+        const stepEl = document.getElementById('step' + i);
+        const iconEl = stepEl.querySelector('.step-icon');
+        if (i <= ticket.step) {
+          stepEl.className = 'step-item flex flex-col items-center text-center p-4 rounded-2xl border border-emerald-500/50 bg-emerald-500/10 transition';
+          iconEl.className = 'w-12 h-12 rounded-full flex items-center justify-center text-lg mb-3 step-icon bg-emerald-500 text-slate-950 shadow-lg shadow-emerald-500/30';
+        } else {
+          stepEl.className = 'step-item flex flex-col items-center text-center p-4 rounded-2xl border border-slate-200 dark:border-slate-800 opacity-50 transition';
+          iconEl.className = 'w-12 h-12 rounded-full flex items-center justify-center text-lg mb-3 step-icon bg-slate-200 dark:bg-slate-800 text-slate-400';
+        }
+      }
+    }
+
+    function openInvoiceForTicket() {
+      if (!activeTrackedTicket) return;
+      const t = activeTrackedTicket;
+      document.getElementById('invNumber').textContent = '#REP-' + t.id;
+      document.getElementById('invDate').textContent = new Date().toLocaleDateString('ar-IQ');
+      document.getElementById('invCustomer').textContent = t.customer;
+      document.getElementById('invPhone').textContent = t.phone;
+      document.getElementById('invMethod').textContent = 'وصل صيانة معتمد';
+      document.getElementById('invDelivery').textContent = 'مركز الضمان للصيانة';
+      document.getElementById('invTotal').textContent = t.costIQD > 0 ? formatPrice(t.costIQD) : 'يُحدد بعد الفحص';
+
+      document.getElementById('invItemsBody').innerHTML = `
+        <tr>
+          <td class="p-2.5 font-bold">صيانة جهاز ${t.device} (${t.issue})</td>
+          <td class="p-2.5 text-center">1</td>
+          <td class="p-2.5 text-center text-emerald-700 font-bold">6 أشهر</td>
+          <td class="p-2.5 text-left font-black">${t.costIQD > 0 ? formatPrice(t.costIQD) : 'قيد الفحص'}</td>
+        </tr>
+      `;
+      openModal('invoiceModal');
+    }
+
+    function handleBookingSubmit(event) {
+      event.preventDefault();
+      const name = document.getElementById('bookName').value.trim();
+      const phone = document.getElementById('bookPhone').value.trim();
+      const device = document.getElementById('bookDevice').value.trim();
+      const issue = document.getElementById('bookIssue').value;
+      const notes = document.getElementById('bookNotes').value.trim() || 'حجز إلكتروني عبر الموقع';
+
+      // Generate new Ticket ID
+      const nextId = (1000 + repairs.length + 1).toString();
+      const newTicket = {
+        id: nextId,
+        customer: name,
+        phone: phone,
+        device: device,
+        issue: issue,
+        costIQD: 0,
+        step: 1,
+        notes: notes
+      };
+
+      repairs.unshift(newTicket);
+      saveData();
+
+      event.target.reset();
+      showToast(`تم تأكيد حجزك! رقم وصل التتبع الخاص بك هو #${nextId}`, 'success');
+
+      // Scroll to tracker and display the newly booked device
+      document.getElementById('tracker').scrollIntoView({ behavior: 'smooth' });
+      quickTrack(nextId);
+    }
+
+    // 8. AUTHENTICATION & ADMIN DASHBOARD
+    function handleLogin(event) {
+      event.preventDefault();
+      isAdminLoggedIn = true;
+      updateAuthUI();
+      closeModal('loginModal');
+      showToast('مرحباً بك! تم تسجيل الدخول بنجاح', 'success');
+      openAdminDashboard();
+    }
+
+    function quickAdminLogin() {
+      isAdminLoggedIn = true;
+      updateAuthUI();
+      closeModal('loginModal');
+      showToast('تم الدخول بصلاحيات المدير العام (Admin)', 'success');
+      openAdminDashboard();
+    }
+
+    function updateAuthUI() {
+      const btn = document.getElementById('authNavBtn');
+      if (isAdminLoggedIn) {
+        btn.innerHTML = `<i class="fa-solid fa-circle-check text-emerald-500"></i><span>المدير العام</span>`;
+      }
+    }
+
+    function openAdminDashboard() {
+      renderAdminDashboard();
+      openModal('adminModal');
+    }
+
+    function renderAdminDashboard() {
+      document.getElementById('adminTotalRevenue').textContent = formatPrice(totalRevenueIQD);
+      document.getElementById('adminActiveRepairs').textContent = repairs.length + ' أجهزة';
+      document.getElementById('adminProductsCount').textContent = (toolsCatalog.length + customCatalogItems.length + 120) + '+ صنف';
+
+      const tbody = document.getElementById('adminRepairsTable');
+      tbody.innerHTML = repairs.map(r => `
+        <tr class="hover:bg-slate-50 dark:hover:bg-slate-900/60">
+          <td class="p-3 font-black text-amber-500">#${r.id}</td>
+          <td class="p-3">
+            <div class="font-bold">${r.customer}</div>
+            <div class="text-[11px] text-slate-400">${r.phone}</div>
+          </td>
+          <td class="p-3">
+            <div class="font-bold">${r.device}</div>
+            <div class="text-[11px] text-rose-400">${r.issue}</div>
+          </td>
+          <td class="p-3">
+            <input type="number" value="${r.costIQD}" onchange="adminUpdateRepairCost('${r.id}', this.value)"
+              class="w-24 px-2 py-1 rounded-lg bg-slate-100 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 font-bold text-xs" />
+          </td>
+          <td class="p-3">
+            <select onchange="adminUpdateRepairStep('${r.id}', this.value)"
+              class="px-2.5 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 font-bold text-xs">
+              <option value="1" ${r.step == 1 ? 'selected' : ''}>1. تم الاستلام</option>
+              <option value="2" ${r.step == 2 ? 'selected' : ''}>2. قيد الفحص</option>
+              <option value="3" ${r.step == 3 ? 'selected' : ''}>3. تم تبديل القطعة</option>
+              <option value="4" ${r.step == 4 ? 'selected' : ''}>4. جاهز للاستلام ✅</option>
+            </select>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    function adminUpdateRepairStep(ticketId, newStep) {
+      const ticket = repairs.find(r => r.id === ticketId);
+      if (!ticket) return;
+      ticket.step = Number(newStep);
+      const stepLabels = {
+        1: 'تم استلام الجهاز في المركز.',
+        2: 'الجهاز الآن تحت الفحص الفني الدقيق.',
+        3: 'تم تبديل القطعة بنجاح ويجري اختبار الجودة.',
+        4: 'جهازك جاهز للاستلام ويعمل بكفاءة 100%.'
+      };
+      ticket.notes = stepLabels[ticket.step];
+      saveData();
+      if (activeTrackedTicket && activeTrackedTicket.id === ticketId) {
+        displayTrackedTicket(ticket);
+      }
+      showToast(`تم تحديث حالة الوصل #${ticketId} بنجاح`, 'success');
+    }
+
+    function adminUpdateRepairCost(ticketId, newCost) {
+      const ticket = repairs.find(r => r.id === ticketId);
+      if (!ticket) return;
+      ticket.costIQD = Number(newCost);
+      saveData();
+      if (activeTrackedTicket && activeTrackedTicket.id === ticketId) {
+        displayTrackedTicket(ticket);
+      }
+      showToast(`تم تحديث تكلفة الوصل #${ticketId}`, 'info');
+    }
+
+    function handleAddProduct(event) {
+      event.preventDefault();
+      const name = document.getElementById('newPartName').value.trim();
+      const mainCat = document.getElementById('newPartMainCat').value;
+      const brand = document.getElementById('newPartBrand').value.trim();
+      const priceIQD = Number(document.getElementById('newPartPrice').value);
+      const warranty = document.getElementById('newPartWarranty').value.trim() || '6 أشهر';
+
+      if (mainCat === 'tools') {
+        toolsCatalog.unshift({
+          id: Date.now(),
+          name,
+          subCat: brand || 'لحام وهوت إير',
+          priceIQD,
+          warranty,
+          icon: 'fa-screwdriver-wrench',
+          specs: 'معدات صيانة احترافية معتمدة من مركز الضمان'
+        });
+      } else {
+        customCatalogItems.unshift({
+          id: Date.now(),
+          mainCat,
+          name,
+          brand,
+          priceIQD,
+          warranty,
+          quality: 'مضاف حديثاً',
+          badge: 'جديد'
+        });
+      }
+
+      saveData();
+      renderCatalog();
+      renderAdminDashboard();
+      event.target.reset();
+      showToast(`تمت إضافة "${name}" بنجاح!`, 'success');
+    }
+
+    // 9. INITIALIZE APPLICATION ON LOAD
+    window.addEventListener('DOMContentLoaded', () => {
+      renderCatalog();
+      updateCartUI();
+      // Pre-load ticket #1001 in tracker for immediate visual demonstration
+      quickTrack('1001');
+    });
+  </script>
+</body>
+</html>
