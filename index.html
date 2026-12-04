@@ -621,4 +621,1031 @@
         <div>
           <label class="block text-xs font-bold mb-1">رقم الهاتف</label>
           <input type="tel" id="regPhone" required placeholder="07XXXXXXXXX"
-            class="w-full px-4 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-300 dark:border-slate-800
+            class="w-full px-4 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-300 dark:border-slate-800 text-sm focus:border-amber-500 focus:outline-none" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold mb-1">البريد الإلكتروني (اختياري)</label>
+          <input type="email" id="regEmail" placeholder="name@example.com"
+            class="w-full px-4 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-300 dark:border-slate-800 text-sm focus:border-amber-500 focus:outline-none" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold mb-1">كلمة المرور</label>
+          <input type="password" id="regPass" required placeholder="اختر كلمة مرور"
+            class="w-full px-4 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-300 dark:border-slate-800 text-sm focus:border-amber-500 focus:outline-none" />
+        </div>
+        <button type="submit" class="w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-black text-sm transition">
+          إنشاء حسابي وتسجيل الدخول
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- 2. Cart Modal -->
+  <div id="cartModal" class="modal-center">
+    <div class="modal-box bg-white dark:bg-slate-950 w-full max-w-lg rounded-3xl p-6 border border-slate-200 dark:border-slate-800 shadow-2xl relative">
+      <button type="button" onclick="closeModal('cartModal')" class="absolute top-4 left-4 w-8 h-8 rounded-full bg-slate-100 dark:bg-slate-900 flex items-center justify-center text-slate-400 hover:text-rose-500 font-bold">✕</button>
+      <h3 class="text-xl font-black mb-4">🛒 سلة المشتريات</h3>
+      <div id="cartItemsContainer" class="space-y-3 mb-5 max-h-56 overflow-y-auto"></div>
+
+      <div class="border-t border-slate-200 dark:border-slate-800 pt-4 space-y-3">
+        <div class="flex justify-between items-center text-base font-black">
+          <span>المجموع الكلي:</span>
+          <span id="cartTotalDisplay" class="text-amber-500 text-lg">0 د.ع</span>
+        </div>
+
+        <input type="text" id="cartCustomerName" required placeholder="اسم الزبون الكامل"
+          class="w-full px-3.5 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-300 dark:border-slate-800 text-xs font-bold" />
+        <input type="tel" id="cartCustomerPhone" required placeholder="رقم هاتف الزبون"
+          class="w-full px-3.5 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-300 dark:border-slate-800 text-xs font-bold" />
+        <input type="text" id="cartCustomerAddress" required placeholder="عنوان الزبون (المحافظة - المنطقة - أقرب نقطة دالة)"
+          class="w-full px-3.5 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-300 dark:border-slate-800 text-xs font-bold" />
+
+        <div>
+          <label class="block text-xs font-extrabold mb-1.5 text-amber-500">طريقة الدفع</label>
+          <select id="cartPaymentMethod" onchange="toggleElectronicPaymentBox()"
+            class="w-full px-3.5 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-300 dark:border-slate-800 text-xs font-bold">
+            <option value="الدفع الإلكتروني (زين كاش / ماستر كارد)">💳 الدفع الإلكتروني (زين كاش / ماستر كارد)</option>
+            <option value="الدفع عند الاستلام">💵 الدفع نقداً عند الاستلام</option>
+          </select>
+        </div>
+
+        <div id="electronicPaymentBox" class="p-3.5 rounded-2xl bg-amber-500/10 border border-amber-500/30 space-y-2.5 text-xs">
+          <div class="font-black text-amber-400">بيانات الدفع الإلكتروني الفوري</div>
+          <select id="epayProvider" class="w-full px-3 py-2 rounded-xl bg-white dark:bg-slate-950 border border-slate-300 dark:border-slate-700 font-bold">
+            <option value="زين كاش (ZainCash)">زين كاش (ZainCash)</option>
+            <option value="ماستر كارد / فيزا (Mastercard / Visa)">ماستر كارد / فيزا (Mastercard / Visa)</option>
+          </select>
+          <input type="text" id="epayRef" placeholder="رقم مرجع التحويل أو آخر 4 أرقام من البطاقة"
+            class="w-full px-3 py-2 rounded-xl bg-white dark:bg-slate-950 border border-slate-300 dark:border-slate-700 font-bold" />
+        </div>
+
+        <button type="button" onclick="checkoutCart()" class="w-full py-3 rounded-xl bg-gradient-to-l from-amber-500 to-amber-600 text-slate-950 font-black text-sm hover:brightness-110 transition">
+          إتمام الشراء وإرسال للواتساب وعرض الفاتورة
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3. Invoice Display Modal -->
+  <div id="invoiceModal" class="modal-center">
+    <div class="modal-box bg-white text-slate-900 w-full max-w-lg rounded-3xl p-6 shadow-2xl relative">
+      <button type="button" onclick="closeModal('invoiceModal')" class="absolute top-4 left-4 w-8 h-8 rounded-full bg-slate-100 flex items-center justify-center text-slate-600 hover:text-rose-600 font-bold">✕</button>
+
+      <div id="invoicePrintableArea" class="space-y-4">
+        <div class="flex items-start justify-between border-b-2 border-slate-800 pb-4">
+          <div>
+            <h2 class="text-2xl font-black text-rose-900">الضمان لصيانة الموبايل</h2>
+            <p class="text-xs text-slate-600 font-bold">لصيانة الموبايل وبيع قطع الغيار الأصلية</p>
+          </div>
+          <div class="text-left text-xs">
+            <div id="invIdText" class="font-black text-sm">فاتورة #INV-000</div>
+            <div id="invDateText" class="text-slate-600 mt-0.5"></div>
+          </div>
+        </div>
+
+        <div class="p-3 rounded-xl bg-slate-100 text-xs space-y-1">
+          <div><strong>اسم الزبون:</strong> <span id="invClientName"></span></div>
+          <div><strong>رقم الهاتف:</strong> <span id="invClientPhone"></span></div>
+          <div><strong>العنوان:</strong> <span id="invClientAddress"></span></div>
+          <div><strong>طريقة الدفع:</strong> <span id="invPaymentMethod"></span></div>
+        </div>
+
+        <div id="invLinesContainer" class="text-xs"></div>
+
+        <div class="border-t pt-3 text-[11px] text-slate-600 space-y-1">
+          <p>• تم تجهيز تفاصيل الطلب وإرسالها إلى واتساب الموقع.</p>
+          <p>• يرجى الاحتفاظ برقم الفاتورة للمراجعة أو الاستفسار.</p>
+        </div>
+      </div>
+
+      <div class="mt-5 flex flex-wrap gap-2.5">
+        <a id="invWhatsappLink" href="#" target="_blank" rel="noopener noreferrer"
+          class="flex-1 text-center py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-black text-xs transition">
+          💬 فتح محادثة الواتساب للطلب
+        </a>
+        <button type="button" onclick="closeModal('invoiceModal')" class="px-5 py-3 rounded-xl bg-slate-200 text-slate-800 font-bold text-xs">
+          إغلاق الفاتورة
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4. Admin Dashboard Modal -->
+  <div id="adminModal" class="modal-center">
+    <div class="modal-box bg-white dark:bg-slate-950 w-full max-w-5xl rounded-3xl p-6 border border-slate-200 dark:border-slate-800 shadow-2xl relative">
+      <div class="flex items-center justify-between border-b border-slate-200 dark:border-slate-800 pb-4 mb-5">
+        <div class="flex items-center gap-2.5">
+          <span class="w-9 h-9 rounded-xl bg-amber-500/15 text-amber-500 flex items-center justify-center font-black">⚙️</span>
+          <h3 class="text-lg sm:text-xl font-black">لوحة تحكم الإدارة - الضمان لصيانة الموبايل</h3>
+        </div>
+        <button type="button" onclick="closeModal('adminModal')" class="w-8 h-8 rounded-full bg-slate-100 dark:bg-slate-900 flex items-center justify-center text-slate-400 hover:text-rose-500 font-bold">✕</button>
+      </div>
+
+      <div class="flex gap-2 overflow-x-auto pb-3 mb-5 border-b border-slate-200 dark:border-slate-800 text-xs font-bold">
+        <button type="button" onclick="renderAdminTab('customers')" id="admTab-customers" class="adm-tab-btn px-4 py-2 rounded-xl bg-amber-500 text-slate-950 font-black whitespace-nowrap">
+          👥 سجل الزبائن المسجلين
+        </button>
+        <button type="button" onclick="renderAdminTab('repairs')" id="admTab-repairs" class="adm-tab-btn px-4 py-2 rounded-xl bg-slate-100 dark:bg-slate-900 whitespace-nowrap">
+          🔧 إدارة الصيانة والوصولات
+        </button>
+        <button type="button" onclick="renderAdminTab('products')" id="admTab-products" class="adm-tab-btn px-4 py-2 rounded-xl bg-slate-100 dark:bg-slate-900 whitespace-nowrap">
+          ➕ إضافة قطعة / أداة
+        </button>
+        <button type="button" onclick="renderAdminTab('settings')" id="admTab-settings" class="adm-tab-btn px-4 py-2 rounded-xl bg-slate-100 dark:bg-slate-900 whitespace-nowrap">
+          🔑 بيانات الإدارة والواتساب
+        </button>
+      </div>
+
+      <div id="adminTabBody" class="space-y-4"></div>
+    </div>
+  </div>
+
+  <script>
+    const USD_TO_IQD = 1500;
+    const DEFAULT_WHATSAPP = '9647800000000';
+    let currency = 'IQD';
+    let currentCategory = 'شاشات';
+    let selectedBrand = 'all';
+    let selectedModel = 'all';
+    let cart = [];
+    let lastTicketData = null;
+
+    const MIDDLE_EAST_BRANDS = [
+      { id: 'all', name: 'الكل', icon: '❖', models: [] },
+      { id: 'Apple', name: 'Apple', icon: '', models: ['iPhone 16 Pro Max', 'iPhone 16 Pro', 'iPhone 15 Pro Max', 'iPhone 15 Pro', 'iPhone 15', 'iPhone 14 Pro Max', 'iPhone 14', 'iPhone 13 Pro Max', 'iPhone 13', 'iPhone 12 Pro Max', 'iPhone 11', 'iPhone XS Max'] },
+      { id: 'Samsung', name: 'Samsung', icon: 'S', models: ['Galaxy S24 Ultra', 'Galaxy S24+', 'Galaxy S23 Ultra', 'Galaxy S22 Ultra', 'Galaxy A55 5G', 'Galaxy A54 5G', 'Galaxy A34 5G', 'Galaxy A24', 'Galaxy A15', 'Galaxy Note 20 Ultra'] },
+      { id: 'Xiaomi', name: 'Xiaomi', icon: 'Mi', models: ['Xiaomi 14 Ultra', 'Redmi Note 13 Pro+', 'Redmi Note 13', 'Redmi Note 12 Pro', 'Poco X6 Pro', 'Poco F5', 'Redmi 13C'] },
+      { id: 'Huawei', name: 'Huawei', icon: 'HW', models: ['Pura 70 Ultra', 'Mate 60 Pro', 'Nova 12s', 'Nova 11i', 'Y9a', 'P30 Pro'] },
+      { id: 'Honor', name: 'Honor', icon: 'HN', models: ['Honor Magic 6 Pro', 'Honor X9b', 'Honor X8b', 'Honor 90', 'Honor X7b'] },
+      { id: 'Oppo', name: 'Oppo', icon: 'OP', models: ['Reno 11 Pro', 'Reno 10', 'A98 5G', 'A78', 'A58', 'A18'] },
+      { id: 'Realme', name: 'Realme', icon: 'RM', models: ['Realme 12 Pro+', 'Realme 11 Pro', 'Realme C67', 'Realme C55', 'Realme C53'] },
+      { id: 'Infinix', name: 'Infinix', icon: 'IN', models: ['Note 40 Pro', 'Note 30 Pro', 'Hot 40 Pro', 'Hot 30', 'Smart 8'] },
+      { id: 'Tecno', name: 'Tecno', icon: 'TC', models: ['Camon 30 Pro', 'Camon 20 Pro', 'Spark 20 Pro+', 'Pova 6 Pro', 'Spark 10C'] },
+      { id: 'Vivo', name: 'Vivo', icon: 'VV', models: ['V30 Pro', 'V29', 'Y36', 'Y27', 'Y17s'] },
+      { id: 'OnePlus', name: 'OnePlus', icon: '1+', models: ['OnePlus 12', 'OnePlus 11', 'OnePlus Nord 3', 'OnePlus Nord CE 3'] }
+    ];
+
+    const MAINTENANCE_TOOLS = [
+      { id: 'tool-1', category: 'أدوات الصيانة', brand: 'Sugon', model: '8610DX', name: 'محطة لحام وهوت إير رقمية Sugon 8610DX', quality: 'احترافي أصلي', priceUSD: 145, warranty: '6 أشهر' },
+      { id: 'tool-2', category: 'أدوات الصيانة', brand: 'Mechanic', model: '4K HDMI', name: 'مايكروسكوب إلكتروني ثنائي العدسة 4K للصيانة', quality: 'دقة عالية', priceUSD: 210, warranty: '6 أشهر' },
+      { id: 'tool-3', category: 'أدوات الصيانة', brand: 'Sunshine', model: '3005D', name: 'جهاز باور سبلاي رقمي 30V 5A لفحص البوردات', quality: 'وكالة', priceUSD: 58, warranty: '6 أشهر' },
+      { id: 'tool-4', category: 'أدوات الصيانة', brand: 'Qianli', model: '115-in-1', name: 'طقم مفكات صيانة مغناطيسي دقيق 115 قطعة', quality: 'فولاذ S2', priceUSD: 19, warranty: 'ضمان استبدال' },
+      { id: 'tool-5', category: 'أدوات الصيانة', brand: 'TBK', model: 'Separator', name: 'جهاز تسخين وفصل الشاشات والباغات', quality: 'حرارة ثابتة', priceUSD: 45, warranty: '6 أشهر' },
+      { id: 'tool-6', category: 'أدوات الصيانة', brand: 'Relife', model: 'RL-401', name: 'مادة لاصقة للشاشات T-7000 / B-7000 أصلية', quality: 'أصلي', priceUSD: 4, warranty: 'ضمان جودة' }
+    ];
+
+    function readStore(key, fallback) {
+      try {
+        const raw = localStorage.getItem(key);
+        return raw ? JSON.parse(raw) : fallback;
+      } catch (_) {
+        return fallback;
+      }
+    }
+
+    function writeStore(key, value) {
+      try {
+        localStorage.setItem(key, JSON.stringify(value));
+      } catch (_) {}
+    }
+
+    if (!localStorage.getItem('daman_admin_creds')) {
+      writeStore('daman_admin_creds', { username: 'admin', password: '123', whatsapp: DEFAULT_WHATSAPP });
+    }
+    if (!localStorage.getItem('daman_registered_customers')) {
+      writeStore('daman_registered_customers', []);
+    }
+    if (!localStorage.getItem('daman_extra_products')) {
+      writeStore('daman_extra_products', []);
+    }
+    if (!localStorage.getItem('daman_repair_tickets')) {
+      writeStore('daman_repair_tickets', [
+        { id: '1001', customer: 'علي الكعبي', phone: '07801112233', device: 'iPhone 14 Pro Max', issue: 'تبديل شاشة أصلية', stage: 4, costUSD: 185, notes: 'الجهاز يعمل بكفاءة 100% وتم تفعيل الضمان.' },
+        { id: '1002', customer: 'نور الهدى', phone: '07714445566', device: 'Galaxy S23 Ultra', issue: 'تبديل فلات شحن', stage: 3, costUSD: 32, notes: 'تم تركيب فلات الشحن السريع وجارٍ اختبار الشحن.' },
+        { id: '1003', customer: 'حيدر الموسوي', phone: '07829998877', device: 'Redmi Note 13 Pro+', issue: 'تبديل بطارية وكالة', stage: 2, costUSD: 24, notes: 'قيد فحص كفاءة البطارية والدوائر.' }
+      ]);
+    }
+
+    let currentSession = readStore('daman_current_session', null);
+
+    function showToast(msg, type = 'info') {
+      const box = document.getElementById('toastContainer');
+      const colors = {
+        success: 'bg-emerald-600 text-white',
+        error: 'bg-rose-700 text-white',
+        info: 'bg-slate-900 text-amber-400 border border-amber-500/30'
+      };
+      const el = document.createElement('div');
+      el.className = `pointer-events-auto px-4 py-3 rounded-2xl shadow-xl text-xs font-bold ${colors[type] || colors.info}`;
+      el.textContent = msg;
+      box.appendChild(el);
+      setTimeout(() => el.remove(), 3200);
+    }
+
+    function toggleTheme() {
+      const html = document.documentElement;
+      html.classList.toggle('dark');
+      document.getElementById('themeBtn').textContent = html.classList.contains('dark') ? '☀️' : '🌙';
+    }
+
+    function formatMoney(usd) {
+      if (currency === 'USD') return `$${Number(usd).toLocaleString()}`;
+      return `${Math.round(Number(usd) * USD_TO_IQD).toLocaleString()} د.ع`;
+    }
+
+    function toggleCurrency() {
+      currency = currency === 'IQD' ? 'USD' : 'IQD';
+      document.getElementById('currencyBtn').textContent = currency === 'IQD' ? 'IQD د.ع' : 'USD $';
+      renderProducts();
+      renderCart();
+      const activeTicketId = document.getElementById('resTicketId').textContent.replace('#', '');
+      if (!document.getElementById('trackerResult').classList.contains('hidden') && activeTicketId) {
+        displayTicketById(activeTicketId);
+      }
+    }
+
+    function toggleMobileMenu() {
+      document.getElementById('mobileMenu').classList.toggle('hidden');
+    }
+
+    function openModal(id) {
+      document.getElementById(id).classList.add('active');
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.remove('active');
+    }
+
+    function toggleElectronicPaymentBox() {
+      const method = document.getElementById('cartPaymentMethod').value;
+      const box = document.getElementById('electronicPaymentBox');
+      if (method.includes('الإلكتروني')) {
+        box.classList.remove('hidden');
+      } else {
+        box.classList.add('hidden');
+      }
+    }
+
+    function updateSessionUI() {
+      const adminBtn = document.getElementById('adminHeaderBtn');
+      const authLabel = document.getElementById('authNavLabel');
+
+      if (currentSession && currentSession.role === 'admin') {
+        adminBtn.classList.remove('hidden');
+        adminBtn.classList.add('flex');
+        authLabel.textContent = `خروج (${currentSession.username})`;
+      } else if (currentSession && currentSession.role === 'customer') {
+        adminBtn.classList.add('hidden');
+        adminBtn.classList.remove('flex');
+        authLabel.textContent = `خروج (${currentSession.name})`;
+        document.getElementById('bookName').value = currentSession.name;
+        document.getElementById('bookPhone').value = currentSession.phone;
+        document.getElementById('cartCustomerName').value = currentSession.name;
+        document.getElementById('cartCustomerPhone').value = currentSession.phone;
+      } else {
+        adminBtn.classList.add('hidden');
+        adminBtn.classList.remove('flex');
+        authLabel.textContent = 'تسجيل الدخول';
+      }
+    }
+
+    function handleAuthButtonClick() {
+      if (currentSession) {
+        currentSession = null;
+        localStorage.removeItem('daman_current_session');
+        updateSessionUI();
+        showToast('تم تسجيل الخروج بنجاح', 'info');
+      } else {
+        openModal('loginModal');
+      }
+    }
+
+    function switchAuthMode(mode) {
+      const loginForm = document.getElementById('loginForm');
+      const regForm = document.getElementById('registerForm');
+      const tabLogin = document.getElementById('tabLogin');
+      const tabReg = document.getElementById('tabRegister');
+
+      if (mode === 'login') {
+        loginForm.classList.remove('hidden');
+        regForm.classList.add('hidden');
+        tabLogin.className = 'flex-1 py-2.5 rounded-xl bg-amber-500 text-slate-950 font-black text-xs transition';
+        tabReg.className = 'flex-1 py-2.5 rounded-xl text-slate-600 dark:text-slate-300 font-bold text-xs transition';
+      } else {
+        loginForm.classList.add('hidden');
+        regForm.classList.remove('hidden');
+        tabReg.className = 'flex-1 py-2.5 rounded-xl bg-emerald-600 text-white font-black text-xs transition';
+        tabLogin.className = 'flex-1 py-2.5 rounded-xl text-slate-600 dark:text-slate-300 font-bold text-xs transition';
+      }
+    }
+
+    function handleLoginSubmit(e) {
+      e.preventDefault();
+      const u = document.getElementById('loginUser').value.trim();
+      const p = document.getElementById('loginPass').value.trim();
+
+      const adminCreds = readStore('daman_admin_creds', { username: 'admin', password: '123', whatsapp: DEFAULT_WHATSAPP });
+      if (u === adminCreds.username && p === adminCreds.password) {
+        currentSession = { role: 'admin', username: adminCreds.username };
+        writeStore('daman_current_session', currentSession);
+        updateSessionUI();
+        closeModal('loginModal');
+        showToast('مرحباً بك في لوحة إدارة الضمان', 'success');
+        openAdminDashboard();
+        return;
+      }
+
+      const customers = readStore('daman_registered_customers', []);
+      const found = customers.find(c => (c.phone === u || c.email === u || c.name === u) && c.password === p);
+      if (found) {
+        currentSession = { role: 'customer', ...found };
+        writeStore('daman_current_session', currentSession);
+        updateSessionUI();
+        closeModal('loginModal');
+        showToast(`أهلاً بك يا ${found.name}!`, 'success');
+      } else {
+        showToast('بيانات الدخول غير صحيحة', 'error');
+      }
+    }
+
+    function handleRegisterSubmit(e) {
+      e.preventDefault();
+      const name = document.getElementById('regName').value.trim();
+      const phone = document.getElementById('regPhone').value.trim();
+      const email = document.getElementById('regEmail').value.trim() || 'غير محدد';
+      const password = document.getElementById('regPass').value.trim();
+
+      const customers = readStore('daman_registered_customers', []);
+      if (customers.some(c => c.phone === phone)) {
+        showToast('رقم الهاتف مسجل مسبقاً', 'error');
+        return;
+      }
+
+      const newCust = {
+        id: 'Z-' + Date.now().toString().slice(-4),
+        name,
+        phone,
+        email,
+        password,
+        createdAt: new Date().toLocaleString('ar-IQ')
+      };
+
+      customers.push(newCust);
+      writeStore('daman_registered_customers', customers);
+
+      currentSession = { role: 'customer', ...newCust };
+      writeStore('daman_current_session', currentSession);
+      updateSessionUI();
+      closeModal('loginModal');
+      showToast('تم إنشاء حسابك وإضافتك إلى سجل الزبائن', 'success');
+    }
+
+    function selectMainCategoryAndScroll(cat) {
+      setMainCategory(cat);
+      document.getElementById('store').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function setMainCategory(cat) {
+      currentCategory = cat;
+      selectedModel = 'all';
+
+      document.querySelectorAll('.cat-tab-btn').forEach(btn => {
+        const isActive = btn.dataset.cat === cat;
+        btn.className = isActive
+          ? 'cat-tab-btn p-4 sm:p-5 rounded-2xl border-2 border-amber-500 bg-amber-500/10 text-amber-500 text-right transition-all flex items-center gap-3.5 shadow-lg'
+          : 'cat-tab-btn p-4 sm:p-5 rounded-2xl border-2 border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 text-right transition-all flex items-center gap-3.5 hover:border-amber-500/50';
+      });
+
+      const selectorPanel = document.getElementById('brandModelSelectorPanel');
+      if (cat === 'أدوات الصيانة') {
+        selectorPanel.classList.add('hidden');
+      } else {
+        selectorPanel.classList.remove('hidden');
+        renderBrandButtons();
+        renderModelsSubPanel();
+      }
+      renderProducts();
+    }
+
+    function renderBrandButtons() {
+      const container = document.getElementById('brandFilters');
+      container.innerHTML = MIDDLE_EAST_BRANDS.map(brand => {
+        const active = selectedBrand === brand.id;
+        return `
+          <button type="button" onclick="selectBrand('${brand.id}')" class="p-2.5 rounded-xl border text-center transition flex flex-col items-center justify-center gap-1 ${
+            active
+              ? 'border-amber-500 bg-amber-500 text-slate-950 font-black shadow'
+              : 'border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900 hover:border-amber-500/60 font-bold'
+          }">
+            <span class="text-sm font-black">${brand.icon}</span>
+            <span class="text-[11px]">${brand.name}</span>
+          </button>
+        `;
+      }).join('');
+
+      const brandObj = MIDDLE_EAST_BRANDS.find(b => b.id === selectedBrand);
+      document.getElementById('selectedBrandLabel').textContent = `الشركة المحددة: ${brandObj ? brandObj.name : 'الكل'}`;
+    }
+
+    function selectBrand(brandId) {
+      selectedBrand = brandId;
+      selectedModel = 'all';
+      document.getElementById('modelQuickSearch').value = '';
+      renderBrandButtons();
+      renderModelsSubPanel();
+      renderProducts();
+    }
+
+    function renderModelsSubPanel() {
+      const subPanel = document.getElementById('modelsSubPanel');
+      const brandObj = MIDDLE_EAST_BRANDS.find(b => b.id === selectedBrand);
+
+      if (!brandObj || brandObj.id === 'all') {
+        subPanel.classList.add('hidden');
+        return;
+      }
+
+      subPanel.classList.remove('hidden');
+      document.getElementById('modelsPanelTitle').textContent = `موديلات هواتف ${brandObj.name} المتوفرة:`;
+
+      const dropdown = document.getElementById('modelDropdown');
+      dropdown.innerHTML = `<option value="all">جميع موديلات ${brandObj.name}</option>` +
+        brandObj.models.map(m => `<option value="${m}" ${selectedModel === m ? 'selected' : ''}>${m}</option>`).join('');
+
+      filterModelsList();
+    }
+
+    function filterModelsList() {
+      const brandObj = MIDDLE_EAST_BRANDS.find(b => b.id === selectedBrand);
+      if (!brandObj || !brandObj.models) return;
+      const q = document.getElementById('modelQuickSearch').value.trim().toLowerCase();
+      const filtered = brandObj.models.filter(m => m.toLowerCase().includes(q));
+
+      const chips = document.getElementById('modelsChipsContainer');
+      chips.innerHTML = filtered.map(m => {
+        const active = selectedModel === m;
+        return `
+          <button type="button" onclick="selectPhoneModel('${m.replace(/'/g, "\\'")}')" class="px-3 py-1.5 rounded-xl text-xs font-bold border transition ${
+            active
+              ? 'bg-amber-500 text-slate-950 border-amber-500 font-black'
+              : 'bg-slate-100 dark:bg-slate-900 border-slate-200 dark:border-slate-800 hover:border-amber-500'
+          }">${m}</button>
+        `;
+      }).join('');
+    }
+
+    function selectPhoneModel(modelName) {
+      selectedModel = modelName;
+      document.getElementById('modelDropdown').value = modelName;
+      filterModelsList();
+      renderProducts();
+    }
+
+    function resetBrandAndModel() {
+      selectedBrand = 'all';
+      selectedModel = 'all';
+      renderBrandButtons();
+      renderModelsSubPanel();
+      renderProducts();
+    }
+
+    function buildCatalogItems() {
+      const extra = readStore('daman_extra_products', []);
+      if (currentCategory === 'أدوات الصيانة') {
+        return [...extra.filter(p => p.category === 'أدوات الصيانة'), ...MAINTENANCE_TOOLS];
+      }
+
+      const generated = [];
+      const brandsToUse = selectedBrand === 'all'
+        ? MIDDLE_EAST_BRANDS.filter(b => b.id !== 'all')
+        : MIDDLE_EAST_BRANDS.filter(b => b.id === selectedBrand);
+
+      brandsToUse.forEach(brand => {
+        const modelsToUse = selectedModel === 'all'
+          ? brand.models
+          : brand.models.filter(m => m === selectedModel);
+
+        modelsToUse.forEach(model => {
+          if (currentCategory === 'شاشات') {
+            generated.push({
+              id: `scr-${brand.id}-${model}`,
+              category: 'شاشات',
+              brand: brand.name,
+              model,
+              name: `شاشة ${model} أصلية وكالة (OLED/AMOLED)`,
+              quality: 'أصلي 100%',
+              priceUSD: 95,
+              warranty: '6 أشهر'
+            });
+            generated.push({
+              id: `scr-aaa-${brand.id}-${model}`,
+              category: 'شاشات',
+              brand: brand.name,
+              model,
+              name: `شاشة ${model} درجة أولى (AAA+)`,
+              quality: 'درجة أولى',
+              priceUSD: 38,
+              warranty: '3 أشهر'
+            });
+          } else if (currentCategory === 'فلاتات شحن') {
+            generated.push({
+              id: `chg-${brand.id}-${model}`,
+              category: 'فلاتات شحن',
+              brand: brand.name,
+              model,
+              name: `فلات شحن كامل ${model} يدعم الشحن السريع`,
+              quality: 'أصلي مع IC شحن',
+              priceUSD: 14,
+              warranty: '3 أشهر'
+            });
+          } else if (currentCategory === 'بطاريات') {
+            generated.push({
+              id: `bat-${brand.id}-${model}`,
+              category: 'بطاريات',
+              brand: brand.name,
+              model,
+              name: `بطارية ${model} أصلية وكالة سعة كاملة`,
+              quality: 'أصلي 100%',
+              priceUSD: 22,
+              warranty: '6 أشهر'
+            });
+          }
+        });
+      });
+
+      return [...extra.filter(p => p.category === currentCategory), ...generated];
+    }
+
+    function renderProducts() {
+      const grid = document.getElementById('productsGrid');
+      const searchVal = document.getElementById('storeSearch').value.trim().toLowerCase();
+
+      let items = buildCatalogItems();
+      if (searchVal) {
+        items = items.filter(i =>
+          i.name.toLowerCase().includes(searchVal) ||
+          i.model.toLowerCase().includes(searchVal) ||
+          i.brand.toLowerCase().includes(searchVal)
+        );
+      }
+
+      if (items.length === 0) {
+        grid.innerHTML = `<div class="sm:col-span-2 lg:col-span-3 text-center py-12 text-slate-400 font-bold">لا توجد منتجات مطابقة لبحثك حالياً.</div>`;
+        return;
+      }
+
+      const shown = items.slice(0, 24);
+      grid.innerHTML = shown.map(item => `
+        <div class="rounded-3xl bg-white dark:bg-slate-950 border border-slate-200 dark:border-slate-800 p-5 flex flex-col justify-between shadow-sm hover:border-amber-500/60 transition">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="px-2.5 py-1 rounded-lg bg-amber-500/15 text-amber-500 text-[11px] font-black">${item.quality}</span>
+              <span class="text-[11px] text-slate-400 font-bold">ضمان: ${item.warranty}</span>
+            </div>
+            <h4 class="font-extrabold text-sm sm:text-base leading-snug">${item.name}</h4>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">الشركة: ${item.brand} • الموديل: ${item.model}</p>
+          </div>
+
+          <div class="mt-5 pt-4 border-t border-slate-100 dark:border-slate-800/80 flex items-center justify-between">
+            <span class="text-base sm:text-lg font-black text-amber-500">${formatMoney(item.priceUSD)}</span>
+            <button type="button" onclick="addItemToCart('${item.id.replace(/'/g, "\\'")}', '${item.name.replace(/'/g, "\\'")}', ${item.priceUSD})"
+              class="px-4 py-2 rounded-xl bg-slate-900 dark:bg-amber-500 text-white dark:text-slate-950 font-black text-xs hover:opacity-90 transition">
+              + أضف للسلة
+            </button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function handleSearchInput() {
+      renderProducts();
+    }
+
+    // ================== السلة + الدفع الإلكتروني + الواتساب + الفاتورة ==================
+    function addItemToCart(id, name, priceUSD) {
+      const existing = cart.find(i => i.id === id);
+      if (existing) existing.qty += 1;
+      else cart.push({ id, name, priceUSD, qty: 1 });
+      updateCartBadge();
+      renderCart();
+      showToast('تمت إضافة المنتج إلى السلة', 'success');
+    }
+
+    function updateCartBadge() {
+      const count = cart.reduce((sum, i) => sum + i.qty, 0);
+      document.getElementById('cartBadge').textContent = count;
+    }
+
+    function changeCartQty(index, delta) {
+      cart[index].qty += delta;
+      if (cart[index].qty <= 0) cart.splice(index, 1);
+      updateCartBadge();
+      renderCart();
+    }
+
+    function renderCart() {
+      const container = document.getElementById('cartItemsContainer');
+      const totalEl = document.getElementById('cartTotalDisplay');
+
+      if (cart.length === 0) {
+        container.innerHTML = `<div class="text-center py-8 text-slate-400 text-xs font-bold">السلة فارغة حالياً</div>`;
+        totalEl.textContent = formatMoney(0);
+        return;
+      }
+
+      let totalUSD = 0;
+      container.innerHTML = cart.map((item, idx) => {
+        const lineUSD = item.priceUSD * item.qty;
+        totalUSD += lineUSD;
+        return `
+          <div class="flex items-center justify-between gap-2 p-3 rounded-2xl bg-slate-100 dark:bg-slate-900 text-xs">
+            <div>
+              <div class="font-bold">${item.name}</div>
+              <div class="text-slate-400 mt-0.5">سعر القطعة: ${formatMoney(item.priceUSD)} • المجموع: <span class="text-amber-500 font-black">${formatMoney(lineUSD)}</span></div>
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <button type="button" onclick="changeCartQty(${idx}, -1)" class="w-6 h-6 rounded-lg bg-slate-200 dark:bg-slate-800 font-black">-</button>
+              <span class="font-black px-1">${item.qty}</span>
+              <button type="button" onclick="changeCartQty(${idx}, 1)" class="w-6 h-6 rounded-lg bg-slate-200 dark:bg-slate-800 font-black">+</button>
+              <button type="button" onclick="removeCartItem(${idx})" class="text-rose-500 font-bold px-1.5">✕</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+      totalEl.textContent = formatMoney(totalUSD);
+    }
+
+    function removeCartItem(index) {
+      cart.splice(index, 1);
+      updateCartBadge();
+      renderCart();
+    }
+
+    function checkoutCart() {
+      if (cart.length === 0) {
+        showToast('السلة فارغة!', 'error');
+        return;
+      }
+
+      const name = document.getElementById('cartCustomerName').value.trim();
+      const phone = document.getElementById('cartCustomerPhone').value.trim();
+      const address = document.getElementById('cartCustomerAddress').value.trim();
+      const paymentMethod = document.getElementById('cartPaymentMethod').value;
+      const epayProvider = document.getElementById('epayProvider').value;
+      const epayRef = document.getElementById('epayRef').value.trim();
+
+      if (!name || !phone || !address) {
+        showToast('يرجى إدخال اسم الزبون ورقم الهاتف والعنوان', 'error');
+        return;
+      }
+
+      let paymentSummary = paymentMethod;
+      if (paymentMethod.includes('الإلكتروني')) {
+        paymentSummary = `${epayProvider}${epayRef ? ' (مرجع: ' + epayRef + ')' : ''}`;
+      }
+
+      const invCode = `INV-${Math.floor(1000 + Math.random() * 9000)}`;
+      const dateStr = new Date().toLocaleString('ar-IQ');
+
+      let totalUSD = 0;
+      const rowsHtml = cart.map(item => {
+        const sub = item.priceUSD * item.qty;
+        totalUSD += sub;
+        return `
+          <tr class="border-b">
+            <td class="py-2 font-bold">${item.name}</td>
+            <td class="text-center">${formatMoney(item.priceUSD)}</td>
+            <td class="text-center font-bold">${item.qty}</td>
+            <td class="text-left font-black">${formatMoney(sub)}</td>
+          </tr>
+        `;
+      }).join('');
+
+      document.getElementById('invIdText').textContent = `فاتورة #${invCode}`;
+      document.getElementById('invDateText').textContent = dateStr;
+      document.getElementById('invClientName').textContent = name;
+      document.getElementById('invClientPhone').textContent = phone;
+      document.getElementById('invClientAddress').textContent = address;
+      document.getElementById('invPaymentMethod').textContent = paymentSummary;
+      document.getElementById('invLinesContainer').innerHTML = `
+        <table class="w-full text-right border-collapse">
+          <thead>
+            <tr class="border-b-2 border-slate-300">
+              <th class="py-1.5">المادة</th>
+              <th class="text-center">السعر</th>
+              <th class="text-center">العدد</th>
+              <th class="text-left">المجموع</th>
+            </tr>
+          </thead>
+          <tbody>${rowsHtml}</tbody>
+        </table>
+        <div class="mt-3 text-left font-black text-base text-rose-900">المجموع الكلي: ${formatMoney(totalUSD)}</div>
+      `;
+
+      const adminCreds = readStore('daman_admin_creds', { whatsapp: DEFAULT_WHATSAPP });
+      const waNumber = (adminCreds.whatsapp || DEFAULT_WHATSAPP).replace(/[^\d]/g, '');
+
+      const itemsLines = cart.map((item, i) => {
+        const sub = item.priceUSD * item.qty;
+        return `${i + 1}. ${item.name}\n   السعر: ${formatMoney(item.priceUSD)} | العدد: ${item.qty} | المجموع: ${formatMoney(sub)}`;
+      }).join('\n');
+
+      const waMessage = [
+        `📦 *طلب جديد من الضمان لصيانة الموبايل*`,
+        `رقم الفاتورة: #${invCode}`,
+        `👤 اسم الزبون: ${name}`,
+        `📞 رقم الهاتف: ${phone}`,
+        `📍 العنوان: ${address}`,
+        `💳 طريقة الدفع: ${paymentSummary}`,
+        `------------------`,
+        `🛒 *المواد المطلوبة:*`,
+        itemsLines,
+        `------------------`,
+        `💰 *المجموع الكلي: ${formatMoney(totalUSD)}*`
+      ].join('\n');
+
+      const waUrl = `https://wa.me/${waNumber}?text=${encodeURIComponent(waMessage)}`;
+      document.getElementById('invWhatsappLink').href = waUrl;
+
+      cart = [];
+      updateCartBadge();
+      renderCart();
+      closeModal('cartModal');
+      openModal('invoiceModal');
+      window.open(waUrl, '_blank', 'noopener,noreferrer');
+      showToast('تم عرض الفاتورة وتجهيز إرسال الطلب إلى الواتساب', 'success');
+    }
+
+    // ================== تتبع وحجز الصيانة ==================
+    function quickTrack(code) {
+      document.getElementById('trackInput').value = code;
+      displayTicketById(code);
+    }
+
+    function handleTrackRepair(e) {
+      e.preventDefault();
+      const code = document.getElementById('trackInput').value.trim().replace('#', '');
+      displayTicketById(code);
+    }
+
+    function displayTicketById(code) {
+      const tickets = readStore('daman_repair_tickets', []);
+      const ticket = tickets.find(t => t.id === code);
+      const box = document.getElementById('trackerResult');
+
+      if (!ticket) {
+        box.classList.add('hidden');
+        showToast('لم يتم العثور على وصل بهذا الرقم', 'error');
+        return;
+      }
+
+      lastTicketData = ticket;
+      box.classList.remove('hidden');
+      document.getElementById('resTicketId').textContent = `#${ticket.id}`;
+      document.getElementById('resDevice').textContent = ticket.device;
+      document.getElementById('resCustomer').textContent = ticket.customer;
+      document.getElementById('resIssue').textContent = ticket.issue;
+      document.getElementById('resCost').textContent = formatMoney(ticket.costUSD);
+      document.getElementById('resNotes').textContent = `ملاحظة الفني: ${ticket.notes}`;
+
+      for (let i = 1; i <= 4; i++) {
+        const el = document.getElementById(`step${i}`);
+        const icon = el.querySelector('.step-icon');
+        if (i <= ticket.stage) {
+          el.className = 'step-item flex flex-col items-center text-center p-4 rounded-2xl border-2 border-emerald-500 bg-emerald-500/10 transition';
+          icon.className = 'w-12 h-12 rounded-full flex items-center justify-center text-lg mb-3 step-icon bg-emerald-500 text-slate-950 font-black';
+        } else {
+          el.className = 'step-item flex flex-col items-center text-center p-4 rounded-2xl border border-slate-200 dark:border-slate-800 opacity-60 transition';
+          icon.className = 'w-12 h-12 rounded-full flex items-center justify-center text-lg mb-3 step-icon bg-slate-200 dark:bg-slate-800 text-slate-400';
+        }
+      }
+    }
+
+    function openInvoiceForTicket() {
+      if (!lastTicketData) return;
+      document.getElementById('invIdText').textContent = `وصل صيانة #${lastTicketData.id}`;
+      document.getElementById('invDateText').textContent = new Date().toLocaleDateString('ar-IQ');
+      document.getElementById('invClientName').textContent = lastTicketData.customer;
+      document.getElementById('invClientPhone').textContent = lastTicketData.phone;
+      document.getElementById('invClientAddress').textContent = 'مركز الضمان لصيانة الموبايل';
+      document.getElementById('invPaymentMethod').textContent = 'حسب الاتفاق بعد الفحص';
+      document.getElementById('invLinesContainer').innerHTML = `
+        <div class="p-3 rounded-xl bg-slate-50 border space-y-1">
+          <div><strong>الجهاز:</strong> ${lastTicketData.device}</div>
+          <div><strong>الخدمة / العطل:</strong> ${lastTicketData.issue}</div>
+          <div class="text-sm font-black text-rose-900 pt-2">التكلفة: ${formatMoney(lastTicketData.costUSD)}</div>
+        </div>
+      `;
+      document.getElementById('invWhatsappLink').href = '#tracker';
+      openModal('invoiceModal');
+    }
+
+    function handleBookingSubmit(e) {
+      e.preventDefault();
+      const tickets = readStore('daman_repair_tickets', []);
+      const newId = String(1001 + tickets.length);
+      const newTicket = {
+        id: newId,
+        customer: document.getElementById('bookName').value.trim(),
+        phone: document.getElementById('bookPhone').value.trim(),
+        device: document.getElementById('bookDevice').value.trim(),
+        issue: document.getElementById('bookIssue').value,
+        stage: 1,
+        costUSD: 0,
+        notes: document.getElementById('bookNotes').value.trim() || 'تم استلام طلب الحجز بانتظار إحضار الجهاز.'
+      };
+      tickets.push(newTicket);
+      writeStore('daman_repair_tickets', tickets);
+      e.target.reset();
+      updateSessionUI();
+      showToast(`تم الحجز! رقم الوصل الخاص بك هو #${newId}`, 'success');
+      quickTrack(newId);
+      document.getElementById('tracker').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    // ================== لوحة الإدارة ==================
+    function openAdminDashboard() {
+      if (!currentSession || currentSession.role !== 'admin') {
+        openModal('loginModal');
+        return;
+      }
+      openModal('adminModal');
+      renderAdminTab('customers');
+    }
+
+    function renderAdminTab(tabName) {
+      document.querySelectorAll('.adm-tab-btn').forEach(btn => {
+        btn.className = 'adm-tab-btn px-4 py-2 rounded-xl bg-slate-100 dark:bg-slate-900 whitespace-nowrap';
+      });
+      document.getElementById(`admTab-${tabName}`).className = 'adm-tab-btn px-4 py-2 rounded-xl bg-amber-500 text-slate-950 font-black whitespace-nowrap';
+
+      const body = document.getElementById('adminTabBody');
+
+      if (tabName === 'customers') {
+        const customers = readStore('daman_registered_customers', []);
+        body.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h4 class="font-black text-sm">عدد الزبائن المسجلين: ${customers.length}</h4>
+            <button type="button" onclick="exportCustomersToCSV()" class="px-3.5 py-2 rounded-xl bg-emerald-600 text-white text-xs font-bold">
+              📥 تصدير ملف CSV
+            </button>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-right text-xs border-collapse">
+              <thead>
+                <tr class="bg-slate-100 dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800">
+                  <th class="p-3">المعرف</th>
+                  <th class="p-3">الاسم</th>
+                  <th class="p-3">رقم الهاتف</th>
+                  <th class="p-3">البريد</th>
+                  <th class="p-3">تاريخ التسجيل</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${customers.length === 0
+                  ? `<tr><td colspan="5" class="p-6 text-center text-slate-400">لا يوجد زبائن مسجلون بعد</td></tr>`
+                  : customers.map(c => `
+                    <tr class="border-b border-slate-100 dark:border-slate-800/60">
+                      <td class="p-3 font-bold">${c.id}</td>
+                      <td class="p-3 font-black text-amber-500">${c.name}</td>
+                      <td class="p-3" dir="ltr">${c.phone}</td>
+                      <td class="p-3">${c.email}</td>
+                      <td class="p-3 text-slate-400">${c.createdAt}</td>
+                    </tr>
+                  `).join('')
+                }
+              </tbody>
+            </table>
+          </div>
+        `;
+      }
+
+      if (tabName === 'repairs') {
+        const tickets = readStore('daman_repair_tickets', []);
+        body.innerHTML = `
+          <div class="space-y-3">
+            ${tickets.map((t, idx) => `
+              <div class="p-4 rounded-2xl bg-slate-100 dark:bg-slate-900 flex flex-wrap items-center justify-between gap-3 text-xs">
+                <div>
+                  <div class="font-black text-sm text-amber-500">وصل #${t.id} — ${t.device}</div>
+                  <div class="text-slate-500 dark:text-slate-400 mt-0.5">الزبون: ${t.customer} (${t.phone}) | العطل: ${t.issue}</div>
+                </div>
+                <div class="flex items-center gap-2">
+                  <select onchange="updateTicketStage(${idx}, Number(this.value))" class="px-3 py-2 rounded-xl bg-white dark:bg-slate-950 border border-slate-300 dark:border-slate-700 font-bold">
+                    <option value="1" ${t.stage === 1 ? 'selected' : ''}>1. تم الاستلام</option>
+                    <option value="2" ${t.stage === 2 ? 'selected' : ''}>2. قيد الفحص</option>
+                    <option value="3" ${t.stage === 3 ? 'selected' : ''}>3. تم تبديل القطعة</option>
+                    <option value="4" ${t.stage === 4 ? 'selected' : ''}>4. جاهز للاستلام</option>
+                  </select>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        `;
+      }
+
+      if (tabName === 'products') {
+        body.innerHTML = `
+          <form onsubmit="addExtraProduct(event)" class="max-w-lg space-y-3 text-xs">
+            <h4 class="font-black text-sm">إضافة قطعة غيار أو أداة صيانة جديدة:</h4>
+            <select id="extraCat" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-300 dark:border-slate-800 font-bold">
+              <option value="شاشات">شاشات</option>
+              <option value="فلاتات شحن">فلاتات شحن</option>
+              <option value="بطاريات">بطاريات</option>
+              <option value="أدوات الصيانة">أدوات الصيانة</option>
+            </select>
+            <input type="text" id="extraBrand" required placeholder="الشركة (مثل: Apple أو Sugon)" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-300 dark:border-slate-800" />
+            <input type="text" id="extraModel" required placeholder="الموديل (مثل: iPhone 15 Pro أو 8610DX)" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-300 dark:border-slate-800" />
+            <input type="text" id="extraName" required placeholder="اسم المنتج الكامل" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-300 dark:border-slate-800" />
+            <input type="number" id="extraPrice" required placeholder="السعر بالدولار ($)" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-300 dark:border-slate-800" />
+            <button type="submit" class="px-5 py-2.5 rounded-xl bg-amber-500 text-slate-950 font-black">حفظ المنتج</button>
+          </form>
+        `;
+      }
+
+      if (tabName === 'settings') {
+        const creds = readStore('daman_admin_creds', { username: 'admin', password: '123', whatsapp: DEFAULT_WHATSAPP });
+        body.innerHTML = `
+          <form onsubmit="saveAdminCreds(event)" class="max-w-md space-y-3 text-xs">
+            <h4 class="font-black text-sm">إعدادات دخول المدير ورقم الواتساب:</h4>
+            <div>
+              <label class="block font-bold mb-1">اسم المستخدم</label>
+              <input type="text" id="admUserInput" value="${creds.username}" required class="w-full px-3.5 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-300 dark:border-slate-800" />
+            </div>
+            <div>
+              <label class="block font-bold mb-1">كلمة المرور</label>
+              <input type="text" id="admPassInput" value="${creds.password}" required class="w-full px-3.5 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-300 dark:border-slate-800" />
+            </div>
+            <div>
+              <label class="block font-bold mb-1">رقم واتساب الموقع (بصيغة دولية بدون + مثل: 9647800000000)</label>
+              <input type="text" id="admWhatsappInput" value="${creds.whatsapp || DEFAULT_WHATSAPP}" required class="w-full px-3.5 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-300 dark:border-slate-800" dir="ltr" />
+            </div>
+            <button type="submit" class="px-5 py-2.5 rounded-xl bg-amber-500 text-slate-950 font-black">حفظ التغييرات</button>
+          </form>
+        `;
+      }
+    }
+
+    function updateTicketStage(idx, stage) {
+      const tickets = readStore('daman_repair_tickets', []);
+      tickets[idx].stage = stage;
+      writeStore('daman_repair_tickets', tickets);
+      showToast('تم تحديث مرحلة الصيانة', 'success');
+    }
+
+    function addExtraProduct(e) {
+      e.preventDefault();
+      const list = readStore('daman_extra_products', []);
+      list.unshift({
+        id: 'extra-' + Date.now(),
+        category: document.getElementById('extraCat').value,
+        brand: document.getElementById('extraBrand').value.trim(),
+        model: document.getElementById('extraModel').value.trim(),
+        name: document.getElementById('extraName').value.trim(),
+        quality: 'معتمد',
+        priceUSD: Number(document.getElementById('extraPrice').value),
+        warranty: '6 أشهر'
+      });
+      writeStore('daman_extra_products', list);
+      renderProducts();
+      showToast('تمت إضافة المنتج للمتجر', 'success');
+      e.target.reset();
+    }
+
+    function saveAdminCreds(e) {
+      e.preventDefault();
+      const username = document.getElementById('admUserInput').value.trim();
+      const password = document.getElementById('admPassInput').value.trim();
+      const whatsapp = document.getElementById('admWhatsappInput').value.trim().replace(/[^\d]/g, '') || DEFAULT_WHATSAPP;
+      writeStore('daman_admin_creds', { username, password, whatsapp });
+      if (currentSession && currentSession.role === 'admin') {
+        currentSession.username = username;
+        writeStore('daman_current_session', currentSession);
+        updateSessionUI();
+      }
+      showToast('تم تحديث بيانات الإدارة ورقم الواتساب', 'success');
+    }
+
+    function exportCustomersToCSV() {
+      const customers = readStore('daman_registered_customers', []);
+      if (!customers.length) {
+        showToast('لا يوجد زبائن للتصدير', 'error');
+        return;
+      }
+      let csv = '\uFEFFالمعرف,الاسم,الهاتف,البريد,تاريخ التسجيل\n';
+      customers.forEach(c => {
+        csv += `${c.id},"${c.name}","${c.phone}","${c.email}","${c.createdAt}"\n`;
+      });
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'سجل_زبائن_الضمان.csv';
+      a.click();
+    }
+
+    updateSessionUI();
+    setMainCategory('شاشات');
+    renderCart();
+  </script>
+</body>
+</html>
